@@ -1,0 +1,10 @@
+# 빌드 산출물 (커밋 금지)
+bases/
+frames/
+audio/
+prev/
+check/
+*.mp4
+*.wav
+__pycache__/
+.DS_Store
