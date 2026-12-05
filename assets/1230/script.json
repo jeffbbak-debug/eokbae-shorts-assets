@@ -1,52 +1,99 @@
 {
+  "product_id": "1230",
   "id": "1230",
   "title_hint": "겨울 니트 보풀, 세탁소 안 가도 됩니다",
+  "price_text": "12,800원",
+  "coupang_link": "https://link.coupang.com/a/jfcqi8jEPI",
   "voice": "ko-KR-HyunsuNeural",
-  "total_duration": 30.43,
+  "total_duration": 24.99,
   "description": "작년에 잘 입던 니트와 코트, 소매 보풀 때문에 못 입고 있다면 6중날 보풀제거기로 1분 만에 새 옷처럼 정리해 보세요.\n\n👉 구매 링크는 채널 프로필 링크 → 1230번\n\n이 영상은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n#겨울니트관리 #보풀제거기 #살림템 #쿠팡추천템 #자취필수템",
   "pinned_comment": "👉 구매 링크는 채널 프로필 링크 → 1230번",
-  "scenes": [
+  "notes": "s1은 01_hook.png 보풀 공감 컷, s2~s6은 제품 실물 컷(01~04.jpg)을 사용한다. s6 하단 자막은 가격과 인포크 번호(1230번)를 강조한다.",
+  "shots": [
     {
-      "id": "s1",
-      "image": "01_hook.png",
-      "subtitle": "작년 니트 꺼냈더니 보풀이 수북...",
+      "key": "s1",
+      "img": "01_hook.png",
       "tts": "겨울 니트 꺼냈는데 소매에 보풀 수북하면 입기 싫어지죠?",
-      "duration": 4.59
+      "lines": [
+        "작년 니트 꺼냈더니",
+        "보풀이 수북..."
+      ],
+      "emph": [
+        "보풀이"
+      ],
+      "audio": "audio/s1.wav",
+      "duration": 3.649
     },
     {
-      "id": "s2",
-      "image": "01.jpg",
-      "subtitle": "세탁소용 6중날이라 절삭력이 달라요",
+      "key": "s2",
+      "img": "01.jpg",
       "tts": "세탁소에서 쓰는 육중날 방식이라 한 번만 지나가도 싹 밀립니다.",
-      "duration": 5.48
+      "lines": [
+        "세탁소용 6중날이라",
+        "절삭력이 달라요"
+      ],
+      "emph": [
+        "6중날"
+      ],
+      "audio": "audio/s2.wav",
+      "duration": 4.334
     },
     {
-      "id": "s3",
-      "image": "02.jpg",
-      "subtitle": "배터리 잔량과 단수도 한눈에 딱",
+      "key": "s3",
+      "img": "02.jpg",
       "tts": "에이치디 LED 창으로 배터리 잔량이랑 삼단 세기도 바로 보여요.",
-      "duration": 5.07
+      "lines": [
+        "배터리 잔량과 단수도",
+        "한눈에 딱"
+      ],
+      "emph": [
+        "한눈에"
+      ],
+      "audio": "audio/s3.wav",
+      "duration": 4.068
     },
     {
-      "id": "s4",
-      "image": "03.jpg",
-      "subtitle": "원단 손상 막아주는 안전망 설계까지",
+      "key": "s4",
+      "img": "03.jpg",
       "tts": "촘촘한 안전망 덕분에 얇은 니트나 코트도 뜯김 없이 깔끔합니다.",
-      "duration": 5.72
+      "lines": [
+        "원단 손상 막아주는",
+        "안전망 설계까지"
+      ],
+      "emph": [
+        "안전망"
+      ],
+      "audio": "audio/s4.wav",
+      "duration": 4.462
     },
     {
-      "id": "s5",
-      "image": "04.jpg",
-      "subtitle": "무선 C타입 충전이라 어디서든 간편해요",
+      "key": "s5",
+      "img": "04.jpg",
       "tts": "선 없는 충전식이라 거실에서도 여행 가방에서도 편하게 써요.",
-      "duration": 4.97
+      "lines": [
+        "무선 C타입 충전이라",
+        "어디서든 간편해요"
+      ],
+      "emph": [
+        "C타입 충전"
+      ],
+      "audio": "audio/s5.wav",
+      "duration": 3.924
     },
     {
-      "id": "s6",
-      "image": "01.jpg",
-      "subtitle": "지금 쿠팡에서 12,800원\n프로필 링크 1230번에 있어요",
+      "key": "s6",
+      "img": "01.jpg",
       "tts": "지금 쿠팡에서 12,800원, 프로필 링크 1230번에 있어요.",
-      "duration": 5.53
+      "lines": [
+        "지금 쿠팡 12,800원",
+        "프로필 링크 1230번"
+      ],
+      "emph": [
+        "12,800원",
+        "1230번"
+      ],
+      "audio": "audio/s6.wav",
+      "duration": 4.556
     }
   ]
 }

@@ -1,52 +1,99 @@
 {
+  "product_id": "1232",
   "id": "1232",
   "title_hint": "화장실 줄눈 물때, 손으로 닦지 마세요",
+  "price_text": "19,110원",
+  "coupang_link": "https://link.coupang.com/a/jfctKXWz00",
   "voice": "ko-KR-SunHiNeural",
-  "total_duration": 30.87,
+  "total_duration": 23.92,
   "description": "쭈그려 앉아 칫솔로 문질러도 안 지워지던 욕실 타일 물때, IPX5 방수 무선 전동 청소솔로 손목 힘 안 들이고 닦아보세요.\n\n👉 구매 링크는 채널 프로필 링크 → 1232번\n\n이 영상은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n#욕실청소 #화장실줄눈 #전동청소솔 #살림템 #쿠팡추천템",
   "pinned_comment": "👉 구매 링크는 채널 프로필 링크 → 1232번",
-  "scenes": [
+  "notes": "s1은 01_hook.png 욕실 청소 공감 컷, s2~s6은 실물 사진(01~05.jpg)을 사용한다. s6은 단독 제품컷(04.jpg) 위에 가격과 인포크 번호(1232번)를 강조한다.",
+  "shots": [
     {
-      "id": "s1",
-      "image": "01_hook.png",
-      "subtitle": "쭈그려 앉아 줄눈 닦다 허리 끊어지죠",
+      "key": "s1",
+      "img": "01_hook.png",
       "tts": "화장실 바닥 줄눈 닦다가 손목이랑 허리 아팠던 적 있으시죠?",
-      "duration": 4.73
+      "lines": [
+        "쭈그려 앉아 줄눈 닦다",
+        "허리 끊어지죠"
+      ],
+      "emph": [
+        "줄눈 닦다"
+      ],
+      "audio": "audio/s1.wav",
+      "duration": 3.453
     },
     {
-      "id": "s2",
-      "image": "01.jpg",
-      "subtitle": "버튼 하나로 알아서 빙글빙글 회전해요",
+      "key": "s2",
+      "img": "01.jpg",
       "tts": "이건 버튼만 누르면 헤드가 강력하게 회전해서 힘줄 필요가 없어요.",
-      "duration": 4.97
+      "lines": [
+        "버튼 하나로 알아서",
+        "빙글빙글 회전해요"
+      ],
+      "emph": [
+        "회전해요"
+      ],
+      "audio": "audio/s2.wav",
+      "duration": 3.687
     },
     {
-      "id": "s3",
-      "image": "02.jpg",
-      "subtitle": "틈새용·넓은 바닥용 브러시 4종 교체",
+      "key": "s3",
+      "img": "02.jpg",
       "tts": "기본 솔부터 틈새 솔, 스펀지까지 사종 헤드를 갈아 끼울 수 있습니다.",
-      "duration": 5.81
+      "lines": [
+        "틈새용·바닥용",
+        "브러시 4종 교체"
+      ],
+      "emph": [
+        "4종 교체"
+      ],
+      "audio": "audio/s3.wav",
+      "duration": 4.481
     },
     {
-      "id": "s4",
-      "image": "05.jpg",
-      "subtitle": "거품 낸 상태로 대고만 있어도 물때 순삭",
+      "key": "s4",
+      "img": "05.jpg",
       "tts": "세제 거품 묻혀서 쓱 대고만 있어도 묵은 물때가 금방 지워져요.",
-      "duration": 5.09
+      "lines": [
+        "거품 낸 상태로 대도",
+        "물때 순삭"
+      ],
+      "emph": [
+        "물때 순삭"
+      ],
+      "audio": "audio/s4.wav",
+      "duration": 3.79
     },
     {
-      "id": "s5",
-      "image": "03.jpg",
-      "subtitle": "생활방수 지원이라 물 튀어도 걱정 끝",
+      "key": "s5",
+      "img": "03.jpg",
       "tts": "생활 방수 설계에 무선이라 욕조 안이나 세면대까지 거침없이 씁니다.",
-      "duration": 5.33
+      "lines": [
+        "생활방수 지원이라",
+        "물 튀어도 걱정 끝"
+      ],
+      "emph": [
+        "생활방수"
+      ],
+      "audio": "audio/s5.wav",
+      "duration": 4.007
     },
     {
-      "id": "s6",
-      "image": "04.jpg",
-      "subtitle": "지금 쿠팡에서 19,110원\n프로필 링크 1232번에 있어요",
+      "key": "s6",
+      "img": "04.jpg",
       "tts": "지금 쿠팡에서 19,110원, 프로필 링크 1232번에 있어요.",
-      "duration": 5.84
+      "lines": [
+        "지금 쿠팡 19,110원",
+        "프로필 링크 1232번"
+      ],
+      "emph": [
+        "19,110원",
+        "1232번"
+      ],
+      "audio": "audio/s6.wav",
+      "duration": 4.499
     }
   ]
 }

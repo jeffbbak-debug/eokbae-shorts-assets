@@ -1,52 +1,99 @@
 {
+  "product_id": "1231",
   "id": "1231",
   "title_hint": "밤마다 현관 어두우면 6천 원대 센서등",
+  "price_text": "6,630원",
+  "coupang_link": "https://link.coupang.com/a/jfcr2gk6oK",
   "voice": "ko-KR-InJoonNeural",
-  "total_duration": 32.98,
+  "total_duration": 23.42,
   "description": "어두운 현관이나 옷장, 밤에 불 켜기 눈부실 때 자석으로 톡 붙이는 충전식 LED 원형 센서등 하나로 해결해 보세요.\n\n👉 구매 링크는 채널 프로필 링크 → 1231번\n\n이 영상은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n#현관센서등 #무타공조명 #인테리어소품 #쿠팡추천템 #자취꿀템",
   "pinned_comment": "👉 구매 링크는 채널 프로필 링크 → 1231번",
-  "scenes": [
+  "notes": "s1은 01_hook.png 어두운 현관 공감 컷, s2~s6은 실물 사진(01.jpg, 02.jpg)을 교차 사용한다. s6 하단 자막은 가격과 인포크 번호(1231번)를 강조한다.",
+  "shots": [
     {
-      "id": "s1",
-      "image": "01_hook.png",
-      "subtitle": "밤마다 캄캄한 현관, 스위치 찾기 귀찮죠",
+      "key": "s1",
+      "img": "01_hook.png",
       "tts": "밤늦게 들어올 때 현관 캄캄해서 스위치 더듬거린 적 많죠?",
-      "duration": 5.31
+      "lines": [
+        "밤마다 캄캄한 현관",
+        "스위치 찾기 귀찮죠"
+      ],
+      "emph": [
+        "캄캄한 현관"
+      ],
+      "audio": "audio/s1.wav",
+      "duration": 3.619
     },
     {
-      "id": "s2",
-      "image": "01.jpg",
-      "subtitle": "공사 없이 자석으로 1초 만에 착!",
+      "key": "s2",
+      "img": "01.jpg",
       "tts": "배선 공사 없이 뒷면 자석으로 철제 문이나 벽에 일초 만에 붙어요.",
-      "duration": 5.84
+      "lines": [
+        "공사 없이 자석으로",
+        "1초 만에 착!"
+      ],
+      "emph": [
+        "자석으로"
+      ],
+      "audio": "audio/s2.wav",
+      "duration": 4.003
     },
     {
-      "id": "s3",
-      "image": "02.jpg",
-      "subtitle": "어두울 때 움직임만 감지해 자동 점등",
+      "key": "s3",
+      "img": "02.jpg",
       "tts": "낮엔 안 켜지고 어두울 때 움직임만 감지해서 은은하게 켜집니다.",
-      "duration": 5.33
+      "lines": [
+        "어두울 때 움직임만",
+        "감지해 자동 점등"
+      ],
+      "emph": [
+        "자동 점등"
+      ],
+      "audio": "audio/s3.wav",
+      "duration": 3.606
     },
     {
-      "id": "s4",
-      "image": "01.jpg",
-      "subtitle": "건전지 대신 C타입 충전식이라 경제적",
+      "key": "s4",
+      "img": "01.jpg",
       "tts": "건전지 갈아 끼울 필요 없이 씨타입 케이블로 충전하면 끝이에요.",
-      "duration": 5.31
+      "lines": [
+        "건전지 대신",
+        "C타입 충전식이라 편해요"
+      ],
+      "emph": [
+        "C타입"
+      ],
+      "audio": "audio/s4.wav",
+      "duration": 3.629
     },
     {
-      "id": "s5",
-      "image": "02.jpg",
-      "subtitle": "옷장, 화장대, 침대 밑 어디든 찰떡",
+      "key": "s5",
+      "img": "02.jpg",
       "tts": "현관뿐만 아니라 옷장이나 복도 밑에 붙여두면 진짜 편합니다.",
-      "duration": 5.43
+      "lines": [
+        "옷장, 화장대, 침대 밑",
+        "어디든 찰떡"
+      ],
+      "emph": [
+        "어디든"
+      ],
+      "audio": "audio/s5.wav",
+      "duration": 3.697
     },
     {
-      "id": "s6",
-      "image": "01.jpg",
-      "subtitle": "지금 쿠팡에서 6,630원\n프로필 링크 1231번에 있어요",
+      "key": "s6",
+      "img": "01.jpg",
       "tts": "지금 쿠팡에서 6,630원, 프로필 링크 1231번에 있어요.",
-      "duration": 6.68
+      "lines": [
+        "지금 쿠팡 6,630원",
+        "프로필 링크 1231번"
+      ],
+      "emph": [
+        "6,630원",
+        "1231번"
+      ],
+      "audio": "audio/s6.wav",
+      "duration": 4.868
     }
   ]
 }
