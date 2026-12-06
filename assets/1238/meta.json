@@ -9,9 +9,20 @@
   "coupangLink": "https://link.coupang.com/a/jgRw4nidwq",
   "productUrl": "https://www.coupang.com/vp/products/6126208743",
   "images": [
-    "01.jpg"
+    "01.jpg",
+    "01_hook.png",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg"
   ],
-  "notes": "쿠팡 대표 이미지 1장(01.jpg)만 확보 — 컷마다 Ken Burns 배치를 달리해 쓴다.",
+  "notes": "s1은 생성한 공감 상황 컷(01_hook.png, 물 튄 싱크대와 젖은 바닥). 01~04는 쿠팡 갤러리 실사용 컷(싱크대 설치·부착·물방울·설거지 중), s6 엔드카드는 01.jpg.",
   "collectedAt": "2026-12-07 (Asia/Seoul)",
-  "imageCount": 1
+  "imageCount": 6,
+  "linkCheck": {
+    "checkedAt": "2026-12-07 05:48~05:50 (Asia/Seoul)",
+    "lptag": "AF3636793 (4건 모두 단축링크 경유 랜딩에서 확인)",
+    "priceOnPage": "9,900원 (19,800원 50% 할인)",
+    "status": "판매중"
+  }
 }

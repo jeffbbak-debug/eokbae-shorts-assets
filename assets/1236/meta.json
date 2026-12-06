@@ -9,9 +9,20 @@
   "coupangLink": "https://link.coupang.com/a/jgRCTnHWcC",
   "productUrl": "https://www.coupang.com/vp/products/9788950843",
   "images": [
-    "01.jpg"
+    "01.jpg",
+    "01_hook.png",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg"
   ],
-  "notes": "쿠팡 대표 이미지 1장(01.jpg)만 확보 — 컷마다 Ken Burns 배치를 달리해 쓴다.",
+  "notes": "s1은 생성한 공감 상황 컷(01_hook.png, 고무장갑으로 줄눈 문지르기). 01은 쿠팡 대표 구성컷, 02~05는 구매자 실사진(세면대·타일 구석·7종 구성 플랫레이·손에 든 모습)으로 SOVI 흰색 본체·검정 그립과 일치. 상세페이지 광고 문구가 박힌 갤러리 컷은 쓰지 않았다.",
   "collectedAt": "2026-12-07 (Asia/Seoul)",
-  "imageCount": 1
+  "imageCount": 6,
+  "linkCheck": {
+    "checkedAt": "2026-12-07 05:48~05:50 (Asia/Seoul)",
+    "lptag": "AF3636793 (4건 모두 단축링크 경유 랜딩에서 확인)",
+    "priceOnPage": "19,990원 (60,000원 66% 할인)",
+    "status": "판매중"
+  }
 }

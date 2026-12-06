@@ -9,9 +9,20 @@
   "coupangLink": "https://link.coupang.com/a/jgRu7Z0wG4",
   "productUrl": "https://www.coupang.com/vp/products/9788799268",
   "images": [
-    "01.jpg"
+    "01.jpg",
+    "01_hook.png",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg"
   ],
-  "notes": "쿠팡 대표 이미지 1장(01.jpg)만 확보 — 컷마다 Ken Burns 배치를 달리해 쓴다.",
+  "notes": "s1은 생성한 공감 상황 컷(01_hook.png, 좁은 세탁실에 쌓인 빨래). 01~05는 쿠팡 갤러리에서 문구를 잘라낸 크롭(노블 그레이 색상 일치). 구매자 사진은 코튼 화이트 색상뿐이라 색상 불일치로 쓰지 않았다. s6 엔드카드는 02.jpg.",
   "collectedAt": "2026-12-07 (Asia/Seoul)",
-  "imageCount": 1
+  "imageCount": 6,
+  "linkCheck": {
+    "checkedAt": "2026-12-07 05:48~05:50 (Asia/Seoul)",
+    "lptag": "AF3636793 (4건 모두 단축링크 경유 랜딩에서 확인)",
+    "priceOnPage": "19,730원 (32,000원 38% 할인)",
+    "status": "판매중"
+  }
 }

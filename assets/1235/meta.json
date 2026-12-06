@@ -9,9 +9,19 @@
   "coupangLink": "https://link.coupang.com/a/jgRAjXI364",
   "productUrl": "https://www.coupang.com/vp/products/6979070862",
   "images": [
-    "01.jpg"
+    "01.jpg",
+    "02.jpg",
+    "03.jpg",
+    "04.jpg",
+    "05.jpg",
+    "06.jpg"
   ],
-  "notes": "s1만 샤오홍슈 실사용 클립. s2~s6은 대표 이미지.
-  "collectedAt": "2026-12-07 (Asia/Seoul)",
-  "imageCount": 1
+  "imageCount": 6,
+  "notes": "s1은 샤오홍슈 실사용 클립(clips/s1.mp4, -an, 9:16 크롭). s2~s5는 쿠팡 갤러리 5장(02 손으로 미는 클로즈업, 03 샤워부스 유리, 04 창문 결로, 05 두 개+후크 보관), s6 엔드카드는 01.jpg. 06.jpg(주방 상판 기름)는 예비 컷.",
+  "linkCheck": {
+    "checkedAt": "2026-12-07 05:48~05:50 (Asia/Seoul)",
+    "lptag": "AF3636793 (4건 모두 단축링크 경유 랜딩에서 확인)",
+    "priceOnPage": "7,030원 (10,900원 35% 할인, 쿠폰 적용 시 6,320원)",
+    "status": "판매중"
+  }
 }
