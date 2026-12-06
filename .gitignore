@@ -5,6 +5,9 @@ audio/
 prev/
 check/
 *.mp4
+# 예외: 상품별 실사용 클립은 커밋한다(코덱스가 pull해서 렌더링).
+!assets/*/clips/
+!assets/*/clips/*.mp4
 *.wav
 __pycache__/
 .DS_Store
