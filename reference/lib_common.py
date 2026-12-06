@@ -3,8 +3,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 import os
 
 W, H = 1080, 1920
-FONT_XB = "work/shorts_dretec/fonts/Pretendard-ExtraBold.otf"
-FONT_B = "work/shorts_dretec/fonts/Pretendard-Bold.otf"
+FONT_XB = "reference/fonts/Pretendard-ExtraBold.otf"
+FONT_B = "reference/fonts/Pretendard-Bold.otf"
 
 CAP_BOTTOM = 1490          # caption block bottom edge (safe zone ends 1580)
 CAP_TOP_LIMIT = 1150

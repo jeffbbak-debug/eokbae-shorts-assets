@@ -15,14 +15,19 @@ assets/
   1222/  01.jpg … 06.jpg  meta.json  script.json  audio/s1.wav … s6.wav
   1224/  01.jpg … 06.jpg  meta.json  script.json  audio/s1.wav … s6.wav
   1226/  01.jpg … 06.jpg  meta.json  script.json  audio/s1.wav … s6.wav
+  1230/  01.jpg … 04.jpg  clips/s1.mp4  meta.json  script.json  audio/…   # clips/는 실사용 클립이 있을 때만
 reference/
-  build.py            # 드레텍 O-257로 실제 완성한 1080×1920 쇼츠 빌드 스크립트 (레퍼런스 원본)
-  lib_common.py       # 자막 렌더·컴포지션·Ken Burns 공용 함수 (레퍼런스 원본)
+  build_shorts.py     # ★ 이미지 컷 + 영상 클립 혼합 빌더. 실제 영상은 이걸로 뽑는다
+  cut_clip.py         # 실사용 원본 영상 → clips/*.mp4 전처리(무음 제거·확대 크롭·1080×1920)
+  build.py            # 드레텍 O-257로 처음 완성한 원본 스크립트 (이미지 전용, 참고용)
+  lib_common.py       # 자막 렌더·컴포지션·Ken Burns 공용 함수
   fonts/
     Pretendard-ExtraBold.otf
     Pretendard-Bold.otf
 README.md
 ```
+
+`assets/{번호}/clips/`는 **실사용 영상을 쓰는 상품에만** 생긴다(§7-2). mp4는 커밋하지 않는다(`*.mp4` gitignore).
 
 `01`~`06`은 **컷 순서가 아니라 쿠팡 갤러리/상세에서 고른 6장의 역할 순서**다. 각 파일의 역할(대표컷·연출컷·디테일컷·실사용컷·마지막 컷용 전체컷)은 `meta.json`의 `images` 항목에 적혀 있으니 반드시 읽고 컷을 배치한다.
 
@@ -53,6 +58,7 @@ README.md
 3. **상품을 실제로 써본 척하는 문구 금지.** "써봤는데" 같은 1인칭 사용 후기 톤은 동우님이 직접 쓴 경우에만 쓴다. 기본은 정보 전달 + 상황 제안 톤.
 4. **과장·허위 수치 금지.** 스펙은 `meta.json`과 상품 페이지에 적힌 것만 말한다. 할인율은 `priceNote`에 있는 표기만.
 5. 이 레포는 비공개다. 쿠팡 이미지·제휴 링크를 외부에 재배포하거나 공개 레포로 옮기지 않는다.
+6. **실사용 클립은 같은 제품이 확인된 영상만 쓴다(§7-2).** 다른 브랜드·다른 모델(예: LED 표시창이 없는 타사 보풀제거기)이 찍힌 영상을 그 상품의 실사용 컷으로 쓰면 허위 광고가 된다. 로고·워터마크·박힌 자막이 남지 않게 크롭하고, 상품과 클립의 생김새(색·형태·버튼·표시창)가 다르면 쓰지 않는다.
 
 ---
 
@@ -158,15 +164,68 @@ README.md
 
 ---
 
+## 7-2. 실사용 영상 클립 (`clips/`) — 이미지와 섞어 쓰기
+
+실사용 시연이 잘 보이는 원본 영상을 받았을 때, **초반 1~3컷만** 영상 클립으로 쓰고 나머지는 실물 이미지로 잇는다. 컷 비율은 6컷 중 2~3컷이 적당하다(전부 영상이면 쿠팡 실물 이미지 검증이 사라진다).
+
+### 흐름
+1. 원본 영상에서 쓸 구간을 고른다(FFmpeg으로 프레임을 뽑아 눈으로 확인). 시연·디테일이 3~5초 이상 이어지는 구간.
+2. `cut_clip.py`로 `assets/{번호}/clips/{key}.mp4`를 만든다.
+   ```bash
+   python3 reference/cut_clip.py 원본.mp4 assets/1230/clips/s1.mp4 \
+       --start 16.9 --dur 4.1 --crop 0.90 --anchor top
+   ```
+   - `-an`(소리 버림), 확대 크롭(`--crop 0.90` = 111%), 1080×1920 업스케일, `unsharp`까지 한 번에 한다.
+   - `--anchor top`은 아래쪽에 박힌 자막·워터마크를 잘라내는 기준이다(중국어 자막이 아래에 있으면 top).
+   - `--dur`는 그 컷의 `duration + 0.30`보다 **조금 길게**(0.1~0.2초 여유). 짧으면 `build_shorts.py`가 WARN을 찍고 마지막 프레임을 붙잡는다.
+3. `script.json`의 그 컷에 `video`를 넣는다(`img`보다 우선).
+   ```json
+   {"key": "s1",
+    "video": {"src": "clips/s1.mp4", "start": 0.0, "zoom": [1.00, 1.06]},
+    "lines": ["작년 니트 꺼냈더니", "보풀이 수북..."], "emph": ["보풀이"],
+    "audio": "audio/s1.wav", "duration": 3.649}
+   ```
+4. 빌드: `python3 reference/build_shorts.py assets/1230 out/1230.mp4`
+
+### `video` 필드 (모두 선택)
+| 필드 | 뜻 | 기본 |
+|---|---|---|
+| `src` | 클립 경로(`assets/{번호}` 기준) | 필수 |
+| `start` | 원본에서 쓸 시작 초 | `0.0` |
+| `crop` | 남길 비율. `0.90` = 111% 확대 | `1.0` |
+| `anchor` | 세로 크롭 기준 `top`/`center`/`bottom` | `center` |
+| `focus` | 가로 크롭 기준 0~1 | `0.5` |
+| `zoom` | 컷 안 줌 변화 | `[1.00, 1.06]` |
+
+> `cut_clip.py`로 미리 크롭한 클립은 `crop`·`anchor`를 다시 주지 않는다(이중 크롭이 된다). 크롭을 안 한 원본 mp4를 바로 `src`로 넣고 `crop`·`anchor`·`start`를 주는 방식도 같은 결과가 나온다.
+
+### 규칙
+- **같은 제품이 찍힌 영상만** 쓴다. 색·형태·버튼·표시창이 상품 사진과 다르면 그 클립은 쓰지 않는다.
+- 박힌 자막·워터마크·타사 로고가 화면에 남지 않게 크롭한다. 자막이 남으면 실패다.
+- 클립 원본은 커밋하지 않는다(`*.mp4`). 재현이 필요하면 원본 경로와 `cut_clip.py` 명령을 `meta.json`의 `notes`에 적어 둔다.
+- 자막·음성·길이는 이미지 컷과 똑같이 `script.json` 값을 쓴다. 클립에 맞춰 대본을 새로 쓰지 않는다.
+
+---
+
 ## 8. 레퍼런스 코드 사용법 (경로만 바꿔서)
 
-`build.py`·`lib_common.py`는 드레텍 작업 당시 경로(`work/shorts_dretec/...`)가 박혀 있는 **원본 그대로**다. 클론 후 아래만 바꾸면 그 상품용으로 바로 돈다.
+`build_shorts.py`는 **클론한 그대로 돌아간다.** 폰트는 `reference/fonts/`를 스스로 찾고, ffmpeg는 시스템 `ffmpeg`(또는 `FFMPEG` 환경변수)를 쓴다. 빌드는 레포 루트에서:
+
+```bash
+python3 reference/build_shorts.py assets/{상품번호} out/{상품번호}.mp4
+```
+
+- 자막·음성·컷 길이는 `assets/{번호}/script.json`만 읽는다. `SHOTS`를 손으로 고치지 않는다.
+- 이미지 컷의 `fg`/`top`/`ftop`/`fbot`/`zoom`/`pan`/`mode`는 script.json에서 덮어쓸 수 있고, 없으면 §5 기본값을 쓴다. 6번째 컷은 자동으로 `mode="white"`.
+- 클립 길이가 모자라면 WARN을 찍고 마지막 프레임을 유지한다. 엄격하게 막으려면 `--strict`.
+- 중간 `frames/`는 빌드 후 지운다. 남기려면 `--keep-work`(디버깅용).
+
+`build.py`는 드레텍 때 쓴 **이미지 전용 원본**이다. 참고용으로만 두고, 실제 빌드는 `build_shorts.py`를 쓴다. 굳이 돌리려면 아래를 바꿔야 한다.
 
 1. `build.py` 상단
    - `sys.path.insert(0, "work/shorts_dretec")` → `sys.path.insert(0, "reference")`
    - `FF = "..."` → 이 환경의 ffmpeg 경로. `python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"`로 찾거나 시스템 `ffmpeg` 경로를 넣는다.
-2. `lib_common.py` 상단
-   - `FONT_XB`, `FONT_B` → `"reference/fonts/Pretendard-ExtraBold.otf"`, `"reference/fonts/Pretendard-Bold.otf"`
+2. `lib_common.py`의 `FONT_XB`, `FONT_B`는 이미 `"reference/fonts/..."`로 맞춰 두었다.
 3. `SHOTS` 리스트 — **`script.json`을 읽어서 채운다**(손으로 옮겨 적지 말고 json을 로드).
    - `src` → `assets/{상품번호}/{img}` (`shots[i].img`)
    - `lines` → `shots[i].lines`, `emph` → `shots[i].emph` 그대로
@@ -193,3 +252,6 @@ README.md
 - [ ] 컷 길이가 `script.json`의 `duration` + 0.30초와 맞다
 - [ ] 화면 가격·리뷰가 `meta.json`의 `priceConfirmed`·`reviews`와 일치
 - [ ] 1080×1920, 30fps, yuv420p, faststart로 인코딩
+- [ ] (클립 컷이 있으면) 같은 제품 영상이고 박힌 자막·워터마크·타사 로고가 화면에 안 남았다
+- [ ] (클립 컷이 있으면) `-an`으로 소리를 버렸고, 자막·음성·컷 길이는 `script.json` 그대로다
+- [ ] (클립 컷이 있으면) 클립은 `assets/{번호}/clips/`에만 있고 커밋에 mp4가 없다
