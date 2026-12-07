@@ -1,0 +1,145 @@
+{
+  "product_id": "1241",
+  "id": "1241",
+  "title_hint": "싱크대 밑에 굴러다니는 세제들, 5분 만에 정리 끝",
+  "price_text": "10,980원",
+  "coupang_link": "https://link.coupang.com/a/jiwt6sJwYe",
+  "voice": "ko-KR-HyunsuMultilingualNeural",
+  "total_duration": 31.71,
+  "description": "안쪽 물건 꺼낼 때마다 다 빼야 했던 싱크대 하부장, 뒷바퀴 달린 슬라이딩 수납 상자 2개로 한 번에 정리하세요.\n\n👉 구매 링크는 채널 프로필 링크 → 1241번\n\n이 영상은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n#싱크대정리 #하부장수납 #주방수납함 #정리꿀템 #살림템",
+  "pinned_comment": "👉 구매는 채널 프로필 [억배 추천템 모음] → 1241번에서 확인해 주세요! (지금 10,980원)\n※ 쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있습니다.",
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "싱크대 밑에 세제 하나 꺼내려면 앞에 있는 걸 다 빼야 하죠?",
+      "lines": [
+        "싱크대 밑 세제",
+        "꺼내기 힘드셨죠?"
+      ],
+      "audio": "audio/s1.wav",
+      "duration": 4.44,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 15.0,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s2",
+      "tts": "바닥에 뒷바퀴가 달려서 서랍처럼 스르륵 당겨 쓰는 수납함이에요.",
+      "lines": [
+        "뒷바퀴 달려서",
+        "서랍처럼 쓱 당기는 수납함"
+      ],
+      "audio": "audio/s2.wav",
+      "duration": 5.208,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 18.5,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s3",
+      "tts": "앞쪽이 낮게 파여 있어서 좁은 하부장에서도 물건이 한눈에 보여요.",
+      "lines": [
+        "앞면이 낮아",
+        "안쪽 물건도 한눈에"
+      ],
+      "audio": "audio/s3.wav",
+      "duration": 5.472,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 22.0,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s4",
+      "tts": "세제통이나 행주, 비닐봉지까지 종류별로 나눠 담기 좋습니다.",
+      "lines": [
+        "세제부터 비닐까지",
+        "종류별 깔끔 수납"
+      ],
+      "audio": "audio/s4.wav",
+      "duration": 5.472,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 25.5,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s5",
+      "tts": "깔끔한 화이트 2개 세트라 나란히 두면 주방이 훨씬 넓어져요.",
+      "lines": [
+        "화이트 2개 세트로",
+        "하부장 공간 2배"
+      ],
+      "audio": "audio/s5.wav",
+      "duration": 4.728,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 29.0,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s6",
+      "tts": "지금 쿠팡 10,980원, 프로필 1241번에서 확인하세요.",
+      "lines": [
+        "지금 쿠팡 10,980원",
+        "프로필 1241번"
+      ],
+      "audio": "audio/s6.wav",
+      "duration": 5.688,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 32.5,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    }
+  ]
+}
