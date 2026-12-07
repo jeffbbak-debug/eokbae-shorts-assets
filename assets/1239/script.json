@@ -1,0 +1,145 @@
+{
+  "product_id": "1239",
+  "id": "1239",
+  "title_hint": "창문 바깥쪽 닦으려다 팔 빠질 뻔했죠",
+  "price_text": "24,920원",
+  "coupang_link": "https://link.coupang.com/a/jiwmqX7aOy",
+  "voice": "ko-KR-SunHiNeural",
+  "total_duration": 29.86,
+  "description": "손 안 닿는 고층 창문 바깥쪽까지 커브형 봉으로 편하게 닦고, 물 분사부터 오수 회수까지 한 번에 끝내는 4in1 창문 청소기입니다.\n\n👉 구매 링크는 채널 프로필 링크 → 1239번\n\n이 영상은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n#창문청소기 #유리창닦이 #베란다청소 #집청소꿀템 #살림템",
+  "pinned_comment": "👉 구매는 채널 프로필 [억배 추천템 모음] → 1239번에서 확인해 주세요! (지금 24,920원)\n※ 쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있습니다.",
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "아파트 창문 바깥쪽 닦으려다 포기한 적 많으시죠?",
+      "lines": [
+        "창문 바깥쪽 닦기",
+        "맨날 포기하셨죠?"
+      ],
+      "audio": "audio/s1.wav",
+      "duration": 4.2,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 2.0,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s2",
+      "tts": "분무랑 닦기, 스퀴지가 하나로 붙어 있는 창문 청소기예요.",
+      "lines": [
+        "분무부터 스퀴지까지",
+        "하나로 끝나는 청소기"
+      ],
+      "audio": "audio/s2.wav",
+      "duration": 4.872,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 8.0,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s3",
+      "tts": "물 뿌리고 한 번 쓱 내리면 더러운 물까지 바로 모입니다.",
+      "lines": [
+        "물 뿌리고 쓱 내리면",
+        "오수까지 바로 회수"
+      ],
+      "audio": "audio/s3.wav",
+      "duration": 4.464,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 15.0,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s4",
+      "tts": "대 길이를 1.9미터까지 늘릴 수 있어서 높은 창도 거뜬해요.",
+      "lines": [
+        "1.9m 길이 조절로",
+        "높은 창도 거뜬"
+      ],
+      "audio": "audio/s4.wav",
+      "duration": 4.92,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 22.0,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s5",
+      "tts": "U자 커브형이라 몸을 밖으로 안 내밀어도 바깥 유리가 닦여요.",
+      "lines": [
+        "몸 안 내밀어도",
+        "바깥 유리까지 깔끔"
+      ],
+      "audio": "audio/s5.wav",
+      "duration": 4.824,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 29.0,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s6",
+      "tts": "지금 쿠팡 24,920원, 프로필 1239번에 넣어뒀어요.",
+      "lines": [
+        "지금 쿠팡 24,920원",
+        "프로필 1239번"
+      ],
+      "audio": "audio/s6.wav",
+      "duration": 5.88,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 35.0,
+        "crop": 0.72,
+        "anchor": "top",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    }
+  ]
+}
