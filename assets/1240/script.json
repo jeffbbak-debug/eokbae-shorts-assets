@@ -1,0 +1,145 @@
+{
+  "product_id": "1240",
+  "id": "1240",
+  "title_hint": "기름 묻은 후라이팬 닦은 행주가 물로만 헹궈집니다",
+  "price_text": "15,800원",
+  "coupang_link": "https://link.coupang.com/a/jiwo5ztqj6",
+  "voice": "ko-KR-InJoonNeural",
+  "total_duration": 32.76,
+  "description": "고추기름이나 삼겹살 기름을 닦아도 찬물만 틀면 기름때가 쏙 빠지는 주방 행주 10장 세트입니다.\n\n👉 구매 링크는 채널 프로필 링크 → 1240번\n\n이 영상은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n#주방행주 #기름때제거 #살림꿀템 #주방정리 #쿠팡추천템",
+  "pinned_comment": "👉 구매는 채널 프로필 [억배 추천템 모음] → 1240번에서 확인해 주세요! (지금 15,800원)\n※ 쿠팡 파트너스 활동으로 일정액의 수수료를 받을 수 있습니다.",
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "삼겹살 굽고 난 기름, 일반 행주로 닦으면 바로 버려야 하죠?",
+      "lines": [
+        "기름 닦은 행주",
+        "매번 버리셨죠?"
+      ],
+      "audio": "audio/s1.wav",
+      "duration": 5.4,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 2.0,
+        "crop": 0.7,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s2",
+      "tts": "기름을 머금지 않고 물로 바로 씻겨 내려가는 주방 행주예요.",
+      "lines": [
+        "기름이 안 스며들고",
+        "물로 바로 빠지는 행주"
+      ],
+      "audio": "audio/s2.wav",
+      "duration": 5.328,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 10.0,
+        "crop": 0.7,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s3",
+      "tts": "고추기름이나 양념 자국도 흐르는 물에 비비기만 하면 끝납니다.",
+      "lines": [
+        "고추기름 자국도",
+        "흐르는 물에 쓱"
+      ],
+      "audio": "audio/s3.wav",
+      "duration": 5.184,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 18.0,
+        "crop": 0.7,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s4",
+      "tts": "물기 흡수력도 좋아서 싱크대랑 식탁 물자국이 안 남아요.",
+      "lines": [
+        "물기 흡수까지 빨라",
+        "싱크대 물자국 제로"
+      ],
+      "audio": "audio/s4.wav",
+      "duration": 5.04,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 26.0,
+        "crop": 0.7,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s5",
+      "tts": "10장 묶음이라 색깔별로 주방이랑 식탁 나눠 쓰기 딱 좋아요.",
+      "lines": [
+        "10장 넉넉한 구성",
+        "용도별 분리 사용"
+      ],
+      "audio": "audio/s5.wav",
+      "duration": 5.256,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 35.0,
+        "crop": 0.7,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    },
+    {
+      "key": "s6",
+      "tts": "지금 쿠팡 15,800원, 프로필 1240번에 있어요.",
+      "lines": [
+        "지금 쿠팡 15,800원",
+        "프로필 1240번"
+      ],
+      "audio": "audio/s6.wav",
+      "duration": 5.856,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 43.0,
+        "crop": 0.7,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.04
+        ]
+      }
+    }
+  ]
+}
