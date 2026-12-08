@@ -8,6 +8,7 @@ check/
 # 예외: 상품별 실사용 클립 및 v9 완성본은 커밋한다(코덱스가 pull해서 바로 업로드/검수).
 !assets/*/clips/
 !assets/*/clips/*.mp4
+!assets/*/raw_clip.mp4
 !assets/*/final.mp4
 !assets/*/raw_clip.mp4
 *.wav
