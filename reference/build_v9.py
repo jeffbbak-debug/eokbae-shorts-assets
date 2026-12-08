@@ -1,24 +1,22 @@
 #!/usr/bin/env python3
-"""build_v7.py — 억배 쇼츠 v7 빌더 (v6 화면 규격 그대로 + 컷별 호흡 간격)
+"""build_v9.py — 억배 쇼츠 v9 빌더
 
-v6와 같은 화면 규격(자막 띠 y1370~1457 84px 흰 글씨, 상단 박스 없음, 하드컷 + 1프레임 크로스페이드)을
-쓰되, 컷 사이 무음을 **컷마다 따로** 준다:
-  script.json 의 각 shot 에 "gap" (이 컷 뒤에 쉬는 초) — 없으면 --gap 기본값.
+컷별 호흡 간격은 script.json의 "gap"을 사용한다. 없으면 --gap 기본값을 사용한다.
 
 단계별 실행(렌더가 길어 타임아웃에 걸릴 때):
-  python3 build_v7.py . --stage prep
-  python3 build_v7.py . --stage frames --f0 0 --f1 320
-  python3 build_v7.py . --stage frames --f0 320 --f1 640
-  python3 build_v7.py . --stage audio
-  python3 build_v7.py . --stage encode --out /workspace/downloads/xhs_long_clip_preview_v7.mp4
-  python3 build_v7.py . --stage all --out ...            # 한 번에(기본)
+  python3 reference/build_v9.py assets/1242 --stage frames --f0 0 --f1 320
+  python3 reference/build_v9.py assets/1242 --stage audio
+  python3 reference/build_v9.py assets/1242 --stage encode --out out/1242.mp4
+  python3 reference/build_v9.py assets/1242 --out out/1242.mp4
 """
-import argparse, glob, json, os, shutil, subprocess, wave
+import argparse, glob, json, os, re, shutil, subprocess, wave
+from bisect import bisect_right
+from itertools import accumulate
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONT_XB = "/workspace/work/eokbae-shorts-assets/reference/fonts/Pretendard-ExtraBold.otf"
-FONT_B = "/workspace/work/eokbae-shorts-assets/reference/fonts/Pretendard-Bold.otf"
+FONT_XB = os.path.join(HERE, "fonts", "Pretendard-ExtraBold.otf")
+FONT_B = os.path.join(HERE, "fonts", "Pretendard-Bold.otf")
 W, H = 1080, 1920
 FPS = 30
 FF = "ffmpeg"
@@ -47,21 +45,49 @@ def fit_size(lines, max_w, start, floor, xb=False):
     return floor
 
 
-def pick_line_by_prog(lines, prog):
-    if len(lines) <= 1:
-        return lines[0]
-    weights = [max(1, len(l.replace(" ", ""))) for l in lines]
-    total = sum(weights)
-    acc = 0.0
-    for l, w in zip(lines, weights):
-        acc += w / total
-        if prog <= acc + 1e-6:
-            return l
-    return lines[-1]
+def speech_bounds(path, duration):
+    result = subprocess.run(
+        [FF, "-hide_banner", "-nostats", "-i", path,
+         "-af", "silencedetect=noise=-35dB:duration=0.04", "-f", "null", "-"],
+        check=True, capture_output=True, text=True,
+    )
+    silence = [
+        (float(start), float(end))
+        for start, end in re.findall(
+            r"silence_start: (\S+).*?silence_end: (\S+)", result.stderr, re.DOTALL
+        )
+    ]
+    speech_start = silence[0][1] if silence and silence[0][0] <= 0.001 else 0.0
+    speech_end = silence[-1][0] if silence and silence[-1][1] >= duration - 0.001 else duration
+    if speech_start >= speech_end:
+        raise ValueError(f"No speech detected in {path}")
+    return speech_start, speech_end
+
+
+def caption_switches(shot, audio_path, audio_duration):
+    lines = shot["lines"]
+    switches = shot.get("caption_switches")
+    if switches is not None:
+        # Seconds from the start of the same WAV used in the audio mix.
+        boundaries = [0.0, *switches, audio_duration]
+        if len(switches) != len(lines) - 1 or not all(
+            start < end for start, end in zip(boundaries, boundaries[1:])
+        ):
+            raise ValueError(f"{shot['key']}: invalid caption_switches for {audio_path}")
+        return switches
+    if len(lines) == 1:
+        return []
+
+    speech_start, speech_end = speech_bounds(audio_path, audio_duration)
+    weights = [max(1, sum(char.isalnum() for char in line)) for line in lines]
+    seconds_per_weight = (speech_end - speech_start) / sum(weights)
+    return [
+        speech_start + seconds_per_weight * count
+        for count in accumulate(weights[:-1])
+    ]
 
 
 def draw_band(img, line, size=BAND_FONT):
-    import re
     d = ImageDraw.Draw(img, "RGBA")
     has_profile = bool(re.search(r"프로필\s*\d+번", line))
     max_text_w = (BAND_SAFE_R - BAND_SAFE_L) - 72
@@ -141,10 +167,12 @@ def timeline(asset_dir, args):
     script = json.load(open(os.path.join(asset_dir, "script.json"), encoding="utf-8"))
     shots, problems = [], []
     for sh in script["shots"]:
-        d = sh.get("duration") or wav_dur(os.path.join(asset_dir, sh["audio"]))
+        audio = os.path.normpath(os.path.join(asset_dir, sh["audio"]))
+        audio_duration = wav_dur(audio)
+        d = sh.get("duration") or audio_duration
         v = dict(sh["video"])
         s = dict(key=sh["key"], lines=sh["lines"], band_size=sh.get("band_size", BAND_FONT),
-                 audio=os.path.normpath(os.path.join(asset_dir, sh["audio"])),
+                 audio=audio, caption_switches=caption_switches(sh, audio, audio_duration),
                  video=v, wave=d, gap=float(sh.get("gap", args.gap)),
                  dur=d + float(sh.get("gap", args.gap)),
                  video_src=os.path.normpath(os.path.join(asset_dir, v["src"])),
@@ -193,12 +221,17 @@ def main():
     nframes = int(round(total * FPS))
     print(f"total {total:.3f}s  frames {nframes}")
     for s in shots:
+        switches = ", ".join(f"{offset:.3f}" for offset in s["caption_switches"])
         print(f"  {s['key']} start {starts[s['key']]:6.2f} wave {s['wave']:.3f} gap {s['gap']:.2f} "
-              f"band {s['band_size']} frames {s['frame_dur']:.3f}")
+              f"band {s['band_size']} frames {s['frame_dur']:.3f} "
+              f"caption switches (WAV seconds) [{switches}]")
     if problems:
         print("WARN", problems)
 
     if a.stage in ("all", "prep", "frames"):
+        missing_sources = sorted({s["video_src"] for s in shots if not os.path.isfile(s["video_src"])})
+        if missing_sources:
+            ap.error("Missing source video: " + ", ".join(missing_sources))
         for s in shots:
             s["frames"] = prep_video_frames(s, s["frame_dur"], work)
             print(f"  prep {s['key']}: {len(s['frames'])} frames")
@@ -217,7 +250,8 @@ def main():
             now = f / FPS
             idx = max(i for i, k in enumerate(order) if starts[k] <= now + 1e-6)
             sh = bykey[order[idx]]
-            prog = min(1.0, max(0.0, (now - starts[sh["key"]]) / max(1e-6, sh["wave"])))
+            elapsed = now - starts[sh["key"]]
+            prog = min(1.0, max(0.0, elapsed / max(1e-6, sh["wave"])))
             frame = frame_of(sh, prog)
             if idx + 1 < len(order):
                 nxt = order[idx + 1]
@@ -225,7 +259,7 @@ def main():
                 if now >= fs:
                     bl = min(1.0, max(0.0, (now - fs) * FPS / FADE))
                     frame = Image.blend(frame, frame_of(bykey[nxt], 0.0), bl)
-            cur_line = pick_line_by_prog(sh["lines"], prog)
+            cur_line = sh["lines"][bisect_right(sh["caption_switches"], elapsed)]
             draw_band(frame, cur_line, sh["band_size"])
             frame.save(os.path.join(fdir, f"{f:05d}.png"), compress_level=1)
             if f % 60 == 0:
@@ -276,6 +310,7 @@ def main():
 
     if a.stage in ("all", "encode"):
         mixwav = os.path.join(work, "mix.wav")
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
         subprocess.run([FF, "-y", "-hide_banner", "-loglevel", "error",
                         "-framerate", str(FPS), "-i", os.path.join(fdir, "%05d.png"),
                         "-i", mixwav,

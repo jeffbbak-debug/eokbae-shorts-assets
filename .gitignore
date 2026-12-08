@@ -9,6 +9,7 @@ check/
 !assets/*/clips/
 !assets/*/clips/*.mp4
 !assets/*/final.mp4
+!assets/*/raw_clip.mp4
 *.wav
 __pycache__/
 .DS_Store
