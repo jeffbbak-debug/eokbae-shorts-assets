@@ -1,4 +1,5 @@
 {
+  "voice": "gemini:Alnilam",
   "shots": [
     {
       "key": "s1",
