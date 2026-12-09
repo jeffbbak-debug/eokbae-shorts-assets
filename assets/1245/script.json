@@ -1,0 +1,181 @@
+{
+  "voice": "gemini:Aoede",
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "세면대 위에 물건 쌓아두면 금방 물때 끼는데,",
+      "lines": [
+        "세면대 위에 물건 쌓아두면",
+        "금방 물때 끼는데,"
+      ],
+      "audio": "audio/s1.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 0.0,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 0.85,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s2",
+      "tts": "이렇게 타공 없이 쓱 걸어두는 선반으로 바꾸니까",
+      "lines": [
+        "이렇게 타공 없이 쓱 걸어두는",
+        "선반으로 바꾸니까"
+      ],
+      "audio": "audio/s2.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 1.89,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 0.85,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s3",
+      "tts": "바닥에 닿는 부분 없이 공중부양으로 깔끔하게 정리돼요.",
+      "lines": [
+        "바닥에 닿는 부분 없이",
+        "공중부양으로 깔끔하게 정리돼요."
+      ],
+      "audio": "audio/s3.wav",
+      "gap": 0.12,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 3.55,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 0.85,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s4",
+      "tts": "무거운 폼클렌징이랑 스킨케어를 꽉 채워도 짱짱하고,",
+      "lines": [
+        "무거운 폼클렌징이랑 스킨케어를",
+        "꽉 채워도 짱짱하고,"
+      ],
+      "audio": "audio/s4.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 5.99,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 0.85,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s5",
+      "tts": "물기 빠지는 와이어라 세척할 필요도 없이 뽀송해요.",
+      "lines": [
+        "물기 빠지는 와이어라",
+        "세척할 필요도 없이 뽀송해요."
+      ],
+      "audio": "audio/s5.wav",
+      "gap": 0.12,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 7.67,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 0.85,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s6",
+      "tts": "티슈 케이스랑 칫솔꽂이까지 나란히 걸어두면 동선도 딱인데,",
+      "lines": [
+        "티슈 케이스랑 칫솔꽂이까지",
+        "나란히 걸어두면 동선도 딱인데,"
+      ],
+      "audio": "audio/s6.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 10.2,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 0.85,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s7",
+      "tts": "만 원 초반대로 호텔 욕실처럼 쾌적하게 바꿀 수 있거든요.",
+      "lines": [
+        "만 원 초반대로 호텔 욕실처럼",
+        "쾌적하게 바꿀 수 있거든요."
+      ],
+      "audio": "audio/s7.wav",
+      "gap": 0.12,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 12.55,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 0.85,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s8",
+      "tts": "프로필 1245번에서 바로 확인해 보세요.",
+      "lines": [
+        "프로필 1245번에서",
+        "바로 확인해 보세요."
+      ],
+      "audio": "audio/s8.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 14.76,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 0.85,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

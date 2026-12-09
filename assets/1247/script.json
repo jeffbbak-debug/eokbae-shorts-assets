@@ -1,0 +1,181 @@
+{
+  "voice": "gemini:Aoede",
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "요리할 때 파랑 마늘 다지느라 도마 꺼내고 눈 매울 일 없이,",
+      "lines": [
+        "요리할 때 파랑 마늘 다지느라",
+        "도마 꺼내고 눈 매울 일 없이,"
+      ],
+      "audio": "audio/s1.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 0.0,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s2",
+      "tts": "무선 전동 슬라이서 위에 재료 넣고 버튼만 꾹 누르면",
+      "lines": [
+        "무선 전동 슬라이서 위에",
+        "재료 넣고 버튼만 꾹 누르면"
+      ],
+      "audio": "audio/s2.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 2.65,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s3",
+      "tts": "대파가 순식간에 균일한 크기로 쏙쏙 썰려 나와요.",
+      "lines": [
+        "대파가 순식간에 균일한 크기로",
+        "쏙쏙 썰려 나와요."
+      ],
+      "audio": "audio/s3.wav",
+      "gap": 0.12,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 5.15,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s4",
+      "tts": "고추도 통째로 넣기만 하면 칼질할 필요 없이 바로 끝나고,",
+      "lines": [
+        "고추도 통째로 넣기만 하면",
+        "칼질할 필요 없이 바로 끝나고,"
+      ],
+      "audio": "audio/s4.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 7.66,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s5",
+      "tts": "단단한 당근까지 힘들이지 않고 얇게 쓱싹 밀려 나와요.",
+      "lines": [
+        "단단한 당근까지 힘들이지 않고",
+        "얇게 쓱싹 밀려 나와요."
+      ],
+      "audio": "audio/s5.wav",
+      "gap": 0.12,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 10.42,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s6",
+      "tts": "간식용 바나나 슬라이스부터 매운 고추 손질까지 만능인데,",
+      "lines": [
+        "간식용 바나나 슬라이스부터",
+        "매운 고추 손질까지 만능인데,"
+      ],
+      "audio": "audio/s6.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 13.27,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s7",
+      "tts": "무선 충전식이라 어디서든 쓰고 9천 원대라 부담도 없거든요.",
+      "lines": [
+        "무선 충전식이라 어디서든 쓰고",
+        "9천 원대라 부담도 없거든요."
+      ],
+      "audio": "audio/s7.wav",
+      "gap": 0.12,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 16.07,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "key": "s8",
+      "tts": "프로필 1247번에서 바로 확인해 보세요.",
+      "lines": [
+        "프로필 1247번에서",
+        "바로 확인해 보세요."
+      ],
+      "audio": "audio/s8.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 19.14,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}
