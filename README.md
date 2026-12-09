@@ -71,13 +71,15 @@ python3 reference/build_shorts.py assets/{상품번호} out/{상품번호}.mp4
 
 | 상품번호 | 완성본 | 유튜브 상태 | 유튜브 URL | 공개 시각(KST) | 고정댓글 | 보류 사유 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1245 | [final.mp4](assets/1245/final.mp4) 검수 완료 | 예약 확인 | [Shorts](https://www.youtube.com/shorts/jvHK4FM55J0) | 2026-12-10 09:00 | 공개 후 고정 대기 | 예약 중인 비공개 동영상에서는 댓글 작성이 제한됨. |
-| 1246 | [final.mp4](assets/1246/final.mp4) 검수 완료 | 예약 확인 | [Shorts](https://www.youtube.com/shorts/zZNNsRVZWHE) | 2026-12-10 13:00 | 공개 후 고정 대기 | 예약 중인 비공개 동영상에서는 댓글 작성이 제한됨. |
-| 1247 | [final.mp4](assets/1247/final.mp4) 검수 완료 | 예약 확인 | [Shorts](https://www.youtube.com/shorts/6ordEuN-spU) | 2026-12-10 19:00 | 공개 후 고정 대기 | 예약 중인 비공개 동영상에서는 댓글 작성이 제한됨. |
+| 1245 | [final.mp4](assets/1245/final.mp4) 검수 완료 | 예약 확인 | [Shorts](https://www.youtube.com/shorts/vhdR2VEjKz0) | 2026-12-10 09:00 | 공개 후 고정 대기 | 예약 중인 비공개 동영상에서는 댓글 작성이 제한됨. |
+| 1246 | [final.mp4](assets/1246/final.mp4) 검수 완료 | 예약 확인 | [Shorts](https://www.youtube.com/shorts/4QprolcL_rI) | 2026-12-10 13:00 | 공개 후 고정 대기 | 예약 중인 비공개 동영상에서는 댓글 작성이 제한됨. |
+| 1247 | [final.mp4](assets/1247/final.mp4) 검수 완료 | 예약 확인 | [Shorts](https://www.youtube.com/shorts/xjsKZNe1xw4) | 2026-12-10 19:00 | 공개 후 고정 대기 | 예약 중인 비공개 동영상에서는 댓글 작성이 제한됨. |
 
 1246번과 1247번은 컷별 원본 WAV에서 확인한 둘째 줄 발화 시작점을 자막 전환에 적용했다. 1246번은 2컷의 마지막 발화가 3컷에 이어져 이전 자막을 유지하도록 보정했다. 1246번 마지막 컷은 끝의 약 0.25초 동안 마지막 화면을 유지한다.
 
 아침 재작업은 `a3fafd4`의 1245번 교체 상품 사진과 1245·1247번 게시 문구를 기준으로 진행했다. 영상에 남아 있던 가격 표현은 1245번 7컷 발화 앞부분과 1247번 7컷을 편집해 제거했다.
+
+교체본은 `2d280a2`의 WAV 24개와 새 대본을 기준으로 렌더링했다. 발화 시작점에 자막을 맞추고 1247번은 재료별 장면을 대본에 맞춰 조정했다. 기존 예약 영상 1245번 `jvHK4FM55J0`, 1246번 `zZNNsRVZWHE`, 1247번 `6ordEuN-spU`는 예약을 해제하고 비공개로 전환했다. 표에는 새 영상의 예약을 기록했다.
 
 ---
 

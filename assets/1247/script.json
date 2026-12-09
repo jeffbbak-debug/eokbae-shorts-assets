@@ -21,7 +21,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.21
+      ]
     },
     {
       "key": "s2",
@@ -43,7 +46,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        0.5
+      ]
     },
     {
       "key": "s3",
@@ -65,7 +71,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        0.96
+      ]
     },
     {
       "key": "s4",
@@ -78,7 +87,7 @@
       "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 6.58,
+        "start": 8.04,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
@@ -87,7 +96,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.25
+      ]
     },
     {
       "key": "s5",
@@ -100,7 +112,7 @@
       "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 8.81,
+        "start": 12.14,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
@@ -109,7 +121,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.06
+      ]
     },
     {
       "key": "s6",
@@ -122,7 +137,7 @@
       "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 11.46,
+        "start": 16.04,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
@@ -131,7 +146,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.2
+      ]
     },
     {
       "key": "s7",
@@ -144,7 +162,7 @@
       "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 13.81,
+        "start": 18.45,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
@@ -153,7 +171,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        0.92
+      ]
     },
     {
       "key": "s8",
@@ -166,7 +187,7 @@
       "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 16.29,
+        "start": 21.04,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
@@ -175,7 +196,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.7
+      ]
     }
   ]
 }
