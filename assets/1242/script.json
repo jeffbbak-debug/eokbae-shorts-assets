@@ -3,178 +3,154 @@
   "shots": [
     {
       "key": "s1",
-      "tts": "기름병 쓸 때마다 손에 줄줄 흐르죠",
+      "tts": "기름병 기울여 쓰다 보면 손에 줄줄 흐르는데,",
       "lines": [
-        "기름병 쓸 때마다",
-        "손에 줄줄 흐르죠"
+        "기름병 기울여 쓰다 보면",
+        "손에 줄줄 흐르는데,"
       ],
       "audio": "audio/s1.wav",
-      "gap": 0.15,
+      "gap": 0.06,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 0.5,
-        "crop": 0.72,
-        "anchor": "top",
+        "start": 3.0,
+        "crop": 1.0,
+        "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [
-          1.0,
-          1.05
-        ]
+        "zoom": [1.0, 1.05]
       }
     },
     {
       "key": "s2",
-      "tts": "아래로 뿌리는 오일 스프레이 써봤어요",
+      "tts": "이렇게 아래로 뿌리는 오일 스프레이로 바꾸니까",
       "lines": [
-        "아래로 뿌리는",
-        "오일 스프레이 써봤어요"
+        "이렇게 아래로 뿌리는",
+        "오일 스프레이로 바꾸니까"
       ],
       "audio": "audio/s2.wav",
-      "gap": 0.15,
+      "gap": 0.06,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 5.0,
-        "crop": 0.72,
-        "anchor": "top",
+        "start": 9.0,
+        "crop": 1.0,
+        "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [
-          1.0,
-          1.05
-        ]
+        "zoom": [1.0, 1.05]
       }
     },
     {
       "key": "s3",
-      "tts": "그냥 세워서 쭉 누르면 골고루 퍼져요",
+      "tts": "팬 위에서 쭉 누르기만 해도 안개처럼 고르게 퍼져요.",
       "lines": [
-        "그냥 세워서 쭉 누르면",
-        "골고루 퍼져요"
+        "팬 위에서 쭉 누르기만 해도",
+        "안개처럼 고르게 퍼져요."
       ],
       "audio": "audio/s3.wav",
-      "gap": 0.15,
+      "gap": 0.25,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 10.0,
-        "crop": 0.72,
-        "anchor": "top",
+        "start": 42.0,
+        "crop": 1.0,
+        "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [
-          1.0,
-          1.05
-        ]
+        "zoom": [1.0, 1.05]
       }
     },
     {
       "key": "s4",
-      "tts": "팬에 붓는 것보다 기름 양이 확 줄어요",
+      "tts": "한 번에 소량만 나오니까 기름 양 조절하기도 좋고,",
       "lines": [
-        "팬에 붓는 것보다",
-        "기름 양이 확 줄어요"
+        "한 번에 소량만 나오니까",
+        "기름 양 조절하기도 좋고,"
       ],
       "audio": "audio/s4.wav",
-      "gap": 0.15,
+      "gap": 0.06,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 15.0,
-        "crop": 0.72,
-        "anchor": "top",
+        "start": 45.0,
+        "crop": 1.0,
+        "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [
-          1.0,
-          1.05
-        ]
+        "zoom": [1.0, 1.05]
       }
     },
     {
       "key": "s5",
-      "tts": "에어프라이어 쓸 때도 진짜 편하네요",
+      "tts": "에어프라이어 돌릴 때도 겉면에 싹 코팅하기 편하더라고요.",
       "lines": [
-        "에어프라이어 쓸 때도",
-        "진짜 편하네요"
+        "에어프라이어 돌릴 때도",
+        "겉면에 싹 코팅하기 편하더라고요."
       ],
       "audio": "audio/s5.wav",
-      "gap": 0.15,
+      "gap": 0.25,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 20.0,
-        "crop": 0.72,
-        "anchor": "top",
+        "start": 15.0,
+        "crop": 1.0,
+        "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [
-          1.0,
-          1.05
-        ]
+        "zoom": [1.0, 1.05]
       }
     },
     {
       "key": "s6",
-      "tts": "살살 누르면 방울, 세게 누르면 안개 분사예요",
+      "tts": "게다가 입구도 넓어서 리필할 때 전혀 안 흘리고,",
       "lines": [
-        "살살 누르면 방울,",
-        "세게 누르면 안개 분사예요"
+        "게다가 입구도 넓어서",
+        "리필할 때 전혀 안 흘리고,"
       ],
       "audio": "audio/s6.wav",
-      "gap": 0.15,
+      "gap": 0.06,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 25.0,
-        "crop": 0.72,
-        "anchor": "top",
+        "start": 24.0,
+        "crop": 1.0,
+        "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [
-          1.0,
-          1.05
-        ]
+        "zoom": [1.0, 1.05]
       }
     },
     {
       "key": "s7",
-      "tts": "입구가 넓어서 리필할 때도 안 흘려요",
+      "tts": "다 쓰면 통째로 분해해서 씻고 받침대에 세워 두면 끝이에요.",
       "lines": [
-        "입구가 넓어서",
-        "리필할 때도 안 흘려요"
+        "다 쓰면 통째로 분해해서 씻고",
+        "받침대에 세워 두면 끝이에요."
       ],
       "audio": "audio/s7.wav",
-      "gap": 0.15,
+      "gap": 0.25,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 30.0,
-        "crop": 0.72,
-        "anchor": "top",
+        "start": 54.0,
+        "crop": 1.0,
+        "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [
-          1.0,
-          1.05
-        ]
+        "zoom": [1.0, 1.05]
       }
     },
     {
       "key": "s8",
-      "tts": "프로필 1242번에서 바로 확인해 보세요",
+      "tts": "프로필 1242번에서 바로 확인해 보세요.",
       "lines": [
         "프로필 1242번에서",
-        "바로 확인해 보세요"
+        "바로 확인해 보세요."
       ],
       "audio": "audio/s8.wav",
       "gap": 0.3,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 35.0,
-        "crop": 0.72,
-        "anchor": "top",
+        "start": 81.0,
+        "crop": 1.0,
+        "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [
-          1.0,
-          1.05
-        ]
+        "zoom": [1.0, 1.05]
       }
     }
   ]
