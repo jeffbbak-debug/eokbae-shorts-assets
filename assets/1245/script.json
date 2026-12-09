@@ -16,7 +16,7 @@
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 0.85,
+        "speed": 0.78,
         "zoom": [
           1.0,
           1.0
@@ -34,11 +34,11 @@
       "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 2.38,
+        "start": 2.43,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 0.85,
+        "speed": 0.78,
         "zoom": [
           1.0,
           1.0
@@ -56,11 +56,11 @@
       "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 4.25,
+        "start": 4.27,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 0.85,
+        "speed": 0.78,
         "zoom": [
           1.0,
           1.0
@@ -78,11 +78,11 @@
       "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 6.21,
+        "start": 6.31,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 0.85,
+        "speed": 0.78,
         "zoom": [
           1.0,
           1.0
@@ -100,11 +100,11 @@
       "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 8.19,
+        "start": 8.27,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 0.85,
+        "speed": 0.78,
         "zoom": [
           1.0,
           1.0
@@ -122,11 +122,11 @@
       "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 10.27,
+        "start": 10.37,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 0.85,
+        "speed": 0.78,
         "zoom": [
           1.0,
           1.0
@@ -144,11 +144,11 @@
       "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 12.55,
+        "start": 12.26,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 0.85,
+        "speed": 0.78,
         "zoom": [
           1.0,
           1.0
@@ -166,11 +166,11 @@
       "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 14.76,
+        "start": 14.56,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 0.85,
+        "speed": 0.78,
         "zoom": [
           1.0,
           1.0
