@@ -9,7 +9,7 @@
         "물 고여서 찝찝하잖아요,"
       ],
       "audio": "audio/s1.wav",
-      "gap": 0.06,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
         "start": 0.0,
@@ -17,7 +17,10 @@
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -28,15 +31,18 @@
         "리필만 쏙 집어서 쓰는데,"
       ],
       "audio": "audio/s2.wav",
-      "gap": 0.06,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 2.0,
+        "start": 3.3,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -47,15 +53,18 @@
         "집어 올리면 착 고정돼요."
       ],
       "audio": "audio/s3.wav",
-      "gap": 0.25,
+      "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 4.0,
+        "start": 7.2,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -66,15 +75,18 @@
         "가볍게 닦아 내기 좋고,"
       ],
       "audio": "audio/s4.wav",
-      "gap": 0.06,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 8.0,
+        "start": 10.4,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -85,7 +97,7 @@
         "버튼만 누르면 톡 떨어져요."
       ],
       "audio": "audio/s5.wav",
-      "gap": 0.25,
+      "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
         "start": 15.0,
@@ -93,7 +105,10 @@
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -104,15 +119,18 @@
         "깔끔하게 정리되고,"
       ],
       "audio": "audio/s6.wav",
-      "gap": 0.06,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 17.7,
+        "start": 20.0,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -123,15 +141,18 @@
         "위생적으로 오래 쓸 수 있어요."
       ],
       "audio": "audio/s7.wav",
-      "gap": 0.25,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 19.0,
+        "start": 25.0,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -142,15 +163,18 @@
         "바로 확인해 보세요."
       ],
       "audio": "audio/s8.wav",
-      "gap": 0.3,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 11.0,
+        "start": 28.3,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     }
   ]

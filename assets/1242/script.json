@@ -9,7 +9,7 @@
         "손에 줄줄 흐르는데,"
       ],
       "audio": "audio/s1.wav",
-      "gap": 0.06,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
         "start": 3.0,
@@ -17,7 +17,10 @@
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -28,7 +31,7 @@
         "오일 스프레이로 바꾸니까"
       ],
       "audio": "audio/s2.wav",
-      "gap": 0.06,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
         "start": 9.0,
@@ -36,7 +39,10 @@
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -47,7 +53,7 @@
         "안개처럼 고르게 퍼져요."
       ],
       "audio": "audio/s3.wav",
-      "gap": 0.25,
+      "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
         "start": 42.0,
@@ -55,7 +61,10 @@
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -66,7 +75,7 @@
         "기름 양 조절하기도 좋고,"
       ],
       "audio": "audio/s4.wav",
-      "gap": 0.06,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
         "start": 45.0,
@@ -74,7 +83,10 @@
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -85,7 +97,7 @@
         "겉면에 싹 코팅하기 편하더라고요."
       ],
       "audio": "audio/s5.wav",
-      "gap": 0.25,
+      "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
         "start": 15.0,
@@ -93,7 +105,10 @@
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -104,7 +119,7 @@
         "리필할 때 전혀 안 흘리고,"
       ],
       "audio": "audio/s6.wav",
-      "gap": 0.06,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
         "start": 24.0,
@@ -112,7 +127,10 @@
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -123,7 +141,7 @@
         "받침대에 세워 두면 끝이에요."
       ],
       "audio": "audio/s7.wav",
-      "gap": 0.25,
+      "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
         "start": 54.0,
@@ -131,7 +149,10 @@
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     },
     {
@@ -142,7 +163,7 @@
         "바로 확인해 보세요."
       ],
       "audio": "audio/s8.wav",
-      "gap": 0.3,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
         "start": 81.0,
@@ -150,7 +171,10 @@
         "anchor": "center",
         "focus": 0.5,
         "speed": 1.0,
-        "zoom": [1.0, 1.05]
+        "zoom": [
+          1.0,
+          1.0
+        ]
       }
     }
   ]

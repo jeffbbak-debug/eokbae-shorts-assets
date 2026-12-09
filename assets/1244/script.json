@@ -9,17 +9,17 @@
         "물때 끼죠"
       ],
       "audio": "audio/s1.wav",
-      "gap": 0.15,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
         "start": 0.0,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 1.0,
+        "speed": 0.8,
         "zoom": [
           1.0,
-          1.05
+          1.0
         ]
       }
     },
@@ -31,17 +31,17 @@
         "흡착 선반 붙여봤어요"
       ],
       "audio": "audio/s2.wav",
-      "gap": 0.15,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 2.2,
+        "start": 2.03,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 1.0,
+        "speed": 0.8,
         "zoom": [
           1.0,
-          1.05
+          1.0
         ]
       }
     },
@@ -53,17 +53,17 @@
         "돌리면 고정이 돼요"
       ],
       "audio": "audio/s3.wav",
-      "gap": 0.15,
+      "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 4.4,
+        "start": 3.87,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 1.0,
+        "speed": 0.8,
         "zoom": [
           1.0,
-          1.05
+          1.0
         ]
       }
     },
@@ -75,17 +75,17 @@
         "흔들림이 없네요"
       ],
       "audio": "audio/s4.wav",
-      "gap": 0.15,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 6.6,
+        "start": 6.35,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 1.0,
+        "speed": 0.8,
         "zoom": [
           1.0,
-          1.05
+          1.0
         ]
       }
     },
@@ -97,17 +97,17 @@
         "뚫려 있어요"
       ],
       "audio": "audio/s5.wav",
-      "gap": 0.15,
+      "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 8.8,
+        "start": 8.46,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 1.0,
+        "speed": 0.8,
         "zoom": [
           1.0,
-          1.05
+          1.0
         ]
       }
     },
@@ -119,17 +119,17 @@
         "수건도 걸어요"
       ],
       "audio": "audio/s6.wav",
-      "gap": 0.15,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 11.0,
+        "start": 10.19,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 1.0,
+        "speed": 0.8,
         "zoom": [
           1.0,
-          1.05
+          1.0
         ]
       }
     },
@@ -141,17 +141,17 @@
         "세면대가 싹 비워져요"
       ],
       "audio": "audio/s7.wav",
-      "gap": 0.15,
+      "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 13.2,
+        "start": 12.1,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 1.0,
+        "speed": 0.8,
         "zoom": [
           1.0,
-          1.05
+          1.0
         ]
       }
     },
@@ -163,17 +163,17 @@
         "바로 확인해 보세요"
       ],
       "audio": "audio/s8.wav",
-      "gap": 0.3,
+      "gap": 0.0,
       "video": {
         "src": "raw_clip.mp4",
-        "start": 14.5,
+        "start": 14.25,
         "crop": 1.0,
         "anchor": "center",
         "focus": 0.5,
-        "speed": 1.0,
+        "speed": 0.8,
         "zoom": [
           1.0,
-          1.05
+          1.0
         ]
       }
     }
