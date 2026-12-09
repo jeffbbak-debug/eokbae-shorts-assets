@@ -21,7 +21,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.23
+      ]
     },
     {
       "key": "s2",
@@ -35,15 +38,18 @@
       "video": {
         "src": "raw_clip.mp4",
         "start": 1.89,
-        "crop": 1.0,
-        "anchor": "center",
-        "focus": 0.5,
+        "crop": 0.69,
+        "anchor": "bottom",
+        "focus": 0.0,
         "speed": 0.85,
         "zoom": [
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.36
+      ]
     },
     {
       "key": "s3",
@@ -65,7 +71,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.16
+      ]
     },
     {
       "key": "s4",
@@ -87,7 +96,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.41
+      ]
     },
     {
       "key": "s5",
@@ -109,7 +121,11 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.51
+      ],
+      "caption_start": 0.73
     },
     {
       "key": "s6",
@@ -131,16 +147,19 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        1.3
+      ]
     },
     {
       "key": "s7",
-      "tts": "만 원 초반대로 호텔 욕실처럼 쾌적하게 바꿀 수 있거든요.",
+      "tts": "호텔 욕실처럼 쾌적하게 바꿀 수 있거든요.",
       "lines": [
-        "만 원 초반대로 호텔 욕실처럼",
+        "호텔 욕실처럼",
         "쾌적하게 바꿀 수 있거든요."
       ],
-      "audio": "audio/s7.wav",
+      "audio": "audio/s7_no_price.wav",
       "gap": 0.12,
       "video": {
         "src": "raw_clip.mp4",
@@ -153,7 +172,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        0.7
+      ]
     },
     {
       "key": "s8",
@@ -175,7 +197,10 @@
           1.0,
           1.0
         ]
-      }
+      },
+      "caption_switches": [
+        0.99
+      ]
     }
   ]
 }
