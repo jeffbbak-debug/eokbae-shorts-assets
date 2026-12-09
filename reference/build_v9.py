@@ -174,6 +174,7 @@ def timeline(asset_dir, args):
         s = dict(key=sh["key"], lines=sh["lines"], band_size=sh.get("band_size", BAND_FONT),
                  audio=audio, caption_switches=caption_switches(sh, audio, audio_duration),
                  video=v, wave=d, gap=float(sh.get("gap", args.gap)),
+                 caption_start=float(sh.get("caption_start", 0.0)),
                  dur=d + float(sh.get("gap", args.gap)),
                  video_src=os.path.normpath(os.path.join(asset_dir, v["src"])),
                  fixed_dur_wave=d)
@@ -259,8 +260,13 @@ def main():
                 if now >= fs:
                     bl = min(1.0, max(0.0, (now - fs) * FPS / FADE))
                     frame = Image.blend(frame, frame_of(bykey[nxt], 0.0), bl)
-            cur_line = sh["lines"][bisect_right(sh["caption_switches"], elapsed)]
-            draw_band(frame, cur_line, sh["band_size"])
+            caption = sh
+            line_index = bisect_right(sh["caption_switches"], elapsed)
+            # Keep the previous line visible if its speech carries across the cut.
+            if idx > 0 and elapsed < sh["caption_start"]:
+                caption = bykey[order[idx - 1]]
+                line_index = -1
+            draw_band(frame, caption["lines"][line_index], caption["band_size"])
             frame.save(os.path.join(fdir, f"{f:05d}.png"), compress_level=1)
             if f % 60 == 0:
                 print(f"  frame {f}/{f_end}", flush=True)
