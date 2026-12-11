@@ -1,0 +1,85 @@
+{
+  "voice": "gemini:Alnilam",
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "좁은 주방 상판, 가전 하나만 올려도 꽉 차잖아요.",
+      "lines": [
+        "좁은 주방 상판,",
+        "가전 하나만 올려도 꽉 차잖아요."
+      ],
+      "audio": "audio/s1.wav",
+      "gap": 0.26,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 0.0,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [1.0, 1.0]
+      },
+      "caption_switches": [1.55]
+    },
+    {
+      "key": "s2",
+      "tts": "아래쪽 이동식 선반을 쭉 당겨 에어프라이어를 쏙 넣고,",
+      "lines": [
+        "아래쪽 이동식 선반을 쭉 당겨",
+        "에어프라이어를 쏙 넣고,"
+      ],
+      "audio": "audio/s2.wav",
+      "gap": 0.67,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 4.0,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [1.0, 1.0]
+      },
+      "caption_switches": [2.15]
+    },
+    {
+      "key": "s3",
+      "tts": "옆쪽 이단 바스켓엔 양념통까지 깔끔하게 들어가요.",
+      "lines": [
+        "옆쪽 이단 바스켓엔",
+        "양념통까지 깔끔하게 들어가요."
+      ],
+      "audio": "audio/s3.wav",
+      "gap": 0.20,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 9.0,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [1.0, 1.0]
+      },
+      "caption_switches": [1.65]
+    },
+    {
+      "key": "s4",
+      "tts": "위엔 밥솥까지 올려두니 딱, 프로필 1249번에서 확인해 보세요.",
+      "lines": [
+        "위엔 밥솥까지 올려두니 딱,",
+        "프로필 1249번에서 확인해 보세요."
+      ],
+      "audio": "audio/s4.wav",
+      "gap": 0.0,
+      "video": {
+        "src": "raw_clip.mp4",
+        "start": 12.76,
+        "crop": 1.0,
+        "anchor": "center",
+        "focus": 0.5,
+        "speed": 1.0,
+        "zoom": [1.0, 1.0]
+      },
+      "caption_switches": [2.10]
+    }
+  ]
+}
