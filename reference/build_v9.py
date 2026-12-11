@@ -120,6 +120,12 @@ def draw_band(img, line, size=BAND_FONT):
     wm = "@eokbae_item"
     wx = (W - wf.getlength(wm)) / 2
     d.text((wx, by0 + box_h + 10), wm, font=wf, fill=(255, 255, 255, 175))
+    ad_f = font(28, xb=False)
+    ad_txt = "[광고]"
+    ad_x = W - 48 - ad_f.getlength(ad_txt)
+    ad_y = 115
+    d.text((ad_x + 1, ad_y + 1), ad_txt, font=ad_f, fill=(0, 0, 0, 85))
+    d.text((ad_x, ad_y), ad_txt, font=ad_f, fill=(255, 255, 255, 145))
 
 
 def clip_duration(path):
