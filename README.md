@@ -22,17 +22,18 @@ python3 reference/build_v9.py assets/{상품번호} --out out/{상품번호}.mp4
 python3 reference/build_shorts.py assets/{상품번호} out/{상품번호}.mp4
 ```
 
-### 브라우저에서 쇼츠 편집
+### 원본 분석부터 TTS·편집까지
 
-FFmpeg(`ffprobe` 포함)와 Pillow가 설치된 환경에서 레포 루트에서 실행한다.
+제작 에이전트가 장면 타임라인과 시각이 표시된 프레임 시트를 생성한다. 실제 동작과 상품을 보고 훅, 시연, 프로필 안내 순서로 컷 대본을 작성한다. v9 대본의 `shots[].video.start`에 화면 시작점을, `lines`에 발화·표시 순서대로 자막을 넣는다.
 
 ```bash
-python3 reference/shorts_editor.py
+python3 reference/edit_shorts.py analyze assets/1248/raw_clip.mp4 --out out/1248-analysis
+python3 reference/edit_shorts.py render assets/1248 --script out/1248-plan.json --out out/edits/1248
 ```
 
-브라우저에서 [쇼츠 편집기](http://127.0.0.1:8765)를 열고 상품을 선택한다. 컷 순서·시작점·배속·크롭·자막과 전환 시각을 조정한 뒤 **MP4 내보내기**를 누른다. 자막 전환점은 나레이션 WAV 시작 기준의 초 단위 값이며 쉼표로 구분한다. 비우면 v9 빌더가 발성 구간을 기준으로 추정한다. 자막 문구를 편집한 경우 원래 녹음과 맞는지 확인한다.
+기본 한국어 음성은 Google Cloud TTS `ko-KR-Neural2-A`다. 제작 환경의 애플리케이션 기본 자격 증명(ADC)이나 `GOOGLE_TTS_ACCESS_TOKEN`, `GOOGLE_TTS_API_KEY`를 사용한다. ADC를 사용할 때는 `google-auth[requests]`를 설치한다. 발화 줄 사이 SSML 마크 반환값을 WAV 시작 기준 자막 전환점으로 사용한다. 기존 대사와 자막을 그대로 쓸 때는 `--reuse-audio`로 저장소 WAV를 사용한다.
 
-렌더링 결과와 편집 대본은 `out/edits/` 아래에 저장된다. 원본 `script.json`, `final.mp4`와 게시용 메타데이터는 덮어쓰지 않는다.
+최종 MP4, 사용한 대본, 새로 합성한 WAV와 검수 결과를 지정한 폴더에 저장한다. 검수 결과에서 길이, 영상 규격, 컷별 자막 전환점과 검은 화면·정지·무음 후보를 확인한다. 검수 후보는 프레임 시트와 영상에서 실제 화면을 대조한다.
 
 ## 2. v9 제작과 검수
 
