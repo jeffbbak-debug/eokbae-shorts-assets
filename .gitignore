@@ -19,3 +19,5 @@ __pycache__/
 # 코덱스는 edge-tts를 직접 호출하지 않고 이 파일을 그대로 쓴다.
 !assets/*/audio/
 !assets/*/audio/*.wav
+
+/out/edits/

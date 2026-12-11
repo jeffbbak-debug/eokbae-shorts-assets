@@ -170,7 +170,9 @@ def prep_video_frames(shot, dur, work):
 
 
 def timeline(asset_dir, args):
-    script = json.load(open(os.path.join(asset_dir, "script.json"), encoding="utf-8"))
+    script_path = args.script or os.path.join(asset_dir, "script.json")
+    with open(script_path, encoding="utf-8") as script_file:
+        script = json.load(script_file)
     shots, problems = [], []
     for sh in script["shots"]:
         audio = os.path.normpath(os.path.join(asset_dir, sh["audio"]))
@@ -206,6 +208,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("asset_dir")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--script", help="read an edited script while keeping the asset directory")
+    ap.add_argument("--work-dir", help="directory for intermediate render files")
     ap.add_argument("--stage", default="all",
                     choices=["all", "prep", "frames", "audio", "encode"])
     ap.add_argument("--f0", type=int, default=0)
@@ -220,7 +224,7 @@ def main():
     asset_dir = os.path.abspath(a.asset_dir)
     out_path = os.path.abspath(a.out) if a.out else os.path.join(
         "/workspace/downloads", "xhs_long_clip_preview_v7.mp4")
-    work = os.path.join("/workspace/downloads", "_build", os.path.basename(asset_dir))
+    work = a.work_dir or os.path.join("/workspace/downloads", "_build", os.path.basename(asset_dir))
     os.makedirs(work, exist_ok=True)
     fdir = os.path.join(work, "frames")
 

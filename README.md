@@ -22,6 +22,18 @@ python3 reference/build_v9.py assets/{상품번호} --out out/{상품번호}.mp4
 python3 reference/build_shorts.py assets/{상품번호} out/{상품번호}.mp4
 ```
 
+### 브라우저에서 쇼츠 편집
+
+FFmpeg(`ffprobe` 포함)와 Pillow가 설치된 환경에서 레포 루트에서 실행한다.
+
+```bash
+python3 reference/shorts_editor.py
+```
+
+브라우저에서 [쇼츠 편집기](http://127.0.0.1:8765)를 열고 상품을 선택한다. 컷 순서·시작점·배속·크롭·자막과 전환 시각을 조정한 뒤 **MP4 내보내기**를 누른다. 자막 전환점은 나레이션 WAV 시작 기준의 초 단위 값이며 쉼표로 구분한다. 비우면 v9 빌더가 발성 구간을 기준으로 추정한다. 자막 문구를 편집한 경우 원래 녹음과 맞는지 확인한다.
+
+렌더링 결과와 편집 대본은 `out/edits/` 아래에 저장된다. 원본 `script.json`, `final.mp4`와 게시용 메타데이터는 덮어쓰지 않는다.
+
 ## 2. v9 제작과 검수
 
 | 항목 | 최신 기준 |
