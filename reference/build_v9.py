@@ -170,10 +170,13 @@ def prep_video_frames(shot, dur, work):
 
 
 def timeline(asset_dir, args):
-    script = json.load(open(os.path.join(asset_dir, "script.json"), encoding="utf-8"))
+    script_path = args.script or os.path.join(asset_dir, "script.json")
+    with open(script_path, encoding="utf-8") as script_file:
+        script = json.load(script_file)
     shots, problems = [], []
+    audio_dir = getattr(args, "audio_dir", None) or asset_dir
     for sh in script["shots"]:
-        audio = os.path.normpath(os.path.join(asset_dir, sh["audio"]))
+        audio = os.path.normpath(os.path.join(audio_dir, sh["audio"]))
         audio_duration = wav_dur(audio)
         d = sh.get("duration") or audio_duration
         v = dict(sh["video"])
@@ -206,6 +209,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("asset_dir")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--script", help="read an edited script while keeping the asset directory")
+    ap.add_argument("--work-dir", help="directory for intermediate render files")
+    ap.add_argument("--audio-dir", help="base directory for narration paths in the script")
     ap.add_argument("--stage", default="all",
                     choices=["all", "prep", "frames", "audio", "encode"])
     ap.add_argument("--f0", type=int, default=0)
@@ -215,12 +221,14 @@ def main():
     ap.add_argument("--tail", type=float, default=0.25)
     ap.add_argument("--bgm-gain", type=float, default=0.22)
     ap.add_argument("--keep-work", action="store_true")
+    ap.add_argument("--continuous-video", action="store_true",
+                    help="play source frames at the specified speed through each cut")
     a = ap.parse_args()
 
     asset_dir = os.path.abspath(a.asset_dir)
     out_path = os.path.abspath(a.out) if a.out else os.path.join(
         "/workspace/downloads", "xhs_long_clip_preview_v7.mp4")
-    work = os.path.join("/workspace/downloads", "_build", os.path.basename(asset_dir))
+    work = a.work_dir or os.path.join("/workspace/downloads", "_build", os.path.basename(asset_dir))
     os.makedirs(work, exist_ok=True)
     fdir = os.path.join(work, "frames")
 
@@ -241,6 +249,8 @@ def main():
             ap.error("Missing source video: " + ", ".join(missing_sources))
         for s in shots:
             s["frames"] = prep_video_frames(s, s["frame_dur"], work)
+            if not s["frames"]:
+                ap.error(f"{s['key']}: no source frames at {s['video'].get('start', 0)}s")
             print(f"  prep {s['key']}: {len(s['frames'])} frames")
 
     if a.stage in ("all", "frames"):
@@ -258,8 +268,14 @@ def main():
             idx = max(i for i, k in enumerate(order) if starts[k] <= now + 1e-6)
             sh = bykey[order[idx]]
             elapsed = now - starts[sh["key"]]
-            prog = min(1.0, max(0.0, elapsed / max(1e-6, sh["wave"])))
-            frame = frame_of(sh, prog)
+            if a.continuous_video:
+                frames = sh["frames"]
+                frame_index = min(len(frames) - 1, max(0, round(elapsed * FPS)))
+                with Image.open(frames[frame_index]) as source_frame:
+                    frame = source_frame.convert("RGB")
+            else:
+                prog = min(1.0, max(0.0, elapsed / max(1e-6, sh["wave"])))
+                frame = frame_of(sh, prog)
             if idx + 1 < len(order):
                 nxt = order[idx + 1]
                 fs = starts[nxt] - FADE / FPS

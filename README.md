@@ -22,6 +22,19 @@ python3 reference/build_v9.py assets/{상품번호} --out out/{상품번호}.mp4
 python3 reference/build_shorts.py assets/{상품번호} out/{상품번호}.mp4
 ```
 
+### 원본 분석부터 TTS·편집까지
+
+제작 에이전트가 장면 타임라인과 시각이 표시된 프레임 시트를 생성한다. 실제 동작과 상품을 보고 훅, 시연, 프로필 안내 순서로 컷 대본을 작성한다. v9 대본의 `shots[].video.start`에 화면 시작점을, `lines`에 발화·표시 순서대로 자막을 넣는다.
+
+```bash
+python3 reference/edit_shorts.py analyze assets/1248/raw_clip.mp4 --out out/1248-analysis
+python3 reference/edit_shorts.py render assets/1248 --script out/1248-plan.json --out out/edits/1248
+```
+
+기본 한국어 음성은 Google Cloud TTS `ko-KR-Neural2-A`다. 제작 환경의 애플리케이션 기본 자격 증명(ADC)이나 `GOOGLE_TTS_ACCESS_TOKEN`, `GOOGLE_TTS_API_KEY`를 사용한다. ADC를 사용할 때는 `google-auth[requests]`를 설치한다. 발화 줄 사이 SSML 마크 반환값을 WAV 시작 기준 자막 전환점으로 사용한다. 기존 대사와 자막을 그대로 쓸 때는 `--reuse-audio`로 저장소 WAV를 사용한다.
+
+최종 MP4, 사용한 대본, 새로 합성한 WAV와 검수 결과를 지정한 폴더에 저장한다. 검수 결과에서 길이, 영상 규격, 컷별 자막 전환점과 검은 화면·정지·무음 후보를 확인한다. 검수 후보는 프레임 시트와 영상에서 실제 화면을 대조한다.
+
 ## 2. v9 제작과 검수
 
 | 항목 | 최신 기준 |
