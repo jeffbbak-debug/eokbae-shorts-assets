@@ -1,0 +1,35 @@
+{
+  "profileNumber": 1260,
+  "profileListingVerified": false,
+  "product": "벽걸이 욕실 코너 선반",
+  "preview": true,
+  "voice": "gemini:Aoede",
+  "targetSeconds": 16,
+  "tempo": 1,
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "이 선반, 전 아래쪽이 더 맘에 들어요."
+    },
+    {
+      "key": "s2",
+      "tts": "욕실 모서리에 딱 붙여서, 샴푸랑 바디워시 올려놓고요."
+    },
+    {
+      "key": "s3",
+      "tts": "여기 보세요."
+    },
+    {
+      "key": "s4",
+      "tts": "가운데는 수건, 양옆 고리엔 샤워볼이랑 솔까지 걸려요."
+    },
+    {
+      "key": "s5",
+      "tts": "물은 이 틈으로 쭉 빠지고요."
+    },
+    {
+      "key": "s6",
+      "tts": "프로필 천이백육십 번 확인해 보세요."
+    }
+  ]
+}
