@@ -4,29 +4,38 @@
   "video": "Live footage only, loop as needed. No stills.",
   "shots": [
     {
-      "start": 0,
+      "key": "s1",
       "role": "hook",
-      "tts": "트리 놓을 자리 없다고요? 현관문 하나면 돼요."
+      "tts": "트리 놓을 자리 없다고요? 현관문 하나면 돼요.",
+      "audio": "audio/s1.wav"
     },
     {
-      "start": 4.12,
+      "key": "s2",
       "role": "product",
-      "tts": "이건 자석으로 착 붙이는 트리 도어벨이에요."
+      "tts": "눈 쌓인 트리에 노란 별까지, 이게 도어벨이에요.",
+      "audio": "audio/s2.wav"
     },
     {
-      "start": 7.98,
+      "key": "s3",
       "role": "detail",
-      "tts": "눈 쌓인 트리에 노란 별, 아래엔 작은 종이 달려 있어요."
+      "tts": "철제 현관문에 자석으로 착 붙이면 끝!",
+      "audio": "audio/s3.wav"
     },
     {
-      "start": 13.18,
-      "role": "bell",
-      "tts": "문을 열 때마다 딸랑!"
+      "key": "s4",
+      "role": "feature",
+      "tts": "문을 열 때마다 작은 종이 딸랑 울려요.",
+      "audio": "audio/s4.wav"
     },
     {
-      "start": 15.92,
-      "role": "close",
-      "tts": "집에 들어서는 순간부터 크리스마스 기분이 나요."
+      "key": "s5",
+      "role": "cta",
+      "tts": "프로필 링크에서 트리 도어벨을 검색해 보세요.",
+      "audio": "audio/s5.wav"
     }
-  ]
+  ],
+  "voice": "gemini:Aoede",
+  "targetSeconds": 20,
+  "tempo": 1,
+  "profileListingVerified": false
 }
