@@ -1,0 +1,43 @@
+{
+  "profileNumber": 1259,
+  "profileListingVerified": false,
+  "product": "롤 포장지 커터",
+  "preview": true,
+  "voice": "gemini:Aoede",
+  "targetSeconds": 20,
+  "tempo": 1,
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "포장지 자를 때, 왜 꼭 끝에 가서 삐뚤어질까요?"
+    },
+    {
+      "key": "s2",
+      "tts": "이걸 포장지 롤에 쏙 끼우고,"
+    },
+    {
+      "key": "s3",
+      "tts": "상자 크기에 맞춰서 종이를 당겨 주세요."
+    },
+    {
+      "key": "s4",
+      "tts": "여기 보이시죠?"
+    },
+    {
+      "key": "s5",
+      "tts": "이 틈에 종이 끝을 걸고,"
+    },
+    {
+      "key": "s6",
+      "tts": "그대로 쭉 밀어주면,"
+    },
+    {
+      "key": "s7",
+      "tts": "이렇게 일자로 깔끔하게 잘려요."
+    },
+    {
+      "key": "s8",
+      "tts": "프로필 천이백오십구 번 확인해 보세요."
+    }
+  ]
+}
