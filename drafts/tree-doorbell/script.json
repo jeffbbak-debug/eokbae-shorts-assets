@@ -1,18 +1,32 @@
 {
-  "duration": 12,
+  "duration": 20,
   "preview": true,
+  "video": "Live footage only, loop as needed. No stills.",
   "shots": [
     {
-      "start": 0.1,
-      "tts": "크리스마스 트리, 현관문에 달아 보셨어요?"
+      "start": 0,
+      "role": "hook",
+      "tts": "트리 놓을 자리 없다고요? 현관문 하나면 돼요."
     },
     {
-      "start": 4.1,
-      "tts": "자석으로 착 붙이는 트리 도어벨이에요."
+      "start": 4.12,
+      "role": "product",
+      "tts": "이건 자석으로 착 붙이는 트리 도어벨이에요."
     },
     {
-      "start": 7.45,
-      "tts": "문을 열 때마다, 작은 종이 딸랑 울려요."
+      "start": 7.98,
+      "role": "detail",
+      "tts": "눈 쌓인 트리에 노란 별, 아래엔 작은 종이 달려 있어요."
+    },
+    {
+      "start": 13.18,
+      "role": "bell",
+      "tts": "문을 열 때마다 딸랑!"
+    },
+    {
+      "start": 15.92,
+      "role": "close",
+      "tts": "집에 들어서는 순간부터 크리스마스 기분이 나요."
     }
   ]
 }
