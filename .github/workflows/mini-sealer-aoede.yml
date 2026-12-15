@@ -1,0 +1,47 @@
+name: Mini sealer Aoede
+on:
+  push:
+    branches: [work/mini-sealer-aoede]
+    paths: [.github/workflows/mini-sealer-aoede.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/work/mini-sealer-aoede' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate sealer voice only
+        working-directory: drafts/mini-sealer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, wave, pathlib, urllib.request
+          key = os.getenv("GEMINI_API_KEY")
+          if not key:
+              raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts-preview:generateContent"
+          pathlib.Path("audio").mkdir(exist_ok=True)
+          for i, shot in enumerate(json.load(open("script.json"))["shots"], 1):
+              prompt = "Read in natural, bright conversational Korean, brisk with short pauses. Lift question endings. Say only the Korean text below.\n" + shot["tts"]
+              body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+              with urllib.request.urlopen(req,timeout=60) as res:
+                  data = json.load(res)["candidates"][0]["content"]["parts"][0]["inlineData"]
+              pcm = base64.b64decode(data["data"])
+              assert "24000" in data["mimeType"] and len(pcm)>4800
+              with wave.open(f"audio/s{i}.wav","wb") as f:
+                  f.setparams((1,2,24000,0,"NONE","not compressed"))
+                  f.writeframes(pcm)
+              print(i, len(pcm)/48000)
+          PY
+      - name: Store only the generated narration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drafts/mini-sealer/audio/s{1..5}.wav
+          git commit -m "Save mini sealer Aoede source narration"
+          git push origin HEAD:work/mini-sealer-aoede
