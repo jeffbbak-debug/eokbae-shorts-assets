@@ -39,11 +39,17 @@ jobs:
                   f.setparams((1,2,24000,0,"NONE","not compressed"))
                   f.writeframes(pcm)
               print(i, len(pcm)/48000)
+          with wave.open("aoede.wav","wb") as output:
+              output.setparams((1,2,24000,0,"NONE","not compressed"))
+              for i in range(1,6):
+                  with wave.open(f"audio/s{i}.wav","rb") as part:
+                      output.writeframes(part.readframes(part.getnframes()))
+          print("Aoede WAV ready")
           PY
       - name: Store only the generated narration
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add drafts/mini-sealer/audio/s{1..5}.wav
+          git add drafts/mini-sealer/audio/s{1..5}.wav drafts/mini-sealer/aoede.wav
           git commit -m "Save mini sealer Aoede source narration"
           git push origin HEAD:work/mini-sealer-aoede
