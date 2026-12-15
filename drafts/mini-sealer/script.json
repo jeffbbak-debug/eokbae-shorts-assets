@@ -7,7 +7,8 @@
   "shots": [
     {
       "key": "s1",
-      "tts": "먹다 남은 과자, 봉지째 다시 밀봉할 수 있거든요? 이게 미니 실링기예요.",
+      "role": "hook",
+      "tts": "먹다 남은 과자, 아직도 집게로 막으세요? 이게 미니 실링기예요.",
       "audio": "audio/s1.wav",
       "sourceRanges": [
         [
@@ -18,7 +19,8 @@
     },
     {
       "key": "s2",
-      "tts": "봉지 두께에 맞춰 단계를 고르고 꾹 누르면, 열로 입구가 붙어요.",
+      "role": "product",
+      "tts": "봉지 두께에 맞춰 꾹 누르면 열로 밀봉돼요.",
       "audio": "audio/s2.wav",
       "sourceRanges": [
         [
@@ -33,20 +35,14 @@
     },
     {
       "key": "s3",
-      "tts": "다시 열 땐 내장 커터로 쓱.",
+      "role": "detail",
+      "tts": "뜯을 땐 내장 커터로 쓱! 충전은 씨타입으로 하고요.",
       "audio": "audio/s3.wav",
       "sourceRanges": [
         [
           37.533,
           41.5
-        ]
-      ]
-    },
-    {
-      "key": "s4",
-      "tts": "충전은 씨타입으로 하고요.",
-      "audio": "audio/s4.wav",
-      "sourceRanges": [
+        ],
         [
           41.533,
           43.8
@@ -54,15 +50,29 @@
       ]
     },
     {
-      "key": "s5",
-      "tts": "다 쓰면 뒷면에 자석이 있어서 냉장고에 착 붙여 두면 돼요.",
-      "audio": "audio/s5.wav",
+      "key": "s4",
+      "role": "feature",
+      "tts": "다 쓰면 자석으로 냉장고에 착!",
+      "audio": "audio/s4.wav",
       "sourceRanges": [
         [
           43.8,
+          45.25
+        ]
+      ]
+    },
+    {
+      "key": "s5",
+      "role": "cta",
+      "tts": "프로필 링크에서 미니 실링기를 검색해 보세요.",
+      "audio": "audio/s5.wav",
+      "sourceRanges": [
+        [
+          45.25,
           46.7
         ]
       ]
     }
-  ]
+  ],
+  "profileListingVerified": false
 }
