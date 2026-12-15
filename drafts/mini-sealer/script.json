@@ -1,0 +1,68 @@
+{
+  "voice": "gemini:Aoede",
+  "targetSeconds": 20,
+  "pitchSemitones": 1,
+  "tempo": 1,
+  "source": "https://www.lazada.com.ph/videodetail/?video_id=8000151432410",
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "먹다 남은 과자, 봉지째 다시 밀봉할 수 있거든요? 이게 미니 실링기예요.",
+      "audio": "audio/s1.wav",
+      "sourceRanges": [
+        [
+          5,
+          8
+        ]
+      ]
+    },
+    {
+      "key": "s2",
+      "tts": "봉지 두께에 맞춰 단계를 고르고 꾹 누르면, 열로 입구가 붙어요.",
+      "audio": "audio/s2.wav",
+      "sourceRanges": [
+        [
+          8,
+          10.33
+        ],
+        [
+          29.233,
+          32.23
+        ]
+      ]
+    },
+    {
+      "key": "s3",
+      "tts": "다시 열 땐 내장 커터로 쓱.",
+      "audio": "audio/s3.wav",
+      "sourceRanges": [
+        [
+          37.533,
+          41.5
+        ]
+      ]
+    },
+    {
+      "key": "s4",
+      "tts": "충전은 씨타입으로 하고요.",
+      "audio": "audio/s4.wav",
+      "sourceRanges": [
+        [
+          41.533,
+          43.8
+        ]
+      ]
+    },
+    {
+      "key": "s5",
+      "tts": "다 쓰면 뒷면에 자석이 있어서 냉장고에 착 붙여 두면 돼요.",
+      "audio": "audio/s5.wav",
+      "sourceRanges": [
+        [
+          43.8,
+          46.7
+        ]
+      ]
+    }
+  ]
+}
