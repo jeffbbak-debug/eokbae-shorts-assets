@@ -1,0 +1,35 @@
+{
+  "profileNumber": 1258,
+  "profileListingVerified": false,
+  "product": "접이식 귤 필러",
+  "preview": true,
+  "voice": "gemini:Aoede",
+  "targetSeconds": 20,
+  "tempo": 1,
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "귤 까고 나면 손톱 밑에 다 끼죠?"
+    },
+    {
+      "key": "s2",
+      "tts": "이 귤 필러를 펼쳐서 껍질에 살짝 선을 그어 주세요."
+    },
+    {
+      "key": "s3",
+      "tts": "이 틈을 잡고 쓱! 손톱으로 파낼 필요 없죠."
+    },
+    {
+      "key": "s4",
+      "tts": "근데 이거 접으면요?"
+    },
+    {
+      "key": "s5",
+      "tts": "여기 한 조각 끼우고 당기면 속껍질까지 쫙 벌어져요."
+    },
+    {
+      "key": "s6",
+      "tts": "프로필 천이백오십팔 번 확인해 보세요."
+    }
+  ]
+}
