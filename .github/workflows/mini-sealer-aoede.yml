@@ -27,29 +27,34 @@ jobs:
           pathlib.Path("audio").mkdir(exist_ok=True)
           script = json.load(open("script.json"))
           assert script["profileNumber"] == 1256 and script["voice"] == "gemini:Aoede"
-          for i, shot in enumerate(script["shots"], 1):
-              prompt = "Read in natural, bright conversational Korean, a semitone brighter than usual with short pauses, aiming for a 19 second read in total across the five lines. Lift question endings. Say only the Korean text below.\n" + shot["tts"]
-              body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
-              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
-              with urllib.request.urlopen(req,timeout=60) as res:
-                  data = json.load(res)["candidates"][0]["content"]["parts"][0]["inlineData"]
-              pcm = base64.b64decode(data["data"])
-              assert "24000" in data["mimeType"] and len(pcm)>4800
-              with wave.open(f"audio/s{i}.wav","wb") as f:
-                  f.setparams((1,2,24000,0,"NONE","not compressed"))
+          import re, urllib.error
+          prompt = "약 19초, 한국어로 친구에게 살림 팁을 알려주듯 자연스럽고 밝게. 반음 높게, 첫 질문은 호기심 있게, 번호를 또렷하게. 아래 대본만 읽기.\\n".replace("\\n","\n") + " ".join(s["tts"] for s in script["shots"])
+          body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
+          req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+          try:
+              with urllib.request.urlopen(req,timeout=150) as res:
+                  result=json.load(res)
+          except urllib.error.HTTPError as e:
+              print("Gemini error", e.code)
+              raise
+          data = result["candidates"][0]["content"]["parts"][0]["inlineData"]
+          pcm = base64.b64decode(data["data"])
+          mime = data.get("mimeType","")
+          print("audio",mime[:70],len(pcm),pcm[:4]==b"RIFF")
+          if len(pcm)<4800: raise SystemExit("Short response")
+          if pcm.startswith(b'RIFF'):
+              pathlib.Path("aoede.wav").write_bytes(pcm)
+          else:
+              rate=re.search(r"rate=(\d+)",mime)
+              with wave.open("aoede.wav","wb") as f:
+                  f.setparams((1,2,int(rate[1]) if rate else 24000,0,"NONE","not compressed"))
                   f.writeframes(pcm)
-              print(i, len(pcm)/48000)
-          with wave.open("aoede.wav","wb") as output:
-              output.setparams((1,2,24000,0,"NONE","not compressed"))
-              for i in range(1,6):
-                  with wave.open(f"audio/s{i}.wav","rb") as part:
-                      output.writeframes(part.readframes(part.getnframes()))
-          print("Aoede WAV ready")
+          with wave.open("aoede.wav","rb") as f: print("duration",f.getnframes()/f.getframerate())
           PY
       - name: Store only the generated narration
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add drafts/mini-sealer/audio/s{1..5}.wav drafts/mini-sealer/aoede.wav
+          git add drafts/mini-sealer/aoede.wav
           git commit -m "Save mini sealer Aoede source narration"
           git push origin HEAD:work/mini-sealer-aoede
