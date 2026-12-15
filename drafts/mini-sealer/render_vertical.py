@@ -1,6 +1,18 @@
-import re,subprocess as sp, pathlib, sys
-if not pathlib.Path("aoede.wav").exists(): sys.exit("Provide the 20-second 1256 Gemini Aoede narration as aoede.wav")
-sp.run(["ffmpeg","-y","-v","error","-i","aoede.wav","-af","apad,atrim=duration=20,loudnorm=I=-16:TP=-1.5:LRA=7","-ar","48000","voice.wav"],check=True)
+import wave, numpy as np
+with wave.open('aoede.wav') as w:
+ a=np.frombuffer(w.readframes(w.getnframes()),dtype='<i2').copy()
+ assert w.getframerate()==24000 and len(a)==419280, 'Use the verified 17.47s 1256 source recording'
+a[:100]=(a[:100]*np.linspace(0,1,100)).astype('int16')
+a[-180:]=(a[-180:]*np.linspace(1,0,180)).astype('int16')
+chunks=[];prev=0
+for stop,gap in [(4.7,.15),(7.91,.18),(10.21,.24),(11.91,.26),(14.24,.46),(17.47,.40)]:
+ n=round(stop*24000);chunks.extend([np.zeros(round(gap*24000),dtype='<i2'),a[prev:n]]);prev=n
+out=np.concatenate(chunks)
+with wave.open('narr.wav','wb') as w:
+ w.setparams((1,2,24000,0,'NONE','NONE'));w.writeframes(np.pad(out,(0,480000-len(out))).tobytes())
+import subprocess as sp
+sp.run('ffmpeg -v error -y -i narr.wav -af loudnorm=I=-16:TP=-1.8:LRA=7 -ar 48000 -ac 2 -t 20 mixed.wav'.split(),check=True)
+import re,subprocess as sp
 from PIL import Image,ImageDraw,ImageFont
 FONT_XB='ExtraBold.otf'
 FONT_B='Bold.otf'
@@ -68,12 +80,9 @@ def draw_band(img, line, size=BAND_FONT):
 
 
 
-shots=[(610,689,78,125,87),(152,236,69,119,156),(241,309,52,153,143),(877,961,62,54,72),(1126,1181,33,207,220),(1195,1245,38,126,122),(1246,1314,79,0,42),(1314,1360,84,120,158),(1360,1400,65,163,155),(1007,1116,40,101,123)]
-# finish with magnet
-shots[6:]=[(1246,1314,79,0,42),(1314,1354,70,115,158),(1354,1400,80,158,158),(1042,1117,39,110,110)]
-shots.insert(4,shots.pop())
+shots=[(610,689,86,125,87),(152,236,65,119,156),(241,309,42,153,143),(877,961,62,54,72),(1126,1181,32,207,220),(1195,1245,46,126,122),(1246,1314,64,0,42),(1314,1354,65,115,158),(1354,1400,70,158,155),(1041,1117,68,110,110)]
 assert sum(x[2] for x in shots)==600
-captions=[(0,'먹다 남은 과자'),(33,'아직도 집게로 막으세요?'),(78,'이게 미니 실링기예요'),(147,'봉지 두께에 맞춰'),(199,'꾹 누르면 열로 밀봉돼요'),(300,'뜯을 땐 내장 커터로 쓱!'),(371,'충전은 C타입으로'),(450,'다 쓰면 자석으로 냉장고에 착!'),(511,'프로필 1256번 검색해 보세요')]
+captions=[(0,'먹다 남은 과자'),(34,'아직도 집게로 막으세요?'),(86,'이게 미니 실링기예요'),(151,'봉지 두께에 맞춰'),(193,'꾹 누르면 열로 밀봉돼요'),(255,'뜯을 땐 내장 커터로 쓱!'),(333,'충전은 C타입으로 하고요'),(397,'다 쓰면 자석으로 냉장고에 착!'),(480,'프로필 1256번 검색해 보세요')]
 for i,(_,s) in enumerate(captions):
  BAND_TEXT_CY=420 if i==6 else 1400
  im=Image.new('RGBA',(1080,1920));draw_band(im,s);im.save(f'v{i}.png')
@@ -85,4 +94,4 @@ inputs=[]
 for i,(start,s) in enumerate(captions):
  end=captions[i+1][0] if i+1<len(captions) else 600
  inputs+=['-i',f'v{i}.png'];fs.append(f"[base{i}][{i+1}:v]overlay=0:0:enable='between(n,{start},{end-1})'[base{i+1}]")
-sp.run(['ffmpeg','-v','error','-y','-filter_complex_threads','3','-i','raw.mp4']+inputs+['-i','voice.wav','-filter_complex',';'.join(fs),'-map','[base9]','-map','10:a','-c:a','aac','-ac','2','-b:a','128k','-c:v','libx264','-threads','4','-preset','veryfast','-crf','18','-g','30','-r','30','-pix_fmt','yuv420p','-movflags','+faststart','1256-narrated.mp4'],check=True)
+sp.run(['ffmpeg','-v','error','-y','-filter_complex_threads','3','-i','raw.mp4']+inputs+['-i','mixed.wav','-filter_complex',';'.join(fs),'-map','[base9]','-map','10:a','-c:a','aac','-ac','2','-b:a','128k','-c:v','libx264','-threads','4','-preset','veryfast','-crf','18','-g','30','-r','30','-pix_fmt','yuv420p','-movflags','+faststart','1256-Aoede.mp4'],check=True)
