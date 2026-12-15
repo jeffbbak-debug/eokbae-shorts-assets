@@ -1,0 +1,35 @@
+{
+  "profileNumber": 1260,
+  "profileListingVerified": false,
+  "product": "욕실 6단 코너 선반",
+  "preview": true,
+  "voice": "gemini:Aoede",
+  "targetSeconds": 20,
+  "tempo": 1,
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "샴푸 한 번 짜려고 매번 허리 숙이세요?"
+    },
+    {
+      "key": "s2",
+      "tts": "여기, 샤워 부스 옆에 남는 구석 보이시죠?"
+    },
+    {
+      "key": "s3",
+      "tts": "이렇게 모서리에 딱 맞는 선반을 놓고, 자주 쓰는 샴푸는 맨 위에 쏙."
+    },
+    {
+      "key": "s4",
+      "tts": "그러고도 밑에 다섯 칸이나 남아요."
+    },
+    {
+      "key": "s5",
+      "tts": "물 빠지라고 바닥에 구멍도 나 있고요."
+    },
+    {
+      "key": "s6",
+      "tts": "프로필 천이백육십 번 확인해 보세요."
+    }
+  ]
+}
