@@ -23,10 +23,12 @@ jobs:
           key = os.getenv("GEMINI_API_KEY")
           if not key:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
-          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts-preview:generateContent"
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          for i, shot in enumerate(json.load(open("script.json"))["shots"], 1):
-              prompt = "Read in natural, bright conversational Korean, brisk with short pauses. Lift question endings. Say only the Korean text below.\n" + shot["tts"]
+          script = json.load(open("script.json"))
+          assert script["profileNumber"] == 1256 and script["voice"] == "gemini:Aoede"
+          for i, shot in enumerate(script["shots"], 1):
+              prompt = "Read in natural, bright conversational Korean, a semitone brighter than usual with short pauses, aiming for a 19 second read in total across the five lines. Lift question endings. Say only the Korean text below.\n" + shot["tts"]
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               with urllib.request.urlopen(req,timeout=60) as res:
