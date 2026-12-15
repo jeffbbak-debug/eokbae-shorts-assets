@@ -1,0 +1,35 @@
+{
+  "profileNumber": 1261,
+  "profileListingVerified": false,
+  "product": "확장형 아일랜드 식탁",
+  "preview": true,
+  "voice": "gemini:Aoede",
+  "targetSeconds": 18,
+  "tempo": 1,
+  "shots": [
+    {
+      "key": "s1",
+      "tts": "소파 옆에 식탁 놓을 자리가 어디 있냐고요?"
+    },
+    {
+      "key": "s2",
+      "tts": "평소엔 이렇게 쏙 넣어두고,"
+    },
+    {
+      "key": "s3",
+      "tts": "밥 먹을 땐 옆으로 쭉 당겨요."
+    },
+    {
+      "key": "s4",
+      "tts": "서랍엔 그릇, 옆문엔 양념까지."
+    },
+    {
+      "key": "s5",
+      "tts": "여기서 폰 충전도 돼요."
+    },
+    {
+      "key": "s6",
+      "tts": "프로필 천이백육십일 번 확인해 보세요."
+    }
+  ]
+}
