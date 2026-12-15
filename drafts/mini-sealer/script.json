@@ -15,7 +15,8 @@
           5,
           8
         ]
-      ]
+      ],
+      "startGuide": 0
     },
     {
       "key": "s2",
@@ -31,7 +32,8 @@
           29.233,
           32.23
         ]
-      ]
+      ],
+      "startGuide": 4.35
     },
     {
       "key": "s3",
@@ -47,7 +49,8 @@
           41.533,
           43.8
         ]
-      ]
+      ],
+      "startGuide": 8.1
     },
     {
       "key": "s4",
@@ -59,20 +62,25 @@
           43.8,
           45.25
         ]
-      ]
+      ],
+      "startGuide": 12.65
     },
     {
       "key": "s5",
       "role": "cta",
-      "tts": "프로필 링크에서 미니 실링기를 검색해 보세요.",
+      "tts": "프로필 링크에서 천이백오십육 번을 검색해 보세요.",
       "audio": "audio/s5.wav",
       "sourceRanges": [
         [
           45.25,
           46.7
         ]
-      ]
+      ],
+      "startGuide": 15.25
     }
   ],
-  "profileListingVerified": false
+  "profileListingVerified": true,
+  "profileNumber": 1256,
+  "product": "미니 실링기",
+  "coupang": "https://link.coupang.com/a/jujmwYB1Ua"
 }
