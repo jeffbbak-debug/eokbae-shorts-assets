@@ -7,35 +7,44 @@
       "key": "s1",
       "role": "hook",
       "tts": "트리 놓을 자리 없다고요? 현관문 하나면 돼요.",
-      "audio": "audio/s1.wav"
+      "audio": "audio/s1.wav",
+      "startGuide": 0
     },
     {
       "key": "s2",
       "role": "product",
       "tts": "눈 쌓인 트리에 노란 별까지, 이게 도어벨이에요.",
-      "audio": "audio/s2.wav"
+      "audio": "audio/s2.wav",
+      "startGuide": 3.5
     },
     {
       "key": "s3",
       "role": "detail",
       "tts": "철제 현관문에 자석으로 착 붙이면 끝!",
-      "audio": "audio/s3.wav"
+      "audio": "audio/s3.wav",
+      "startGuide": 7.3
     },
     {
       "key": "s4",
       "role": "feature",
       "tts": "문을 열 때마다 작은 종이 딸랑 울려요.",
-      "audio": "audio/s4.wav"
+      "audio": "audio/s4.wav",
+      "startGuide": 10.9
     },
     {
       "key": "s5",
       "role": "cta",
-      "tts": "프로필 링크에서 트리 도어벨을 검색해 보세요.",
-      "audio": "audio/s5.wav"
+      "tts": "프로필 링크에서 천이백오십칠 번을 검색해 보세요.",
+      "audio": "audio/s5.wav",
+      "startGuide": 14.5
     }
   ],
   "voice": "gemini:Aoede",
   "targetSeconds": 20,
   "tempo": 1,
-  "profileListingVerified": false
+  "profileListingVerified": true,
+  "profileNumber": 1257,
+  "product": "트리 도어벨",
+  "coupang": "https://link.coupang.com/a/juqTXPl80G",
+  "reference": "https://www.instagram.com/is_it_real_good/reel/Dgmd7IAJRFr/"
 }
