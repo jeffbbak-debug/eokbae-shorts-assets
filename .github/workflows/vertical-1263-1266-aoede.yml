@@ -42,7 +42,12 @@ jobs:
                           result=json.load(res)
                       break
                   except urllib.error.HTTPError as e:
-                      print("Gemini error", e.code)
+                      print("Gemini error",e.code)
+                      if e.code==429:
+                          info=json.loads(e.read()).get('error',{})
+                          for d in info.get("details",[]):
+                              print("Retry",d.get("retryDelay",""),[v.get("quotaId") for v in d.get("violations",[])])
+                          raise
                       if e.code not in (500,502,503,504) or attempt==2: raise
                       time.sleep(4+attempt*6)
               data = result["candidates"][0]["content"]["parts"][0]["inlineData"]
