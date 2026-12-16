@@ -1,0 +1,74 @@
+[
+  {
+    "product": "열선 빨래 건조대",
+    "profileNumber": 1262,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "어제 널어 둔 수건, 아침에도 축축하죠?"
+      },
+      {
+        "tts": "이 건조대는 전원을 켜면, 빨래를 거는 봉이 따뜻해져요."
+      },
+      {
+        "tts": "작은 수건은 양쪽 날개에 널고요."
+      },
+      {
+        "tts": "가운데는 이렇게, 티셔츠 한 장을 쫙 펼쳐 널 수 있어요."
+      },
+      {
+        "tts": "프로필 천이백육십이 번 확인해 보세요."
+      }
+    ]
+  },
+  {
+    "product": "리락쿠마 듀얼 자석 손난로",
+    "profileNumber": 1263,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "손난로 하나, 왼손 오른손 번갈아 가며 쓰시죠?"
+      },
+      {
+        "tts": "근데 이 리락쿠마는요, 이렇게 톡 떼면 두 개가 돼요."
+      },
+      {
+        "tts": "왼쪽 주머니에 하나, 오른쪽에도 하나."
+      },
+      {
+        "tts": "다 쓰면 자석으로 다시 착 붙여서 챙겨요."
+      },
+      {
+        "tts": "프로필 천이백육십삼 번 확인해 보세요."
+      }
+    ]
+  },
+  {
+    "product": "로터스 트롤리백",
+    "profileNumber": 1264,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "장 보고 나면, 아이스크림 어디 넣었더라?"
+      },
+      {
+        "tts": "이건 카트 양쪽에 걸고 쭉 펼치면, 장바구니가 네 칸이 돼요."
+      },
+      {
+        "tts": "채소는 따로, 아이스크림은 보냉백에 쏙."
+      },
+      {
+        "tts": "집에선 이 가방부터 꺼내면 되겠죠?"
+      },
+      {
+        "tts": "프로필 천이백육십사 번 확인해 보세요."
+      }
+    ]
+  }
+]
