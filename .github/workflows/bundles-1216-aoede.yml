@@ -1,0 +1,80 @@
+name: Five collections Aoede voice
+on:
+  push:
+    branches: [work/bundles-1216-aoede]
+    paths: [.github/workflows/bundles-1216-aoede.yml]
+permissions:
+  contents: write
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/work/bundles-1216-aoede' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/bundles-1216
+      - name: Generate vertical shorts voice only
+        working-directory: drafts/bundles-1216
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, wave, pathlib, urllib.request
+          key = os.getenv("GEMINI_API_KEY")
+          if not key:
+              raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
+          pathlib.Path("audio").mkdir(exist_ok=True)
+          scripts=json.load(open("scripts.json"))
+          for script in scripts[:1]:
+              number = script['episode']
+              assert number in (1,2,3,4,5) and script['voice']=='gemini:Aoede'
+              import re, urllib.error
+              words = "\n\n".join(" ".join(s["tts"] for s in entry["shots"]) for entry in scripts)
+              prompt = "Read the five paragraphs as one continuous Korean narration. Exactly one female speaker with the same mid-register pitch, pace and tone the whole time. Friendly everyday Seoul Korean, clear and gently bright, relaxed but brisk like a friend sharing a useful tip, no exaggerated pitch swings or commercial announcer voice. Keep each paragraph around 30 seconds, a natural pace of 5.8 to 6 syllables per second. Enunciate the last syllable of each sentence. Between paragraphs leave one second of silence. Read each of the five paragraphs exactly once in the same voice, even during the short question and answer. Keep the profile closing lines identical in tone and cadence. Leave a little silence after the end. Only say the Korean text.\n\n" + words
+              body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+              import time
+              number = "four"
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req,timeout=150) as res:
+                          result=json.load(res)
+                      break
+                  except urllib.error.HTTPError as e:
+                      print("Gemini error",e.code)
+                      if e.code==429:
+                          info=json.loads(e.read()).get('error',{})
+                          for d in info.get("details",[]):
+                              print("Retry",d.get("retryDelay",""),[v.get("quotaId") for v in d.get("violations",[])])
+                          raise
+                      if e.code not in (500,502,503,504) or attempt==2: raise
+                      time.sleep(4+attempt*6)
+              data = result["candidates"][0]["content"]["parts"][0]["inlineData"]
+              pcm = base64.b64decode(data["data"])
+              mime = data.get("mimeType","")
+              print("audio",mime[:70],len(pcm),pcm[:4]==b"RIFF")
+              if len(pcm)<4800: raise SystemExit("Short response")
+              if pcm.startswith(b'RIFF'):
+                  pathlib.Path(f"{number}.wav").write_bytes(pcm)
+              else:
+                  rate=re.search(r"rate=(\d+)",mime)
+                  with wave.open(f"{number}.wav","wb") as f:
+                      f.setparams((1,2,int(rate[1]) if rate else 24000,0,"NONE","not compressed"))
+                      f.writeframes(pcm)
+              with wave.open(f"{number}.wav","rb") as f: print("duration",f.getnframes()/f.getframerate())
+              with wave.open("four.wav","rb") as src:
+                  for i in range((src.getnframes()+239999)//240000):
+                      with wave.open(f"take{i}.wav","wb") as out:
+                          out.setparams(src.getparams())
+                          out.writeframes(src.readframes(240000))
+          PY
+      - name: Store only the generated narration
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f drafts/bundles-1216/take*.wav
+          git commit -m "Save Aoede takes for five short compilations"
+          git push origin HEAD:work/bundles-1216-aoede
