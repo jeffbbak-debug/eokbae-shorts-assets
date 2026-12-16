@@ -27,10 +27,10 @@ jobs:
           pathlib.Path("audio").mkdir(exist_ok=True)
           for script in json.load(open("script.json")):
               number = script['profileNumber']
-              assert number in (1262,1263,1264) and script['voice']=='gemini:Aoede'
+              assert number in (1262,1263) and script['voice']=='gemini:Aoede'
               import re, urllib.error
               words = " ".join(s["tts"] for s in script["shots"])
-              prompt = "Read ONLY the following Korean transcript in a bright, slightly higher pitched, brisk, conversational Seoul accent for a 20-second short, at a natural, friendly pace, smiling through the call to action and clearly pronouncing the profile number, leaving a short silence after the last syllable.\n\n" + words
+              prompt = "Read ONLY the following Korean transcript in a bright, slightly higher pitched, brisk, conversational Seoul accent for a 21-second short, at a natural, friendly pace, smiling through the call to action and clearly pronouncing the profile number, leaving a short silence after the last syllable.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
@@ -63,6 +63,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f drafts/winter-1262-1264/126[234].wav
+          git add -f drafts/winter-1262-1264/126[23].wav
           git commit -m "Save winter draft Aoede source narration"
           git push origin HEAD:work/winter-1262-1264-aoede
