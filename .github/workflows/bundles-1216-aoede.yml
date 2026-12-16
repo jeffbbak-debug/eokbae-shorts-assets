@@ -31,8 +31,12 @@ jobs:
               number = script['episode']
               assert number in (1,2,3,4,5) and script['voice']=='gemini:Aoede'
               import re, urllib.error
-              words = "\n\n".join(" ".join(s["tts"] for s in entry["shots"]) for entry in scripts)
-              prompt = "Read the five paragraphs as one continuous Korean narration. Exactly one female speaker with the same mid-register pitch, pace and tone the whole time. Friendly everyday Seoul Korean, clear and gently bright, relaxed but brisk like a friend sharing a useful tip, no exaggerated pitch swings or commercial announcer voice. Keep each paragraph around 30 seconds, a natural pace of 5.8 to 6 syllables per second. Enunciate the last syllable of each sentence. Between paragraphs leave one second of silence. Read each of the five paragraphs exactly once in the same voice, even during the short question and answer. Keep the profile closing lines identical in tone and cadence. Leave a little silence after the end. Only say the Korean text.\n\n" + words
+              words = "\n\n".join([
+                  "패딩 세탁한 지 얼마 안 됐는데 벌써 목 부분이 이렇다고요? 그렇다고 이것 때문에 또 세탁소 가긴 아깝잖아요. 이럴 땐 한 장 뽑아서 이렇게 닦아 주세요. 근데 흰 운동화는 왜 꼭 여기만 새까매지는 걸까요? 이것도 물에 담글 필요 없이 쓱쓱. 그리고 비 오는 날 와이퍼를 아무리 돌려도 앞이 뿌옇게 보인 적 있으시죠? 유막 때문이라면 이렇게 직접 문질러서 관리할 수 있어요.",
+                  "엄마, 버스 올 때까지 여기 앉아. 어디? 이 장바구니에요! 장 보다가 다리 아프시면 이렇게 펼쳐서 쉬고, 계단도 바퀴가 돌아가면서 올라가요. 부모님이 무거운 주전자를 들고 뜨거운 물 따르실 때, 괜히 불안하잖아요. 이건 버튼 한 번만 누르면, 이렇게 물이 나와요. 부모님 댁에 이런 틈새가 보인다면 이것도 하나 챙겨 가세요. 찰흙처럼 조물조물해서 꾹 채워 주면 끝!",
+                  "이거 분명히 소스통인데 왜 싱크대에 있는지 아세요? 여기에 설거지할 때 쓰는 세제를 담아 두면, 한 손으로 필요한 만큼만 쭉 짤 수 있거든요. 근데 지금 보고 계신 이 수세미, 뭘로 만들었는지 아세요? 놀랍게도 옥수수에서 나온 소재예요. 이렇게 물에 적셔서 설거지하면 되고요. 국자 하나 꺼내려다가 옆에 있는 집게까지 떨어뜨린 적 있으시죠? 이젠 이렇게 돌려서 필요한 것만 쏙 꺼내세요."
+              ])
+              prompt = "Read the three paragraphs as one continuous Korean narration. Exactly one female speaker with the same mid-register pitch, pace and tone the whole time. Friendly everyday Seoul Korean, clear and gently bright, relaxed but brisk like a friend sharing a useful tip, no exaggerated pitch swings or commercial announcer voice. Keep each paragraph around 30 seconds, a natural pace of 5.8 to 6 syllables per second. Enunciate the last syllable of each sentence. Between paragraphs leave one second of silence. Read each of the three paragraphs exactly once in the same voice, even during the short question and answer.  Leave a little silence after the end. Only say the Korean text.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
@@ -66,7 +70,7 @@ jobs:
               with wave.open(f"{number}.wav","rb") as f: print("duration",f.getnframes()/f.getframerate())
               with wave.open("four.wav","rb") as src:
                   for i in range((src.getnframes()+239999)//240000):
-                      with wave.open(f"take{i}.wav","wb") as out:
+                      with wave.open(f"pickup{i}.wav","wb") as out:
                           out.setparams(src.getparams())
                           out.writeframes(src.readframes(240000))
           PY
@@ -75,6 +79,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f drafts/bundles-1216/take*.wav
-          git commit -m "Save Aoede takes for five short compilations"
+          git add -f drafts/bundles-1216/pickup*.wav
+          git commit -m "Save three Aoede pronunciation pickups"
           git push origin HEAD:work/bundles-1216-aoede
