@@ -23,8 +23,7 @@
       ],
       "omittedUnmatched": [
         "패딩 오염 케어 티슈"
-      ],
-      "libraryReference": "https://chatgpt.com/library?file_id=libfile_1068a5351a38819185c3a0485de437b5&account_id=personal"
+      ]
     },
     {
       "episode": 2,
@@ -42,8 +41,7 @@
       "omittedUnmatched": [
         "B.Duck 민트 규조토 발매트",
         "물밀대 겸용 바닥솔 L893"
-      ],
-      "libraryReference": "https://chatgpt.com/library?file_id=libfile_fcf40ff1f0288191870b0ed6dc0101de&account_id=personal"
+      ]
     },
     {
       "episode": 3,
@@ -61,8 +59,7 @@
       "omittedUnmatched": [
         "의자형 장바구니 카트",
         "Bear 5L 전기 보온포트"
-      ],
-      "libraryReference": "https://chatgpt.com/library?file_id=libfile_b4c3291bb1e4819187d79f9e32ab18c1&account_id=personal"
+      ]
     },
     {
       "episode": 4,
@@ -87,8 +84,7 @@
           "coupangLink": "https://link.coupang.com/a/jwXEFwtPoq"
         }
       ],
-      "omittedUnmatched": [],
-      "libraryReference": "https://chatgpt.com/library?file_id=libfile_22e223e2eba88191b7ed7607b8d782fd&account_id=personal"
+      "omittedUnmatched": []
     }
   ],
   "mediaStatus": "Library originals validated; MP4 files not yet committed to GitHub."
