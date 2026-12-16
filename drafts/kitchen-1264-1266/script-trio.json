@@ -1,0 +1,89 @@
+[
+  {
+    "product": "오리 감자튀김 접시",
+    "profileNumber": 1264,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "이 오리, 왜 한쪽 발만 들고 있게요?"
+      },
+      {
+        "tts": "배 위에 감자튀김을 올리고,"
+      },
+      {
+        "tts": "번쩍 든 발에 케첩을 짜 주면 돼요."
+      },
+      {
+        "tts": "소스 그릇 따로 꺼낼 필요 없이,"
+      },
+      {
+        "tts": "하나씩 집어서 여기다 콕 찍어 먹는 거예요."
+      },
+      {
+        "tts": "프로필 천이백육십사 번 확인해 보세요."
+      }
+    ],
+    "providedLink": "https://link.coupang.com/a/jwjjwfGT5U"
+  },
+  {
+    "product": "상어 소스 접시 세트",
+    "profileNumber": 1265,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "이 상어가 물고기를 몇 마리나 삼켰을까요?"
+      },
+      {
+        "tts": "입에서 하나씩 꺼내 보면, 전부 다섯 마리예요."
+      },
+      {
+        "tts": "자세히 보니까 물고기 모양 소스 접시더라고요."
+      },
+      {
+        "tts": "케첩이랑 간장도 따로 담고,"
+      },
+      {
+        "tts": "다 쓰면 다시 상어 입속에 쏙."
+      },
+      {
+        "tts": "프로필 천이백육십오 번 확인해 보세요."
+      }
+    ],
+    "providedLink": "https://link.coupang.com/a/jwjWJJ3LpY"
+  },
+  {
+    "product": "자석 스푼 양념통 세트",
+    "profileNumber": 1266,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "양념통 안에 파묻힌 스푼, 찾느라 손에 다 묻죠?"
+      },
+      {
+        "tts": "이건 뚜껑을 열면 스푼이 여기 붙어 있어요."
+      },
+      {
+        "tts": "하나 떼서 소금을 뜨고,"
+      },
+      {
+        "tts": "안쪽 턱에 쓱 밀면 깎아서 한 스푼."
+      },
+      {
+        "tts": "다 쓰고 나면 뚜껑에 자석으로 착 붙여 주세요."
+      },
+      {
+        "tts": "양념통 세 개가 한 트레이에 들어가요."
+      },
+      {
+        "tts": "프로필 천이백육십육 번 확인해 보세요."
+      }
+    ],
+    "providedLink": "https://link.coupang.com/a/jwj6yIr8Vw"
+  }
+]
