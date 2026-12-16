@@ -21,31 +21,36 @@
       {
         "tts": "프로필 천이백육십이 번 확인해 보세요."
       }
-    ]
+    ],
+    "providedLink": "https://link.coupang.com/a/jwiA8syOaa"
   },
   {
-    "product": "리락쿠마 듀얼 자석 손난로",
+    "product": "리락쿠마 롤케이크 손난로",
     "profileNumber": 1263,
     "profileListingVerified": false,
     "preview": true,
     "voice": "gemini:Aoede",
     "shots": [
       {
-        "tts": "손난로 하나, 왼손 오른손 번갈아 가며 쓰시죠?"
+        "tts": "이 롤케이크, 한입만 달라고요?"
       },
       {
-        "tts": "근데 이 리락쿠마는요, 이렇게 톡 떼면 두 개가 돼요."
+        "tts": "근데 이거, 손 시릴 때 쓰는 거예요."
       },
       {
-        "tts": "왼쪽 주머니에 하나, 오른쪽에도 하나."
+        "tts": "크림 사이로 얼굴을 쏙 내민 리락쿠마 손난로예요."
       },
       {
-        "tts": "다 쓰면 자석으로 다시 착 붙여서 챙겨요."
+        "tts": "온도는 두 단계로 조절할 수 있고요."
+      },
+      {
+        "tts": "휴대폰 충전이 급할 땐 보조 배터리로도 써요."
       },
       {
         "tts": "프로필 천이백육십삼 번 확인해 보세요."
       }
-    ]
+    ],
+    "providedLink": "https://link.coupang.com/a/jwiQpqtm44"
   },
   {
     "product": "로터스 트롤리백",
