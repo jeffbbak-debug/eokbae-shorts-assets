@@ -1,0 +1,58 @@
+[
+  {
+    "product": "열선 빨래 건조대",
+    "profileNumber": 1262,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "어제 널어 둔 수건, 아침에도 축축하죠?"
+      },
+      {
+        "tts": "이건 빨래를 거는 봉이 따뜻해지는 온열 건조대예요."
+      },
+      {
+        "tts": "양쪽 날개를 쫙 펼치면,"
+      },
+      {
+        "tts": "가운데는 두꺼운 니트를 펴서 널고,"
+      },
+      {
+        "tts": "옆에는 작은 빨래까지 같이 널 수 있어요."
+      },
+      {
+        "tts": "프로필 천이백육십이 번 확인해 보세요."
+      }
+    ],
+    "providedLink": "https://link.coupang.com/a/jwiA8syOaa"
+  },
+  {
+    "product": "리락쿠마 롤케이크 손난로",
+    "profileNumber": 1263,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "이 롤케이크, 한입만 달라고요?"
+      },
+      {
+        "tts": "사실 이거, 리락쿠마 손난로예요."
+      },
+      {
+        "tts": "뒤에 요걸 돌리면 충전 단자랑 버튼이 나오고요."
+      },
+      {
+        "tts": "온도는 두 단계로 조절할 수 있어요."
+      },
+      {
+        "tts": "여기다 보송보송한 커버를 씌우면, 얼굴만 쏙 나와요."
+      },
+      {
+        "tts": "프로필 천이백육십삼 번 확인해 보세요."
+      }
+    ],
+    "providedLink": "https://link.coupang.com/a/jwiQpqtm44"
+  }
+]
