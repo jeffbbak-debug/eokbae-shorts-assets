@@ -1,0 +1,38 @@
+name: Assemble approved solo videos 1263-1266
+on:
+  push:
+    branches: [work/solo-1263-1266-f0cb12ab]
+    paths: ['.github/workflows/assemble-solos.yml']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild and verify four exact MP4s
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p assets/1263
+          cat transfer/1263/* > assets/1263/final.mp4
+          test "$(git hash-object assets/1263/final.mp4)" = "c4a5a2736b598bcf858d8700abb85d66cdc03a06"
+          git add -f assets/1263/final.mp4
+          mkdir -p assets/1264
+          cat transfer/1264/* > assets/1264/final.mp4
+          test "$(git hash-object assets/1264/final.mp4)" = "77727b36fb0337eeec38d57acd17b81ecdbee6d2"
+          git add -f assets/1264/final.mp4
+          mkdir -p assets/1265
+          cat transfer/1265/* > assets/1265/final.mp4
+          test "$(git hash-object assets/1265/final.mp4)" = "153436ac378d88578583cc4b2f06402ef15f0f08"
+          git add -f assets/1265/final.mp4
+          mkdir -p assets/1266
+          cat transfer/1266/* > assets/1266/final.mp4
+          test "$(git hash-object assets/1266/final.mp4)" = "f03724761c94a9ee1d6696d08fcdd678ba2d32ea"
+          git add -f assets/1266/final.mp4
+          git rm -qr transfer
+          git commit -m "Reassemble four verified solo shorts, 1263 through 1266"
+          git push origin HEAD:work/solo-1263-1266-f0cb12ab
