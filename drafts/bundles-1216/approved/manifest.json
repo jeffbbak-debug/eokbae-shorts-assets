@@ -1,0 +1,95 @@
+{
+  "batch": "2026-12-16",
+  "youtubeChannel": "@eokbae_item",
+  "youtubeNotice": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+  "videos": [
+    {
+      "episode": 1,
+      "file": "Eokbae-01-Winter.mp4",
+      "label": "겨울 살림템",
+      "plannedPublishAt": "2026-12-27T19:50:00+09:00",
+      "publishStatus": "not_verified",
+      "products": [
+        {
+          "name": "생활공작소 신발클리너 30매",
+          "productUrl": "https://www.coupang.com/vp/products/9533261015",
+          "coupangLink": "https://link.coupang.com/a/jwXBkOnr8C"
+        },
+        {
+          "name": "소프트99 글라코 유막 제거제 G-47 100mL",
+          "productUrl": "https://www.coupang.com/vp/products/17544782",
+          "coupangLink": "https://link.coupang.com/a/jwYtSo9cho"
+        }
+      ],
+      "omittedUnmatched": [
+        "패딩 오염 케어 티슈"
+      ],
+      "libraryReference": "https://chatgpt.com/library?file_id=libfile_1068a5351a38819185c3a0485de437b5&account_id=personal"
+    },
+    {
+      "episode": 2,
+      "file": "Eokbae-02-Bathroom.mp4",
+      "label": "욕실 청소템",
+      "plannedPublishAt": "2026-12-28T19:50:00+09:00",
+      "publishStatus": "not_verified",
+      "products": [
+        {
+          "name": "스페시핏 실내전용 곰팡이 제거제 브러쉬 일체형 180mL",
+          "productUrl": "https://www.coupang.com/vp/products/8384764349?itemId=24233064083",
+          "coupangLink": "https://link.coupang.com/a/jwYujPZDFY"
+        }
+      ],
+      "omittedUnmatched": [
+        "B.Duck 민트 규조토 발매트",
+        "물밀대 겸용 바닥솔 L893"
+      ],
+      "libraryReference": "https://chatgpt.com/library?file_id=libfile_fcf40ff1f0288191870b0ed6dc0101de&account_id=personal"
+    },
+    {
+      "episode": 3,
+      "file": "Eokbae-03-Parents.mp4",
+      "label": "부모님 선물",
+      "plannedPublishAt": "2026-12-29T19:50:00+09:00",
+      "publishStatus": "not_verified",
+      "products": [
+        {
+          "name": "써클린 퍼티 틈새메꾸미 30g",
+          "productUrl": "https://www.coupang.com/vp/products/9301917656",
+          "coupangLink": "https://link.coupang.com/a/jwXCy8mydg"
+        }
+      ],
+      "omittedUnmatched": [
+        "의자형 장바구니 카트",
+        "Bear 5L 전기 보온포트"
+      ],
+      "libraryReference": "https://chatgpt.com/library?file_id=libfile_b4c3291bb1e4819187d79f9e32ab18c1&account_id=personal"
+    },
+    {
+      "episode": 4,
+      "file": "Eokbae-04-Kitchen.mp4",
+      "label": "주방 꿀템",
+      "plannedPublishAt": "2026-12-30T19:50:00+09:00",
+      "publishStatus": "not_verified",
+      "products": [
+        {
+          "name": "EZn이지엔 슬라이드 커팅 위생 롤 도마 30cm × 8m",
+          "productUrl": "https://www.coupang.com/vp/products/6281487008",
+          "coupangLink": "https://link.coupang.com/a/jwYuJTSzoO"
+        },
+        {
+          "name": "니콜레타 스탠딩 실리콘 지퍼백 2L 피치",
+          "productUrl": "https://www.coupang.com/vp/products/9593729876?itemId=28639140081&vendorItemId=95581942587",
+          "coupangLink": "https://link.coupang.com/a/jwXx6MQJfU"
+        },
+        {
+          "name": "이지앤프리 황토누름독 스마트 김치통 + 누름이 4.6L",
+          "productUrl": "https://www.coupang.com/vp/products/6847694244?itemId=16302128262",
+          "coupangLink": "https://link.coupang.com/a/jwXEFwtPoq"
+        }
+      ],
+      "omittedUnmatched": [],
+      "libraryReference": "https://chatgpt.com/library?file_id=libfile_22e223e2eba88191b7ed7607b8d782fd&account_id=personal"
+    }
+  ],
+  "mediaStatus": "Library originals validated; MP4 files not yet committed to GitHub."
+}
