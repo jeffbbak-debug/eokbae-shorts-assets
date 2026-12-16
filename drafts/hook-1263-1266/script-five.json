@@ -1,0 +1,160 @@
+[
+  {
+    "product": "리락쿠마 롤케이크 손난로",
+    "voice": "gemini:Aoede",
+    "providedLink": "https://link.coupang.com/a/jwiQpqtm44",
+    "profileNumber": 1263,
+    "profileListingVerified": false,
+    "preview": true,
+    "shots": [
+      {
+        "tts": "이 손난로, 코를 누르면 켜질 것 같죠?"
+      },
+      {
+        "tts": "근데 버튼이 안 보여요."
+      },
+      {
+        "tts": "뒤쪽을 살짝 돌려 보세요."
+      },
+      {
+        "tts": "여기 충전 단자랑 버튼이 숨어 있어요."
+      },
+      {
+        "tts": "온도는 두 단계로 조절하고요."
+      },
+      {
+        "tts": "보송한 커버까지 씌우면, 리락쿠마 얼굴만 쏙 나와요."
+      },
+      {
+        "tts": "프로필 천이백육십삼 번 확인해 보세요."
+      }
+    ]
+  },
+  {
+    "product": "오리 감자튀김 접시",
+    "profileNumber": 1264,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "이 오리, 왜 한쪽 발만 들고 있을까요?"
+      },
+      {
+        "tts": "감자튀김을 접시에 가득 담으면, 케첩 짤 데가 없잖아요."
+      },
+      {
+        "tts": "그래서 이렇게, 발에다 짜는 거예요."
+      },
+      {
+        "tts": "하나 집어서 바로 옆에 콕!"
+      },
+      {
+        "tts": "이러면 소스 그릇 따로 꺼낼 필요 없겠죠?"
+      },
+      {
+        "tts": "프로필 천이백육십사 번 확인해 보세요."
+      }
+    ],
+    "providedLink": "https://link.coupang.com/a/jwjjwfGT5U"
+  },
+  {
+    "product": "상어 소스 접시 세트",
+    "profileNumber": 1265,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "소스 접시 다섯 개가 여기 다 들어간다고요?"
+      },
+      {
+        "tts": "상어를 돌려 보면, 입 안에 물고기가 한가득이에요."
+      },
+      {
+        "tts": "한 마리씩 꺼내서, 케첩이랑 간장, 양념까지 따로 담고요."
+      },
+      {
+        "tts": "다 쓰고 나면, 이 입이 그대로 보관함이 돼요."
+      },
+      {
+        "tts": "다섯 개가 딱 맞죠?"
+      },
+      {
+        "tts": "프로필 천이백육십오 번 확인해 보세요."
+      }
+    ],
+    "providedLink": "https://link.coupang.com/a/jwjWJJ3LpY"
+  },
+  {
+    "product": "자석 스푼 양념통 세트",
+    "profileNumber": 1266,
+    "profileListingVerified": false,
+    "preview": true,
+    "voice": "gemini:Aoede",
+    "shots": [
+      {
+        "tts": "소금은 아직 한참 남았는데, 스푼은 또 어디 갔죠?"
+      },
+      {
+        "tts": "이건 뚜껑을 열면 스푼이 같이 올라와요."
+      },
+      {
+        "tts": "근데 안쪽에 이 턱 보이세요?"
+      },
+      {
+        "tts": "수북하게 떠서 여기 한 번 쓱 밀면, 딱 깎아서 한 스푼이에요."
+      },
+      {
+        "tts": "다 쓰면 뚜껑에 자석으로 착!"
+      },
+      {
+        "tts": "프로필 천이백육십육 번 확인해 보세요."
+      }
+    ],
+    "providedLink": "https://link.coupang.com/a/jwj6yIr8Vw"
+  },
+  {
+    "product": "주방 꿀템 세 가지",
+    "voice": "gemini:Aoede",
+    "profiles": [
+      1264,
+      1265,
+      1266
+    ],
+    "profileListingVerified": false,
+    "preview": true,
+    "shots": [
+      {
+        "tts": "귀여워서 봤다가, 아이디어에 놀란 주방 꿀템 세 가지!"
+      },
+      {
+        "tts": "첫 번째, 오리 접시."
+      },
+      {
+        "tts": "감자튀김 담고 케첩은 어디에 짜냐고요?"
+      },
+      {
+        "tts": "요 발에다 짜면 돼요."
+      },
+      {
+        "tts": "두 번째, 이 상어 입 좀 보세요."
+      },
+      {
+        "tts": "물고기를 하나씩 꺼내면 소스 접시가 다섯 개나 나와요."
+      },
+      {
+        "tts": "다 쓰면 여기가 그대로 보관함이 되고요."
+      },
+      {
+        "tts": "마지막은 양념통인데, 뚜껑을 열면 스푼이 따라 올라와요."
+      },
+      {
+        "tts": "수북하게 떠서 안쪽 턱에 쓱 깎고, 쓰고 나면 자석에 착!"
+      },
+      {
+        "tts": "세 가지 다 프로필에서 확인해 보세요."
+      }
+    ]
+  }
+]
