@@ -1,0 +1,95 @@
+name: January recut • continuous Aoede narration
+on:
+  push:
+    branches: [work/solo-1217-aoede-0d36ac]
+    paths: [.github/workflows/jan-recut-aoede.yml]
+permissions:
+  contents: write
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/work/solo-1217-aoede-0d36ac' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/jan-2027-ten-aoede
+      - name: Generate vertical shorts voice only
+        working-directory: drafts/jan-2027-ten-aoede
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, wave, pathlib, urllib.request
+          key = os.getenv("GEMINI_API_KEY")
+          if not key:
+              raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
+          pathlib.Path("audio").mkdir(exist_ok=True)
+          scripts=[["여기서 삼겹살 굽고, 후식까지 만든다고요? 가운데 날개가 돌면서 고기랑 마늘을 뒤집어 주거든요. 한 접시 다 구웠으면, 이번엔 뭘 넣었게요? 바로 군밤이에요! 이 냄비는 프로필에 남겨둘게요."],["이 설탕 한 숟갈이 얼마나 커질까요? 처음엔 하얀 실이 겨우 붙는 정도예요. 이때 막대기를 옆으로 눕혀서 손끝으로 돌돌 말아 주면, 짠! 집에서도 이렇게 큰 솜사탕이 돼요. 기계는 프로필에 남겨둘게요."],["같은 연필깎이인데, 연필심 굵기가 달라요. 비밀은 뒤에 있는 이 스위치예요. 세 단계 중에 하나를 고르고 연필을 살짝 꽂으면, 다 깎고 나서 쏙 올라와요. 보세요, 끝이 다르죠? 프로필에 남겨둘게요."],["불 끄기 귀찮아서 손가락을 하나 샀어요. 이 조그만 팔이 어떻게 움직이는지 보세요. 스위치 옆에 붙이면 이렇게 꾹 눌러 줘요. 이건 허브 프로예요. 휴대폰이랑 푸시봇을 연결해 줘서, 이불 속에서도 불을 끌 수 있어요. 푸시봇은 프로필에 남겨둘게요."],["눈 오리는 많이 보셨죠? 이건 열면 뭐가 나올까요? 눈을 양쪽에 꾹꾹 채워서 살짝 열어 주면, 귀까지 동그란 곰돌이예요. 혼자 두기 아쉬우니까 옆에 한 마리 더! 집게는 프로필에 남겨둘게요."],["타이머 켜려고 폰 들었다가 쇼츠만 한참 본 적 있죠? 이건 옆에 있는 빨간 다이얼을 돌리면 돼요. 빨간 원이 커졌다 작아졌다 하죠? 딱 일 분만 맞춰 볼게요. 자, 숫자가 줄기 시작했어요. 프로필에 남겨둘게요."],["뚜껑을 돌리려면 병부터 잡아야 하잖아요? 이건 초록색 버튼을 누르면 양쪽 집게가 먼저 병을 잡아요. 자, 손은 그대로인데 안쪽만 돌아가죠? 이번엔 다른 병으로도 한번 보세요. 자동 병따개는 프로필에 남겨둘게요."],["이거 무선 이어폰 같죠? 뚜껑을 열면 손톱깎이예요. 손톱 끝을 살짝 대고 옆으로 옮기면서 다듬는데요. 여기에 불이 들어와서 손끝이 잘 보여요. 다 쓰면 안쪽을 이렇게 털어 주면 돼요. 프로필에 남겨둘게요."],["이 불꽃, 사실 물이에요. 뚜껑을 열면 물안개가 살짝 올라오죠? 여기까진 평범한 가습기 같은데, 다시 덮는 순간을 보세요. 와, 불빛을 받으니까 꼭 장작불 같죠? 프로필에 남겨둘게요."],["아침마다 저 커튼은 누가 열어 줄까요? 커튼 뒤를 보면 이렇게 작은 기계가 숨어 있어요. 레일에 걸고 앱에서 일어날 시간을 맞춰 두면, 아침에 알아서 커튼을 열어 줘요. 이제 알람을 꺼도 햇빛은 못 끄겠죠? 프로필에 남겨둘게요."]]
+          import subprocess
+          def save():
+              def git(*args): subprocess.run(["git", *args], check=True)
+              git("config","user.name","github-actions[bot]")
+              git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+              git("add","-f","audio/")
+              if subprocess.call(["git","diff","--cached","--quiet"])==1:
+                  git("commit","-m","Save the new continuous Aoede take for short "+str(number))
+                  git("push","origin","HEAD:work/solo-1217-aoede-0d36ac")
+          for number, lines in enumerate(scripts, 1):
+              import re, urllib.error, time
+              assert 1 <= number <= 10
+              words = "\n".join(lines)
+              if pathlib.Path(f"audio/cut{number}-0.wav").exists(): continue
+              print("Starting episode",number,flush=True)
+              if number > 1: time.sleep(11)
+              prompt = "Read this Korean script as one continuous short video narration. Exactly one female speaker with the same mid-register pitch, pace and tone the whole time. Friendly everyday Seoul Korean, clear and gently bright, relaxed but brisk like a friend sharing a useful tip, no exaggerated pitch swings or commercial announcer voice. Use a natural pace of about 4.6 Korean syllables per second. Enunciate the last syllable of each sentence. Use natural flowing connected speech, keeping sentences close together, avoid any artificial pauses within phrases. Stress the reveal gently, like telling an amusing story. Leave a little silence after the end. Read all the way through the final line, without rushing or fading the ending. Only say the Korean text.\n\n" + words
+              body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+              import time
+
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req,timeout=150) as res:
+                          result=json.load(res)
+                      break
+                  except urllib.error.HTTPError as e:
+                      print("Gemini error",e.code)
+                      if e.code==429:
+                          info=json.loads(e.read()).get('error',{})
+                          for d in info.get("details",[]):
+                              print("Retry",d.get("retryDelay",""),[v.get("quotaId") for v in d.get("violations",[])])
+                          if attempt==2: raise
+                          time.sleep(65)
+                          continue
+                      if e.code not in (500,502,503,504) or attempt==2: raise
+                      time.sleep(4+attempt*6)
+              data = result["candidates"][0]["content"]["parts"][0]["inlineData"]
+              pcm = base64.b64decode(data["data"])
+              mime = data.get("mimeType","")
+              print("audio",mime[:70],len(pcm),pcm[:4]==b"RIFF")
+              if len(pcm)<4800: raise SystemExit("Short response")
+              if pcm.startswith(b'RIFF'):
+                  pathlib.Path(f"{number}.wav").write_bytes(pcm)
+              else:
+                  rate=re.search(r"rate=(\d+)",mime)
+                  with wave.open(f"{number}.wav","wb") as f:
+                      f.setparams((1,2,int(rate[1]) if rate else 24000,0,"NONE","not compressed"))
+                      f.writeframes(pcm)
+              with wave.open(f"{number}.wav","rb") as f: print("duration",f.getnframes()/f.getframerate())
+              with wave.open(f"{number}.wav","rb") as src:
+                  for i in range((src.getnframes()+239999)//240000):
+                      with wave.open(f"audio/cut{number}-{i}.wav","wb") as out:
+                          out.setparams(src.getparams())
+                          out.writeframes(src.readframes(240000))
+              save()
+          PY
+      - name: Store only the generated narration
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f drafts/jan-2027-ten-aoede/audio/cut*.wav || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Save revised conversational narrations (Aoede)"
+          git push origin HEAD:work/solo-1217-aoede-0d36ac
