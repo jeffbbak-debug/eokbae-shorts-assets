@@ -1,0 +1,95 @@
+name: January shorts • Aoede diction pickups
+on:
+  push:
+    branches: [work/solo-1217-aoede-0d36ac]
+    paths: [.github/workflows/jan-2027-diction.yml]
+permissions:
+  contents: write
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/work/solo-1217-aoede-0d36ac' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/jan-2027-ten-aoede
+      - name: Generate vertical shorts voice only
+        working-directory: drafts/jan-2027-ten-aoede
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, wave, pathlib, urllib.request
+          key = os.getenv("GEMINI_API_KEY")
+          if not key:
+              raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
+          pathlib.Path("audio").mkdir(exist_ok=True)
+          scripts=[["집에서 삼겹살 구우면","꼭 한 명은","집게를 못 놓잖아요?","이 냄비는 여기,","가운데 날개가 돌면서","바닥에 깔린 고기까지","싹 뒤집어 줘요.","자, 색깔 좀 보세요.","노릇노릇하죠?","매번 굽는 분들,","프로필에 남겨둘게요."],["지금 막대기 끝에","하얀 실 보이세요?","이게 잠깐 뒤에","솜사탕이 돼요.","그릇 안쪽을 따라","한 바퀴 쭉 돌리고,","손끝으로 막대기도","돌돌 말아 주면요.","자, 아까 그 실이","벌써 이만큼 됐어요.","겨울방학에 아이랑","같이 해 보고 싶다면","프로필에 남겨둘게요."],["얘는 연필을 다 깎으면","다시 뱉어요.","위에 살짝 꽂고","손을 떼면 끝이에요.","연필이 조금씩","안으로 들어가죠?","이제 위쪽을 보세요.","쏙 올라왔죠?","심까지 뾰족하게!","프로필에 남겨둘게요."],["이불 다 덮었는데","불 안 껐을 때 있죠?","이 조명은 원래","손으로 켜는 건데요.","스위치 옆에 붙인","작은 푸시봇이","버튼을 대신 눌러 줘요.","여기선 허브 프로도","같이 썼어요.","프로필에 남겨둘게요."],["눈 오리만 만드셨다면","이번엔 곰돌이 어때요?","집게 안쪽에 눈을","빈틈없이 꾹꾹 눌러요.","먼저 만든 곰돌이 옆에","살짝 내려놓고","집게를 열면…","짠, 친구가 생겼어요!","한 줄로 쭉 세워 볼까요?","프로필에 남겨둘게요."]]
+          import subprocess
+          def save():
+              def git(*args): subprocess.run(["git", *args], check=True)
+              git("config","user.name","github-actions[bot]")
+              git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+              git("add","-f","audio/")
+              if subprocess.call(["git","diff","--cached","--quiet"])==1:
+                  git("commit","-m","Store January Aoede narration through episode "+str(number))
+                  git("push","origin","HEAD:work/solo-1217-aoede-0d36ac")
+          for number, lines in enumerate(scripts, 1):
+              import re, urllib.error, time
+              if number not in (4,5): continue
+              words = "\n".join(lines)
+              if pathlib.Path(f"audio/fix{number}-0.wav").exists(): continue
+              print("Starting episode",number,flush=True)
+              time.sleep(7)
+              prompt = "Read this Korean script as one continuous short video narration. Exactly one female speaker with the same mid-register pitch, pace and tone the whole time. Friendly everyday Seoul Korean, clear and gently bright, relaxed but brisk like a friend sharing a useful tip, no exaggerated pitch swings or commercial announcer voice. Use a natural pace of about 4.3 Korean syllables per second. Enunciate the last syllable of each sentence. Keep transitions quick, pause for 0.35 seconds at line breaks. Leave a little silence after the end. Read all the way through the final line, without rushing or fading the ending. Clearly enunciate every syllable, especially nouns. Only say the Korean text.\n\n" + words
+              body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+              import time
+
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req,timeout=150) as res:
+                          result=json.load(res)
+                      break
+                  except urllib.error.HTTPError as e:
+                      print("Gemini error",e.code)
+                      if e.code==429:
+                          info=json.loads(e.read()).get('error',{})
+                          for d in info.get("details",[]):
+                              print("Retry",d.get("retryDelay",""),[v.get("quotaId") for v in d.get("violations",[])])
+                          if attempt==2: raise
+                          time.sleep(65)
+                          continue
+                      if e.code not in (500,502,503,504) or attempt==2: raise
+                      time.sleep(4+attempt*6)
+              data = result["candidates"][0]["content"]["parts"][0]["inlineData"]
+              pcm = base64.b64decode(data["data"])
+              mime = data.get("mimeType","")
+              print("audio",mime[:70],len(pcm),pcm[:4]==b"RIFF")
+              if len(pcm)<4800: raise SystemExit("Short response")
+              if pcm.startswith(b'RIFF'):
+                  pathlib.Path(f"{number}.wav").write_bytes(pcm)
+              else:
+                  rate=re.search(r"rate=(\d+)",mime)
+                  with wave.open(f"{number}.wav","wb") as f:
+                      f.setparams((1,2,int(rate[1]) if rate else 24000,0,"NONE","not compressed"))
+                      f.writeframes(pcm)
+              with wave.open(f"{number}.wav","rb") as f: print("duration",f.getnframes()/f.getframerate())
+              with wave.open(f"{number}.wav","rb") as src:
+                  for i in range((src.getnframes()+239999)//240000):
+                      with wave.open(f"audio/fix{number}-{i}.wav","wb") as out:
+                          out.setparams(src.getparams())
+                          out.writeframes(src.readframes(240000))
+              save()
+          PY
+      - name: Store only the generated narration
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f drafts/jan-2027-ten-aoede/audio/fix*.wav || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Save revised conversational narrations (Aoede)"
+          git push origin HEAD:work/solo-1217-aoede-0d36ac
