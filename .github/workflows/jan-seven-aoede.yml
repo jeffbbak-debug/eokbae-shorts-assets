@@ -1,0 +1,95 @@
+name: January seven • continuous Aoede narration
+on:
+  push:
+    branches: [work/solo-1217-aoede-0d36ac]
+    paths: [.github/workflows/jan-seven-aoede.yml]
+permissions:
+  contents: write
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/work/solo-1217-aoede-0d36ac' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/jan-2027-ten-aoede
+      - name: Generate vertical shorts voice only
+        working-directory: drafts/jan-2027-ten-aoede
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, wave, pathlib, urllib.request
+          key = os.getenv("GEMINI_API_KEY")
+          if not key:
+              raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
+          pathlib.Path("audio-seven").mkdir(exist_ok=True)
+          scripts=[["삼겹살 굽는 사람은 왜 늘 마지막에 먹죠? 남들 한 쌈씩 먹을 때 혼자 집게 들고 있잖아요. 여기 가운데 보세요. 날개가 돌면서 고기도, 통새우도 바닥부터 뒤집어 줘요. 이제 첫 쌈은 같이 먹어요. 프로필에 남겨둘게요."],["집에서 만든 솜사탕이 이만큼 커져요? 처음엔 긴가민가했어요. 설탕을 가운데 넣고 막대를 한 바퀴 돌려도 실 몇 가닥만 붙거든요. 근데 이걸 계속 감으면… 잠깐, 크기 좀 보세요! 집이 놀이공원 같죠? 프로필에 남겨둘게요."],["색연필 한 통, 언제 다 깎나 싶죠? 한 자루만 꽂아 보세요. 손을 떼도 들어가고요. 다 깎이면 쏙 올라와요. 이번엔 색연필 차례예요. 하나씩 꽂다 보니 통 안도 알록달록하죠? 끝은 이렇게 뾰족하게! 프로필에 남겨둘게요."],["딱 한 마리만 만들려고 했는데… 저 줄 좀 보세요. 분홍 집게로 눈을 모아 꾹 눌렀다가 열면, 귀까지 동그란 곰돌이예요. 혼자 두긴 좀 아쉽죠? 하나만 더, 딱 하나만 더… 어느새 담벼락 끝까지! 프로필에 남겨둘게요."],["타이머 켜려다 쇼츠만 보신 적 있죠? 그럴 땐 폰은 내려놓고 이 다이얼만 돌려 보세요. 시간을 맞추면 숫자 옆에 빨간 띠가 생겨요. 얼마나 남았는지 딱 보이죠? 책상에선 세워 두고, 주방에선 냉장고에 착! 프로필에 남겨둘게요."],["깎은 손톱 한 조각, 또 어디로 튀었죠? 이건 손톱을 대는 곳에 불이 들어와요. 손끝을 보면서 옆으로 살살 옮겨 주세요. 그럼 깎인 가루는요? 뒤에 있는 통에 모여요. 휴지에 톡톡 털어 주면 끝. 프로필에 남겨둘게요."],["알람은 꺼도 햇빛은 못 끄잖아요? 아침마다 딱 오 분만 더? 커튼 뒤에 작은 모터를 이렇게 걸어 두고요. 기상 시간에 맞춰 두면 커튼이 먼저 움직여요. 닫을 때도 손댈 필요 없고요. 눈 뜨면 방 안이 환하겠죠? 프로필에 남겨둘게요."]]
+          import subprocess
+          def save():
+              def git(*args): subprocess.run(["git", *args], check=True)
+              git("config","user.name","github-actions[bot]")
+              git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+              git("add","-f","audio-seven/")
+              if subprocess.call(["git","diff","--cached","--quiet"])==1:
+                  git("commit","-m","Save the new continuous Aoede take for short "+str(number))
+                  git("push","origin","HEAD:work/solo-1217-aoede-0d36ac")
+          for number, lines in zip([1,2,3,5,6,8,10], scripts):
+              import re, urllib.error, time
+              assert 1 <= number <= 10
+              words = "\n".join(lines)
+              if pathlib.Path(f"audio-seven/cut{number}-0.wav").exists(): continue
+              print("Starting episode",number,flush=True)
+              if number != 1: time.sleep(11)
+              prompt = "Read aloud once in natural, warm, gently upbeat Seoul Korean, as one woman sharing a tip with a friend. Speak clearly at a steady conversational pace, around five Korean syllables a second. Finish each phrase and leave a brief pause at the end.\n\n" + words
+              body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+              import time
+
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req,timeout=150) as res:
+                          result=json.load(res)
+                      break
+                  except urllib.error.HTTPError as e:
+                      print("Gemini error",e.code)
+                      if e.code==429:
+                          info=json.loads(e.read()).get('error',{})
+                          for d in info.get("details",[]):
+                              print("Retry",d.get("retryDelay",""),[v.get("quotaId") for v in d.get("violations",[])])
+                          if attempt==2: raise
+                          time.sleep(65)
+                          continue
+                      if e.code not in (500,502,503,504) or attempt==2: raise
+                      time.sleep(4+attempt*6)
+              data = result["candidates"][0]["content"]["parts"][0]["inlineData"]
+              pcm = base64.b64decode(data["data"])
+              mime = data.get("mimeType","")
+              print("audio",mime[:70],len(pcm),pcm[:4]==b"RIFF")
+              if len(pcm)<4800: raise SystemExit("Short response")
+              if pcm.startswith(b'RIFF'):
+                  pathlib.Path(f"{number}.wav").write_bytes(pcm)
+              else:
+                  rate=re.search(r"rate=(\d+)",mime)
+                  with wave.open(f"{number}.wav","wb") as f:
+                      f.setparams((1,2,int(rate[1]) if rate else 24000,0,"NONE","not compressed"))
+                      f.writeframes(pcm)
+              with wave.open(f"{number}.wav","rb") as f: print("duration",f.getnframes()/f.getframerate())
+              with wave.open(f"{number}.wav","rb") as src:
+                  for i in range((src.getnframes()+239999)//240000):
+                      with wave.open(f"audio-seven/cut{number}-{i}.wav","wb") as out:
+                          out.setparams(src.getparams())
+                          out.writeframes(src.readframes(240000))
+              save()
+          PY
+      - name: Store only the generated narration
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f drafts/jan-2027-ten-aoede/audio-seven/cut*.wav || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Save revised conversational narrations (Aoede)"
+          git push origin HEAD:work/solo-1217-aoede-0d36ac
