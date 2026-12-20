@@ -27,7 +27,7 @@ jobs:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
           url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["폰은 챙겼는데, 이어폰 또 집에 두고 나오셨죠?","이건 아예 폰 뒤에 착 붙여 둬요.","얼핏 보면 카드 지갑 같은데, 열어 보면 이어폰이 쏙 올라와요.","하나씩 꺼내서 귀에 끼우면 끝.","근데 어떻게 이렇게 얇냐고요?","다 듣고 다시 넣으면, 뚜껑이 닫히면서 이어폰도 같이 접히거든요.","그러니까 폰만 챙기면 되는 거죠."]]
+          scripts=[["다 듣고 다시 넣으면, 뚜껑이 닫히면서 이어폰도 같이 접히거든요.","프로필 천이백팔십삼 번에서 확인하세요.","제품 정보는 프로필 링크에서 확인하세요."]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -37,7 +37,7 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short "+str(number))
                   git("push","origin","HEAD:work/siax-foldbuds-aoede-1220")
-          for number, lines in zip([4], scripts):
+          for number, lines in zip([5], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 10
               words = "\n".join(lines)
