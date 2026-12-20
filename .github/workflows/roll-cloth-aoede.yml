@@ -26,7 +26,7 @@ jobs:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
           url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["기름 닦고 쏙, 휴지처럼 한 칸 톡! 근데 새 행주로 기름부터 닦으면 좀 아깝잖아요? 뜯어쓰는 롤 행주 한 장으로 먼저 조리대 물자국을 닦아요. 물에 헹궈서 꽉 짜고, 이렇게 다시 펼치면 마지막으로 인덕션에 튄 기름까지 쓱! 프로필 엔 번에서 확인하세요."]]
+          scripts=[["기름 닦은 이 행주로 식탁까지 닦으실 거예요? 물에 헹궈도 미끌거려서 결국 행주 빨래가 또 남잖아요. 이럴 땐 휴지처럼 한 장만 톡! 뜯어쓰는 롤 행주로 식탁 물자국부터 닦고, 한 번 헹궈서 인덕션 기름까지 쓱! 이제 이 한 장만 버리면 끝이에요. 프로필 천이백팔십삼 번에서 확인하세요."]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -36,14 +36,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short "+str(number))
                   git("push","origin","HEAD:work/roll-cloth-aoede-1220")
-          for number, lines in zip([1], scripts):
+          for number, lines in zip([2], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 10
               words = "\n".join(lines)
               if pathlib.Path(f"audio/cut{number}-0.wav").exists(): continue
               print("Starting episode",number,flush=True)
               if number != 1: time.sleep(11)
-              prompt = "Read aloud once in natural, warm, gently upbeat Seoul Korean, as one woman sharing a tip with a friend. Speak clearly at a steady conversational pace, around five Korean syllables a second, with a light rhythmic bounce on 쏙 and 톡. Gently lift the pitch on the question. Read 엔 번 as the placeholder letter N followed by 번 in Korean. Finish each phrase and leave a brief pause at the end.\n\n" + words
+              prompt = "Read aloud the following script exactly once in natural Seoul Korean. One warm conversational take as if sharing a clever kitchen tip with a friend. Open with genuine curiosity, lightly lift your pitch on the question, then brighten with a rhythmic bounce on 톡 and 쓱. Flow through the sentences smoothly at about five Korean syllables per second. Say the profile number clearly and finish with a warm smile.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
