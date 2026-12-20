@@ -27,7 +27,7 @@ jobs:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
           url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["다 듣고 다시 넣으면, 뚜껑이 닫히면서 이어폰도 같이 접히거든요.","프로필 천이백팔십삼 번에서 확인하세요.","제품 정보는 프로필 링크에서 확인하세요."]]
+          scripts=[["뚜껑이 닫히면서 이어폰도 같이 접히거든요. 프로필 1283번에서 확인하세요.","제품은 프로필 천이백팔십삼 번에서 확인하세요.","프로필 천이백팔십삼 번에서 확인하세요."]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short "+str(number))
                   git("push","origin","HEAD:work/siax-foldbuds-aoede-1220")
-          for number, lines in zip([5], scripts):
+          for number, lines in zip([6], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 10
               words = "\n".join(lines)
               if pathlib.Path(f"audio/cut{number}-0.wav").exists(): continue
               print("Starting episode",number,flush=True)
               if number != 1: time.sleep(11)
-              prompt = "친구한테 신기한 물건을 소개하는 밝고 편안한 목소리로 빠르고 또렷하게 읽어주세요.\n\n" + words + " ... ... 다음에 또 만나요."
+              prompt = "편안하고 차분한 중간 음역에서 부드럽게, 숫자도 앞 문장과 같은 톤으로 자연스럽게 이어서 읽어 주세요.\n\n" + words + " ... ... 다음에 또 만나요."
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
