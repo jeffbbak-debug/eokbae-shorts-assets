@@ -71,6 +71,13 @@ def overlay(frame, folder, *, title=None, caption=None):
         r = round(face.getlength(text)/2) + 36
         draw.rounded_rectangle((540-r, 1416, 540+r, 1539), radius=20, fill="white")
         draw.text((540, 1478), text, font=face, fill="#131416", anchor="mm")
+        mark, brand = line(folder, regular, 40, "억배 살림템", 300)
+        from PIL import Image
+        layer = Image.new("RGBA", (340, 76))
+        ImageDraw.Draw(layer).text((170, 38), brand, font=mark, anchor="mm",
+                                   fill=(255,255,255,77), stroke_width=2,
+                                   stroke_fill=(10,10,10,46))
+        out.paste(layer, (370, 1542), layer)
     ad, label = line(folder, regular, 36, "[광고]", 200)
     draw.text((1004, 122 if title is not None else 118), label, font=ad,
               anchor="rm", fill=(255,255,255,200 if title is not None else 202),
