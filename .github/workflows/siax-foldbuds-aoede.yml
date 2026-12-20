@@ -27,7 +27,7 @@ jobs:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
           url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["폰은 챙겼는데, 이어폰 또 두고 나왔죠?","이 얇은 케이스 안에 이어폰이 두 개나 들어 있어요.","하나 꺼내서 옆으로 돌리면, 이렇게 귀에 끼우는 클립이 돼요.","다 쓰면 다시 납작하게 접어서, 케이스째 폰 뒤에 착!","이제 폰만 챙기면 되겠죠?"]]
+          scripts=[["지하철 탔는데, 아, 이어폰 놓고 왔다! 이런 적 있죠?","이건 아예 폰 뒤에 착 붙여 둬요.","뚜껑을 열면 이어폰이 쏙 올라오는데요.","하나씩 꺼내서 이렇게 귀에 걸어 주면 돼요.","근데 진짜 신기한 건, 다시 넣을 때예요.","뚜껑을 닫으면 이어폰이 이렇게 납작하게 접혀요.","이러면 폰만 챙겨도 이어폰까지 따라오겠죠?"]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short "+str(number))
                   git("push","origin","HEAD:work/siax-foldbuds-aoede-1220")
-          for number, lines in zip([1], scripts):
+          for number, lines in zip([2], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 10
               words = "\n".join(lines)
               if pathlib.Path(f"audio/cut{number}-0.wav").exists(): continue
               print("Starting episode",number,flush=True)
               if number != 1: time.sleep(11)
-              prompt = "밝고 자연스러운 서울말로 친한 친구에게 신기한 이어폰을 보여 주듯 쇼츠에 맞춰 빠른 템포로 또렷하게 가볍고 경쾌하게 한 호흡으로 읽어주세요. 첫 질문에 호기심을 담고, 뒤로 갈수록 밝게 이야기해요.\n\n" + words
+              prompt = "Read this Korean narration at a quick, upbeat, conversational pace, as if showing a friend a surprising gadget.\n\n" + words + " ... ... 다음에 또 만나요."
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
