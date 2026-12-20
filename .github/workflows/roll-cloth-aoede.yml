@@ -1,0 +1,95 @@
+name: Roll cloth · Aoede review take
+on:
+  push:
+    branches: [work/roll-cloth-aoede-1220]
+    paths: [.github/workflows/roll-cloth-aoede.yml]
+permissions:
+  contents: write
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/work/roll-cloth-aoede-1220' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/roll-cloth
+      - name: Generate vertical shorts voice only
+        working-directory: drafts/roll-cloth
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, wave, pathlib, urllib.request
+          key = os.getenv("GEMINI_API_KEY")
+          if not key:
+              raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
+          pathlib.Path("audio").mkdir(exist_ok=True)
+          scripts=[["기름 닦고 쏙, 휴지처럼 한 칸 톡! 근데 새 행주로 기름부터 닦으면 좀 아깝잖아요? 뜯어쓰는 롤 행주 한 장으로 먼저 조리대 물자국을 닦아요. 물에 헹궈서 꽉 짜고, 이렇게 다시 펼치면 마지막으로 인덕션에 튄 기름까지 쓱! 프로필 엔 번에서 확인하세요."]]
+          import subprocess
+          def save():
+              def git(*args): subprocess.run(["git", *args], check=True)
+              git("config","user.name","github-actions[bot]")
+              git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+              git("add","-f","audio/")
+              if subprocess.call(["git","diff","--cached","--quiet"])==1:
+                  git("commit","-m","Save the new continuous Aoede take for short "+str(number))
+                  git("push","origin","HEAD:work/roll-cloth-aoede-1220")
+          for number, lines in zip([1], scripts):
+              import re, urllib.error, time
+              assert 1 <= number <= 10
+              words = "\n".join(lines)
+              if pathlib.Path(f"audio/cut{number}-0.wav").exists(): continue
+              print("Starting episode",number,flush=True)
+              if number != 1: time.sleep(11)
+              prompt = "Read aloud once in natural, warm, gently upbeat Seoul Korean, as one woman sharing a tip with a friend. Speak clearly at a steady conversational pace, around five Korean syllables a second, with a light rhythmic bounce on 쏙 and 톡. Gently lift the pitch on the question. Read 엔 번 as the placeholder letter N followed by 번 in Korean. Finish each phrase and leave a brief pause at the end.\n\n" + words
+              body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+              import time
+
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req,timeout=150) as res:
+                          result=json.load(res)
+                      break
+                  except urllib.error.HTTPError as e:
+                      print("Gemini error",e.code)
+                      if e.code==429:
+                          info=json.loads(e.read()).get('error',{})
+                          for d in info.get("details",[]):
+                              print("Retry",d.get("retryDelay",""),[v.get("quotaId") for v in d.get("violations",[])])
+                          if attempt==2: raise
+                          time.sleep(65)
+                          continue
+                      if e.code not in (500,502,503,504) or attempt==2: raise
+                      time.sleep(4+attempt*6)
+              data = result["candidates"][0]["content"]["parts"][0]["inlineData"]
+              pcm = base64.b64decode(data["data"])
+              mime = data.get("mimeType","")
+              print("audio",mime[:70],len(pcm),pcm[:4]==b"RIFF")
+              if len(pcm)<4800: raise SystemExit("Short response")
+              if pcm.startswith(b'RIFF'):
+                  pathlib.Path(f"{number}.wav").write_bytes(pcm)
+              else:
+                  rate=re.search(r"rate=(\d+)",mime)
+                  with wave.open(f"{number}.wav","wb") as f:
+                      f.setparams((1,2,int(rate[1]) if rate else 24000,0,"NONE","not compressed"))
+                      f.writeframes(pcm)
+              with wave.open(f"{number}.wav","rb") as f: print("duration",f.getnframes()/f.getframerate())
+              with wave.open(f"{number}.wav","rb") as src:
+                  for i in range((src.getnframes()+239999)//240000):
+                      with wave.open(f"audio/cut{number}-{i}.wav","wb") as out:
+                          out.setparams(src.getparams())
+                          out.writeframes(src.readframes(240000))
+              save()
+          PY
+      - name: Store only the generated narration
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f drafts/roll-cloth/audio/cut*.wav || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "Save revised conversational narrations (Aoede)"
+          git push origin HEAD:work/roll-cloth-aoede-1220
