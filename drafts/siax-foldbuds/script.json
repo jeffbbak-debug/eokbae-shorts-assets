@@ -1,0 +1,47 @@
+{
+  "product_name": "SIAX Fold Buds",
+  "inpock_number": null,
+  "coupang_url": null,
+  "voice": "gemini:Aoede",
+  "status": "review_only",
+  "source": [
+    "https://siaxfoldbuds.com/video.html",
+    "https://siaxfoldbuds.com/assets/siax-product.mp4?v=il2",
+    "https://siaxfoldbuds.com/assets/siax-attached-phone.webp"
+  ],
+  "rights": "unconfirmed",
+  "title": "이 얇은 케이스에 이어폰이 두 개나 들어가요?",
+  "voice_parts": [
+    "폰은 챙겼는데, 이어폰 또 두고 나왔죠?",
+    "이 얇은 케이스 안에 이어폰이 두 개나 들어 있어요.",
+    "하나 꺼내서 옆으로 돌리면, 이렇게 귀에 끼우는 클립이 돼요.",
+    "다 쓰면 다시 납작하게 접어서, 케이스째 폰 뒤에 착!"
+  ],
+  "voice_edit": {
+    "input": "audio/cut1-0.wav + cut1-1.wav + cut1-2.wav",
+    "keep_seconds": [
+      [
+        13.59,
+        16.18
+      ],
+      [
+        16.46,
+        19.44
+      ],
+      [
+        19.67,
+        23.79
+      ],
+      [
+        24.26,
+        28.13
+      ]
+    ],
+    "pad_seconds": [
+      0.46,
+      0.42
+    ]
+  },
+  "font": "Pretendard Regular 67px",
+  "video": "SIAX-Fold-Buds.mp4"
+}
