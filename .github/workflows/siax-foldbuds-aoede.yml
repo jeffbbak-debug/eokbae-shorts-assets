@@ -27,7 +27,7 @@ jobs:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
           url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["지하철 탔는데, 아, 이어폰 놓고 왔다! 이런 적 있죠?","이건 아예 폰 뒤에 착 붙여 둬요.","뚜껑을 열면 이어폰이 쏙 올라오는데요.","하나씩 꺼내서 이렇게 귀에 걸어 주면 돼요.","근데 진짜 신기한 건, 다시 넣을 때예요.","뚜껑을 닫으면 이어폰이 이렇게 납작하게 접혀요.","이러면 폰만 챙겨도 이어폰까지 따라오겠죠?"]]
+          scripts=[["이어폰 두고 온 건 왜 꼭 지하철 타야 생각날까요?","이건 케이스째 폰 뒤에 착 붙여 둬요.","카드 지갑처럼 얇은데, 열면 이어폰이 쏙 올라와요.","하나씩 꺼내서 귀에 끼우면 되는데요.","어떻게 이렇게 얇냐고요?","다시 넣고 뚜껑을 닫으면, 이어폰까지 같이 접혀요.","이러면 폰만 챙겨도 되겠죠?"]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short "+str(number))
                   git("push","origin","HEAD:work/siax-foldbuds-aoede-1220")
-          for number, lines in zip([2], scripts):
+          for number, lines in zip([3], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 10
               words = "\n".join(lines)
               if pathlib.Path(f"audio/cut{number}-0.wav").exists(): continue
               print("Starting episode",number,flush=True)
               if number != 1: time.sleep(11)
-              prompt = "Read this Korean narration at a quick, upbeat, conversational pace, as if showing a friend a surprising gadget.\n\n" + words + " ... ... 다음에 또 만나요."
+              prompt = "평소보다 살짝 높은 음역의 맑고 밝은 목소리로, 친구한테 유용한 물건을 보여주듯 경쾌하고 자연스럽게 이야기해 주세요. 한국어로 빠르고 또렷하게.\n\n" + words + " ... ... 다음에 또 만나요."
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
