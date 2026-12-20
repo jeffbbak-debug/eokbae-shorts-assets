@@ -27,7 +27,7 @@ jobs:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
           url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["뚜껑이 닫히면서 이어폰도 같이 접히거든요. 프로필 1284번에서 확인하세요.","제품은 프로필 천이백팔십사 번에서 확인하세요.","프로필 천이백팔십사 번에서 확인하세요."]]
+          scripts=[["이 이어폰이, 여기에 어떻게 들어가죠? 그것도 두 개나.","폰 뒤에 이렇게 붙여 두면, 이어폰 따로 챙길 일 없어요.","열면 쏙 올라오고, 하나씩 꺼내서 귀에 끼우면 끝!","근데, 닫을 때 잘 보세요.","뚜껑만 닫았는데, 이어폰도 같이 접혀요.","프로필 천이백팔십사 번에서 확인하세요."],["이 두께에 이어폰이 두 개나 들어간다고요?","이건 아예 폰 뒤에 착 붙여 둬요. 폰만 챙기면 되니까요.","열면 이어폰이 쏙 올라와요. 하나씩 꺼내서 귀에 끼우면 끝!","근데 진짜 신기한 건, 다시 넣을 때예요.","여기 보세요. 뚜껑을 닫으면 이어폰까지 납작하게 접혀요.","프로필 천이백팔십사 번에서 확인하세요."]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short "+str(number))
                   git("push","origin","HEAD:work/siax-foldbuds-aoede-1220")
-          for number, lines in zip([7], scripts):
+          for number, lines in zip([8,9], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 10
               words = "\n".join(lines)
               if pathlib.Path(f"audio/cut{number}-0.wav").exists(): continue
               print("Starting episode",number,flush=True)
               if number != 1: time.sleep(11)
-              prompt = "편안하고 차분한 중간 음역에서 부드럽게, 숫자도 앞 문장과 같은 톤으로 자연스럽게 이어서 읽어 주세요.\n\n" + words + " ... ... 다음에 또 만나요."
+              prompt = "한국어 쇼츠에서 친구에게 신기한 물건을 보여주듯 밝고 편안한 중간 음역으로 조금 빠르게 읽어주세요. 첫 질문은 진짜 궁금하듯, 끝 다음에는 반 박자만 쉬고, 마지막 번호까지 앞 문장과 같은 속도와 목소리로 또렷하게 읽어주세요.\n\n" + words + " ... ... 다음에 또 만나요."
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
