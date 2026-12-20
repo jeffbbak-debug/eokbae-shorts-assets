@@ -220,6 +220,12 @@ def main():
     asset_dir = os.path.abspath(a.asset_dir)
     out_path = os.path.abspath(a.out) if a.out else os.path.join(
         "/workspace/downloads", "xhs_long_clip_preview_v7.mp4")
+    if os.path.isfile(os.path.join(asset_dir, "studio.json")):
+        if a.stage != "all" or a.f0 != 0 or a.f1 != -1:
+            ap.error("studio.json requires a full render")
+        from pathlib import Path
+        from studio import render
+        return render(Path(asset_dir), Path(out_path))
     work = os.path.join("/workspace/downloads", "_build", os.path.basename(asset_dir))
     os.makedirs(work, exist_ok=True)
     fdir = os.path.join(work, "frames")
@@ -335,3 +341,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
