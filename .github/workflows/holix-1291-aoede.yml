@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1291")
                   git("push","origin","HEAD:work/holix-1291-aoede")
-          for number, lines in zip([1], scripts):
+          for number, lines in zip([2], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 4
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Read only the following Korean copy in one continuous take. Speak like a bright friendly Korean woman sharing a travel tip, conversational Seoul diction, warm natural middle register around 210 Hz. Deliver a crisp, energetic, fluent 20.7 second Korean short, approximately 8 syllables per second, tiny pauses between phrases, no long breaths. Use 17.7 seconds for the first five lines, 3 seconds for the closing line. Pronounce 360도로 as 삼백육십 도로 and 천이백구십일 번 exactly, at the same clear pace. Finish the last syllable fully. No extra words, sound effects or music.\n\n" + words
+              prompt = "Read only the transcript in Korean, as a single flowing studio voiceover for a 20-second short. Confident cheerful Seoul native with very crisp fast diction. Natural female mid-register, around 210 Hz. Fit 8 syllables into every second from start to finish. Keep it tightly linked with no pauses even between sentences. Budget 2.5, 4, 4, 4, 3 and 2.6 seconds. Read 360도로 as 삼백육십도로. Pronounce 천이백구십일 번 distinctly. No additions or sound effects.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
@@ -60,7 +60,7 @@ jobs:
                           info=json.loads(e.read()).get('error',{})
                           for d in info.get("details",[]):
                               print("Retry",d.get("retryDelay",""),[v.get("quotaId") for v in d.get("violations",[])])
-                          if attempt==2: raise
+                          if attempt==2 or "PerDay" in str(info): raise
                           time.sleep(65)
                           continue
                       if e.code not in (500,502,503,504) or attempt==2: raise
