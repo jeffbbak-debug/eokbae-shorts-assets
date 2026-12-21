@@ -1,0 +1,29 @@
+name: Assemble and verify short 1287
+on:
+  push:
+    branches: [work/rail-1287-aoede]
+    paths: [.github/workflows/check-1287.yml]
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/work/rail-1287-aoede' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/rail-1287
+      - name: Check and store the reviewed master
+        working-directory: drafts/rail-1287
+        run: |
+          set -euo pipefail
+          cat parts/part* > final.mp4
+          echo 'e8c9265d1dc10e8bd859a037d55e0a3d24ea5627acc1f975f9c5dcbe23b72f22  final.mp4' | sha256sum -c -
+          test "$(git hash-object final.mp4)" = "f6c51a91881afaf6bed8e1a7e88e801f249b8735"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r -- parts
+          git add -f final.mp4
+          git commit -m '1287 · verify the reviewed 23s master and remove transfer parts'
+          git push origin HEAD:work/rail-1287-aoede
