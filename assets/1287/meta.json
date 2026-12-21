@@ -1,0 +1,56 @@
+{
+  "item_id": 1287,
+  "inpock_number": 1287,
+  "inpock_profile": "https://link.inpock.co.kr/100000000bae",
+  "inpock_status": "pending",
+  "product_name": null,
+  "coupang_url": null,
+  "candidate_product_name": "이우아여사 탄소강 슬라이딩 사방확장 길이조절 레일선반 (블랙)",
+  "subject": "싱크대 하부장 사방확장 슬라이딩 레일 선반 · 블랙",
+  "source": [
+    "http://xhslink.com/o/1TUC378H2Lm",
+    "https://www.rednote.com/discovery/item/6b0953cc000000002a02a71f"
+  ],
+  "source_duration_seconds": 18.066667,
+  "source_notes": "원본 한 편에서 선반을 당기고 수납하는 장면을 재사용함. 문이 이미 열린 상태에서 당김. 영상에는 소형 냄비와 주방 가전이 나오며 곰솥 하중은 확인되지 않음.",
+  "voice": "gemini:Aoede",
+  "voice_take": "work/rail-1287-aoede:drafts/rail-1287/audio/take2.wav",
+  "voice_speed": 1.0,
+  "voice_timeline_seconds": [
+    0,
+    23
+  ],
+  "voice_script": [
+    "싱크대 맨 안쪽 냄비 꺼내다, 허리 꺾일 뻔했죠?",
+    "이건 찬장을 아예 서랍장처럼 바꿔 주는 레일이에요.",
+    "우리 집 크기에 맞춰 앞뒤, 좌우로 쭉 늘려서 붙이고요.",
+    "무거운 곰솥 올려도 한 손으로 스르륵 당기면 끝!",
+    "안 보이던 구석까지 한눈에 보이니 정리도 훨씬 쉬워요.",
+    "특히 부모님 댁에 달아드리면 무릎 아플 일 없어 좋아하세요.",
+    "프로필 천이백팔십칠 번에서 바로 확인해 보세요!"
+  ],
+  "filename": "final.mp4",
+  "width": 1080,
+  "height": 1920,
+  "frames": 690,
+  "fps": 30,
+  "duration_seconds": 23.0,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_sample_rate": 48000,
+  "audio_channels": 1,
+  "loudness_lufs": -16.22,
+  "true_peak_dbtp": -1.68,
+  "caption_file": "final.srt",
+  "caption_count": 14,
+  "caption_verification": "확정 대본 일치. 음성의 천이백팔십칠 번은 자막에서 1287번으로 표기.",
+  "qa_frames": [
+    25,
+    135,
+    236,
+    672
+  ],
+  "size_bytes": 27061299,
+  "sha256": "e8c9265d1dc10e8bd859a037d55e0a3d24ea5627acc1f975f9c5dcbe23b72f22",
+  "youtube_status": "not_uploaded"
+}
