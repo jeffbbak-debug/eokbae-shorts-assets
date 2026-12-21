@@ -11,7 +11,7 @@
   "inpock_block_id": 8972082,
   "inpock_profile": "https://link.inpock.co.kr/100000000bae",
   "voice": "gemini:Aoede",
-  "voice_speed": 1.0,
+  "voice_speed": 1,
   "voice_take": "29971242f4ecfe9c99d1375cc8f020f3067f4ec2:drafts/telesin-1286/audio/take1.wav",
   "narration": [
     "이거 카메라 같죠? 사실 아이폰이에요.",
@@ -33,7 +33,7 @@
   ],
   "source_fps": 60,
   "edit_notes": "동일 원본의 걷기, 장착, 촬영 장면을 구도를 바꿔 재사용. 등대 줌은 원본 시연. 음성 단일 테이크, 배속 변경 없음.",
-  "video_speed": 1.0,
+  "video_speed": 1,
   "filename": "final.mp4",
   "resolution": [
     1080,
@@ -45,5 +45,12 @@
   "size_bytes": 17880293,
   "subtitles": "final.srt",
   "subtitle_sha256": "50655ae512c49c6c9be0a3d4a2ecdecf55af8690a5e920f3ecbafbae8f866c66",
-  "youtube_status": "not_uploaded"
+  "youtube_status": "scheduled",
+  "youtube_url": "https://youtube.com/shorts/7Db131WC8HY",
+  "youtube_scheduled_at": "2027-01-07T19:50:00+09:00",
+  "youtube_uploaded_file": "1286-TELESIN.mp4",
+  "youtube_upload_sha256": "013a8e1a6e67523d740c8bdc1caf866f6177051d289595d3c8e521b94bd4896d",
+  "youtubeTitle": "카메라인 줄 알았는데 아이폰? 3.5배 망원렌즈로 본 등대",
+  "youtubeDescription": "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n바다 건너 조그맣게 보이던 등대, 화면 가득 들어오는 거 보이세요?\n아이폰 케이스에 촬영 그립과 3.5배 망원렌즈를 끼우는 과정부터 확대 장면까지 담았어요.\n\n📍 억배 살림템 프로필 1286번\nhttps://link.inpock.co.kr/100000000bae\n\n🛒 TELESIN 마스터 촬영 그립 키트 · 아이폰 18 Pro Max용 그립 + 3.5X 망원렌즈\nhttps://link.coupang.com/a/jFcM0mmDL2\n\n시연 영상 출처 http://xhslink.com/o/5LTPSbujyga\nAI 음성으로 내레이션을 제작했습니다.\n\n#아이폰망원렌즈 #촬영그립 #아이폰사진 #억배살림템",
+  "youtube_pinned_comment_status": "not_posted"
 }
