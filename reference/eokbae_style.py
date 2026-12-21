@@ -71,18 +71,26 @@ def overlay(frame, folder, *, title=None, caption=None):
         r = round(face.getlength(text)/2) + 36
         draw.rounded_rectangle((540-r, 1416, 540+r, 1539), radius=20, fill="white")
         draw.text((540, 1478), text, font=face, fill="#131416", anchor="mm")
-        mark, brand = line(folder, regular, 40, "억배 살림템", 300)
-        from PIL import Image
-        layer = Image.new("RGBA", (340, 76))
-        ImageDraw.Draw(layer).text((170, 38), brand, font=mark, anchor="mm",
-                                   fill=(255,255,255,77), stroke_width=2,
-                                   stroke_fill=(10,10,10,46))
-        out.paste(layer, (370, 1542), layer)
-    ad, label = line(folder, regular, 36, "[광고]", 200)
-    draw.text((1004, 122 if title is not None else 118), label, font=ad,
-              anchor="rm", fill=(255,255,255,200 if title is not None else 202),
-              stroke_width=2, stroke_fill=(15,15,15,75) if title is not None else (5,5,5,92))
+    draw_brand(out, folder, cover=title is not None)
     return out
+
+
+def draw_brand(out, folder, *, cover=False, legacy=False):
+    """Draw once, after captions. Legacy masters use the older caption baseline."""
+    from PIL import ImageDraw
+    draw = ImageDraw.Draw(out, "RGBA")
+    regular = "Pretendard-Regular.otf"
+    ad, label = line(folder, regular, 36, "[광고]", 200)
+    ay = 127 if legacy else (122 if cover else 118)
+    draw.rounded_rectangle((885, ay-33, 1021, ay+33), radius=18, fill=(12,16,23,173))
+    draw.text((953, ay), label, font=ad, anchor="mm", fill=(255,255,255,250))
+    if not cover:
+        mark, brand = line(folder, regular, 40, "억배 살림템", 300)
+        by = 1495 if legacy else 1580
+        draw.rounded_rectangle((421, by-32, 659, by+32), radius=19, fill=(12,16,23,156))
+        draw.text((540, by), brand, font=mark, anchor="mm", fill=(255,255,255,198))
+    return out
+
 
 def pitch(path):
     import numpy as np

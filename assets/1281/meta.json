@@ -2,8 +2,8 @@
   "item_id": 1281,
   "product_name": "루다 원터치 자동 충전식 손톱깎이",
   "coupang_url": "https://link.coupang.com/a/jybQvxWZKT",
-  "inpock_number": null,
-  "inpock_status": "unassigned",
+  "inpock_number": 1280,
+  "inpock_status": "registered",
   "voice": "gemini:Aoede",
   "source": [
     "https://blog.naver.com/hj_1060/224255796224",
@@ -14,7 +14,9 @@
   ],
   "youtube_status": "not_uploaded",
   "filename": "08_LED전동손톱깎이_주아체.mp4",
-  "duration_seconds": 17.767,
-  "sha256": "144752424eb0d2fe4b80da803710d469023ef12918f2c3377e7b51a479e4a520",
-  "original_list_number": 8
+  "duration_seconds": 18.967,
+  "sha256": "e39e2d1ec2076bbe72d67f416e0b543e56b5b96b31f4c685caffd93c7b4d8a5b",
+  "original_list_number": 8,
+  "pinned_comment": "프로필 링크 1280번에서 확인해 보세요.",
+  "inpock_profile": "https://link.inpock.co.kr/100000000bae"
 }

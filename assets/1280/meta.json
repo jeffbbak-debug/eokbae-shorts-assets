@@ -2,8 +2,8 @@
   "item_id": 1280,
   "product_name": "타임플로우 무소음 타이머 로그랩 니보리 화이트",
   "coupang_url": "https://link.coupang.com/a/jybO5uvZzU",
-  "inpock_number": null,
-  "inpock_status": "unassigned",
+  "inpock_number": 1278,
+  "inpock_status": "registered",
   "voice": "gemini:Aoede",
   "source": [
     "https://blog.naver.com/withyoonyoon/224422145998",
@@ -15,7 +15,9 @@
   ],
   "youtube_status": "not_uploaded",
   "filename": "06_집중타이머_주아체.mp4",
-  "duration_seconds": 19.367,
-  "sha256": "c3d2c90e61af8e5cb7853303b9fef921877fe4ff3b0b4a72abb75e8596ae6102",
-  "original_list_number": 6
+  "duration_seconds": 20.667,
+  "sha256": "1c5b79a0821557bc663a6c042f8edf8a1c40b387584dc6e01b9464e66f8f168a",
+  "original_list_number": 6,
+  "pinned_comment": "프로필 링크 1278번에서 확인해 보세요.",
+  "inpock_profile": "https://link.inpock.co.kr/100000000bae"
 }

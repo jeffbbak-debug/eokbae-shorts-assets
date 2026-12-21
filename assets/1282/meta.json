@@ -2,8 +2,8 @@
   "item_id": 1282,
   "product_name": "스위치봇 전동커튼3 레일형",
   "coupang_url": "https://link.coupang.com/a/jycVkijY72",
-  "inpock_number": null,
-  "inpock_status": "unassigned",
+  "inpock_number": 1282,
+  "inpock_status": "registered",
   "voice": "gemini:Aoede",
   "source": [
     "https://blog.naver.com/wonjogaori/224139193320",
@@ -12,7 +12,9 @@
   ],
   "youtube_status": "not_uploaded",
   "filename": "10_전동커튼_주아체.mp4",
-  "duration_seconds": 19.533,
-  "sha256": "205fd42b7496a1fe1f89889c0acf93a9d83c5e37c37af8040f4c57251ff0d3be",
-  "original_list_number": 10
+  "duration_seconds": 20.767,
+  "sha256": "8736fa62552c694d6e4f28247ba7d3ae257e111ad4610719cc70911835bde42c",
+  "original_list_number": 10,
+  "pinned_comment": "프로필 링크 1282번에서 확인해 보세요.",
+  "inpock_profile": "https://link.inpock.co.kr/100000000bae"
 }

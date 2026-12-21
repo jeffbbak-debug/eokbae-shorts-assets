@@ -2,8 +2,8 @@
   "item_id": 1279,
   "product_name": "바니랜드 곰돌이 눈집게 A-02",
   "coupang_url": "https://link.coupang.com/a/jybNMb8OSi",
-  "inpock_number": null,
-  "inpock_status": "unassigned",
+  "inpock_number": 1277,
+  "inpock_status": "registered",
   "voice": "gemini:Aoede",
   "source": [
     "https://blog.naver.com/gkgkgkdkqk/222638011419",
@@ -14,7 +14,9 @@
   ],
   "youtube_status": "not_uploaded",
   "filename": "05_곰돌이눈집게_주아체.mp4",
-  "duration_seconds": 18.367,
-  "sha256": "13f9b9cd6c66aa87efb0c17c76b3b2710859cb178e5ded68d8057adc99f11ca0",
-  "original_list_number": 5
+  "duration_seconds": 19.867,
+  "sha256": "7dae532a39ede0632bca06716092598d7ed3ee37f5873c16674b913b8819bafd",
+  "original_list_number": 5,
+  "pinned_comment": "프로필 링크 1277번에서 확인해 보세요.",
+  "inpock_profile": "https://link.inpock.co.kr/100000000bae"
 }
