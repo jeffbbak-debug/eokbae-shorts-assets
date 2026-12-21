@@ -31,11 +31,11 @@ jobs:
           print("Voice models",models,flush=True)
           available=[m for m in models if "3.8-flash-tts" not in m and "pro" not in m and "latest" not in m]
           if not available: raise SystemExit("No alternate flash TTS model")
-          model=sorted(available,reverse=True)[0]
+          model="models/gemini-3.1-flash-tts-preview"
           print("Recording with",model)
           url = "https://generativelanguage.googleapis.com/v1beta/"+model+":generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["이거 AI 영상 아니냐고요? 진짜 책상 위에서 물방울이 굴러갑니다.","LP판 대신 물방울을 올려둔 셈인데, 턴테이블 바늘 끝에서 물이 똑똑 떨어져요.","나선형 접시를 따라 뱅글뱅글 도는데, 보고만 있어도 멍때리게 됩니다.","잔잔한 자연 백색소음에 은은한 조명까지 켜져요.","타이머도 되고 USB-C 꽂으면 바로 돌아가서 밤에 틀어두기 딱입니다.","궁금하시면 프로필 천이백팔십구 번 확인해 보세요."]]
+          scripts=[["이거 AI 영상 아니냐고요? 진짜 물방울이에요.","턴테이블 바늘 끝에서 물이 똑똑 떨어져요.","LP판 대신 나선형 접시를 따라 뱅글뱅글. 보고만 있어도 멍때리게 돼요.","잔잔한 자연 백색소음에 은은한 조명까지 켜져요.","USB-C만 꽂으면 되고 타이머도 있어서 밤에 딱이에요.","궁금하시면 프로필 천이백팔십구 번 확인해 보세요."]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -45,14 +45,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1289")
                   git("push","origin","HEAD:work/droplet-1289-aoede")
-          for number, lines in zip([2], scripts):
+          for number, lines in zip([3], scripts):
               import re, urllib.error, time
-              assert 1 <= number <= 4
+              assert 1 <= number <= 9
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Read only the Korean copy below in one continuous take as a bright, friendly Korean woman sharing a clever desk tip with a friend. Clear warm conversational Seoul Korean with a gentle smile, natural pitch centered near 210 Hz. Keep the voice grounded, comfortably mid-pitched and relaxed, never high or squeaky. Very clear diction with a confident quick rhythm, 7.8 Korean syllables per second. Aim for a single smooth 20.6 second take. The first five lines should take about 17.6 seconds and the last line 3 seconds. Clearly pronounce AI as 에이아이, LP as 엘피, USB-C as 유에스비 씨 and 천이백팔십구 번 as written. Perform once. Read the final number clearly as written at the same pace. Finish the last 요 completely, then leave a short silence. No extra words, music or sound effects.\n\n" + words
+              prompt = "Speak the following script in a single take in concise, upbeat, bright and friendly Seoul Korean like a young woman sharing a fascinating find with a friend. Keep a warm, clear, mid pitch around 210 Hz. Lively brisk conversational delivery, minimal pauses, clear diction. Read the six sentences in 20 seconds. Finish the last syllable fully. No sound effects. Transcript:\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
