@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1286")
                   git("push","origin","HEAD:work/telesin-1286-aoede")
-          for number, lines in zip([4], scripts):
+          for number, lines in zip([5], scripts):
               import re, urllib.error, time
-              assert number == 4
+              assert number == 5
               words = "\n".join(lines)
               if pathlib.Path(f"audio/cut{number}-0.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = " ".join(lines) + " ... ... 다음에 또 만나요."
+              prompt = " ".join(lines).replace("찰칵", "‘찰칵’") + " ... ... 다음에 또 만나요."
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
