@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1290")
                   git("push","origin","HEAD:work/havos-1290-aoede")
-          for number, lines in zip([1], scripts):
+          for number, lines in zip([2], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 4
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Read only the Korean copy below in one continuous take as a bright, friendly Korean woman sharing a clever desk tip with a friend. Clear warm conversational Seoul Korean with a gentle smile, natural pitch centered near 210 Hz. Keep the voice grounded, comfortably mid-pitched and relaxed, never high or squeaky. Very clear diction with a confident quick rhythm, 7.6 Korean syllables per second. The first five lines should take about 17.8 seconds and the last line 3 seconds. Clearly pronounce 마우스패드, 에어팟 and 천이백구십 번 as written. Read 출근·출장 as 출근 출장. Perform once. Read the final number clearly as written at the same pace. Finish the last 요 completely, then leave a short silence. No extra words, music or sound effects.\n\n" + words
+              prompt = "Voice a Korean 21-second social video in a single take. A lively, fast-talking young woman in Seoul, conversational, grounded and warm with pitch near 210 Hz. Start instantly with 카페. Very brisk natural speech, energetic and fluent, eight syllables a second throughout with minimal pauses. Aim for 18 seconds of copy and 2.8 seconds of CTA. Articulate all words and the profile number clearly. Say ONLY the script below, exactly once. Stop after the final 보세요. Clean studio recording, no music.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
