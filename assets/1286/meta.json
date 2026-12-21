@@ -1,0 +1,49 @@
+{
+  "item_id": 1286,
+  "product_name": "TELESIN 마스터 촬영 그립 키트 아이폰 18 프로/아이폰 18 프로 맥스용, 1개, 그립+3.5X 망원 렌즈-18 Pro Max용",
+  "coupang_url": "https://link.coupang.com/a/jFcM0mmDL2",
+  "productId": 9740450022,
+  "itemId": 29153573525,
+  "price_krw": 239110,
+  "price_source": "user_provided",
+  "inpock_number": 1286,
+  "inpock_status": "registered",
+  "inpock_block_id": 8972082,
+  "inpock_profile": "https://link.inpock.co.kr/100000000bae",
+  "voice": "gemini:Aoede",
+  "voice_speed": 1.0,
+  "voice_take": "29971242f4ecfe9c99d1375cc8f020f3067f4ec2:drafts/telesin-1286/audio/take1.wav",
+  "narration": [
+    "이거 카메라 같죠? 사실 아이폰이에요.",
+    "케이스에 그립이랑 망원렌즈만 찰칵 끼웠거든요.",
+    "기존 줌이랑 합치면 멀리 있는 무대도 코앞처럼 당겨져요.",
+    "무거운 미러리스 챙길 필요 없이 주머니에 쏙!",
+    "콘서트나 여행 사진, 이제 이걸로 끝내세요.",
+    "프로필 천이백팔십육 번에서 바로 확인해 보세요!"
+  ],
+  "source": [
+    "http://xhslink.com/o/5LTPSbujyga"
+  ],
+  "source_item_id": "6b09974e000000002303c40f",
+  "source_sha256": "3b484bdd1ad5829a650c3f91ce6d0e0d3deb6982a5faa57665b11ff9317de316",
+  "source_video_seconds": 13.033333,
+  "source_resolution": [
+    720,
+    1280
+  ],
+  "source_fps": 60,
+  "edit_notes": "동일 원본의 걷기, 장착, 촬영 장면을 구도를 바꿔 재사용. 등대 줌은 원본 시연. 음성 단일 테이크, 배속 변경 없음.",
+  "video_speed": 1.0,
+  "filename": "final.mp4",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "duration_seconds": 20.733333,
+  "sha256": "12365074d92f497d1866c5fef058c2428c3182ce33d4bfb6937520ae8a72b4b2",
+  "size_bytes": 17880293,
+  "subtitles": "final.srt",
+  "subtitle_sha256": "50655ae512c49c6c9be0a3d4a2ecdecf55af8690a5e920f3ecbafbae8f866c66",
+  "youtube_status": "not_uploaded"
+}
