@@ -25,7 +25,7 @@ jobs:
           key = os.getenv("GEMINI_API_KEY")
           if not key:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
-          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts-preview:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
           scripts=[["여행 가서 영상 찍으려고 비싼 액션캠부터 찾으셨죠?","이 집게 하나만 가방끈에 물려 두면, 주머니 속 폰이 그대로 바디캠이 됩니다.","자석으로 착 붙이고 걷기만 하면, 두 손 다 비운 채로 눈앞이 그대로 담겨요.","360도로 돌아가서 세로도 가로도 바로 바꾸고, 꺼내려고 가방 뒤질 일도 없습니다.","만 원대라 등산·여행·아이랑 산책할 때 부담 없이 챙기기 딱 좋아요.","궁금하시면 프로필 천이백구십일 번 확인해 보세요."]]
           import subprocess
@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1291")
                   git("push","origin","HEAD:work/holix-1291-aoede")
-          for number, lines in zip([2], scripts):
+          for number, lines in zip([3], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 4
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Read only the transcript in Korean, as a single flowing studio voiceover for a 20-second short. Confident cheerful Seoul native with very crisp fast diction. Natural female mid-register, around 210 Hz. Fit 8 syllables into every second from start to finish. Keep it tightly linked with no pauses even between sentences. Budget 2.5, 4, 4, 4, 3 and 2.6 seconds. Read 360도로 as 삼백육십도로. Pronounce 천이백구십일 번 distinctly. No additions or sound effects.\n\n" + words
+              prompt = "Read the Korean transcript once as a single quick, clear, 20-second short-form voiceover. Warm smiling Korean woman, bright conversational Seoul Korean, natural mid pitch near 210 Hz, crisp rapid diction about eight syllables per second, continuous delivery with minimal pauses and no extra breaths. Read 360도로 as 삼백육십도로 and 천이백구십일 번 as written. End clearly. No additional words or music.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
