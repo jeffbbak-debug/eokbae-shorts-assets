@@ -1,0 +1,50 @@
+{
+  "item_id": 1288,
+  "inpock_number": 1288,
+  "inpock_profile": "https://link.inpock.co.kr/100000000bae",
+  "inpock_block_id": 8972420,
+  "product_name": "울란지 MA67 맥세이프 3단 접이식 미니 삼각대, 1개, 실버",
+  "coupang_url": "https://link.coupang.com/a/jFdL0pxYxV",
+  "source": [
+    "http://xhslink.com/o/6rtdnSkI1ip",
+    "https://www.rednote.com/discovery/item/6b0aeba2000000001603e939"
+  ],
+  "source_author": "王一土11d (Wangyitu)",
+  "source_sha256": "6e4b605735c655a4335cb4166ee505a9150da3fbacdaa5c034161aca2798238e",
+  "source_duration_seconds": 44.6,
+  "source_video": "2160x3840 60fps",
+  "voice": "gemini:Aoede",
+  "voice_speed": 1.0,
+  "voice_take": "work/ma67-1288-aoede:drafts/ma67-1288/audio/take3.wav",
+  "voice_range_seconds": [
+    0,
+    20.66
+  ],
+  "voice_offset_seconds": 0.6,
+  "voice_script": [
+    "폰 세우려고 아직도 카페 물병에 기대 두세요?",
+    "이 쪼끄만 막대가 펼쳐지면 모니터 암처럼 공중으로 쑥 올라옵니다.",
+    "자석에 착 붙이고 삼단만 쭉 빼면, 아이패드 너머로 눈높이가 딱 맞아요.",
+    "접으면 주머니에 쏙 들어가는데, 레드 고리 하나까지 은근 감성 있죠.",
+    "영상 볼 때도, 찍을 때도 각도 조절이 한 손으로 끝납니다.",
+    "궁금하시면 프로필 천이백팔십팔 번 확인해 보세요."
+  ],
+  "caption_file": "final.srt",
+  "caption_count": 17,
+  "caption_verification": "6문장과 자막 17개를 공백으로 연결하여 문장부호와 한글 번호까지 일치 확인",
+  "filename": "final.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "frames": 645,
+  "duration_seconds": 21.5,
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "audio_sample_rate": 48000,
+  "audio_channels": 1,
+  "loudness_lufs": -16.04,
+  "true_peak_dbtp": -1.69,
+  "size_bytes": 22753904,
+  "sha256": "117ea7eec36b70ad15fe97b1e0e5747a8ddddd757b22073a2a229e99d3461082",
+  "youtube_status": "not_uploaded"
+}
