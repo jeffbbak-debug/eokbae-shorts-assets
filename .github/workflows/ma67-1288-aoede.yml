@@ -27,7 +27,7 @@ jobs:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
           url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["아이패드 위에 폰이 어떻게 떠 있냐고요?","뒤에 보이는 이 미니 삼각대 덕분인데요.","다리를 쭉 펴고 맥세이프로 폰을 착 붙여요.","각도도 한 손으로 맞추고, 세로로 돌려서 촬영도 돼요.","이 빨간 고리를 꺼내면 아이패드도 같이 세울 수 있고요.","삼단으로 접으면 주머니에 쏙 들어가요.","궁금하시면 프로필 천이백팔십팔 번 확인해 보세요."]]
+          scripts=[["폰 세우려고 아직도 카페 물병에 기대 두세요?","이 쪼끄만 막대가 펼쳐지면 모니터 암처럼 공중으로 쑥 올라옵니다.","자석에 착 붙이고 삼단만 쭉 빼면, 아이패드 너머로 눈높이가 딱 맞아요.","접으면 주머니에 쏙 들어가는데, 레드 고리 하나까지 은근 감성 있죠.","영상 볼 때도, 찍을 때도 각도 조절이 한 손으로 끝납니다.","궁금하시면 프로필 천이백팔십팔 번 확인해 보세요."]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1288")
                   git("push","origin","HEAD:work/ma67-1288-aoede")
-          for number, lines in zip([2], scripts):
+          for number, lines in zip([3], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 3
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Read only the Korean copy below in one continuous take as a bright, friendly Korean woman sharing a clever desk tip with a friend. Clear warm conversational Seoul Korean with a gentle smile, natural pitch centered near 210 Hz. Lively and fluid at around 6.5 syllables a second. Brief soft breaths. Give the closing invitation a full 3.3 seconds, articulate every syllable with a clear, relaxed ending. Perform the script once only, target 21 seconds total. Read the final number clearly as written at the same pace. Finish the last 요 completely, then leave a short silence. No extra words, music or sound effects.\n\n" + words
+              prompt = "Read only the Korean copy below in one continuous take as a bright, friendly Korean woman sharing a clever desk tip with a friend. Clear warm conversational Seoul Korean with a gentle smile, natural pitch centered near 210 Hz. Speak briskly and clearly like a fast-paced Korean Shorts voiceover at 7.35 syllables per second, in just 20.8 seconds. No long pauses. Maintain a quick upbeat tempo from start to finish with smooth connections between phrases. Please read the exact text only once. Read the final number clearly as written at the same pace. Finish the last 요 completely, then leave a short silence. No extra words, music or sound effects.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
