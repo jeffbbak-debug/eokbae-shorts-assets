@@ -35,7 +35,7 @@ jobs:
           print("Recording with",model)
           url = "https://generativelanguage.googleapis.com/v1beta/"+model+":generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["이거 AI 영상 아니냐고요? 진짜 물방울이에요.","턴테이블 바늘 끝에서 똑똑 떨어져서","나선형 접시를 따라 뱅글뱅글. 보고만 있어도 멍때리게 돼요.","은은한 조명에 자연 백색소음까지.","USB-C만 꽂으면 되고 타이머도 돼요.","궁금하시면 프로필 천이백팔십구 번 확인해 보세요."]]
+          scripts=[["이거 AI 영상 아니냐고요? 진짜 물방울이에요.","턴테이블 바늘 끝에서 물이 똑똑 떨어져요.","나선형 접시를 따라 뱅글뱅글. 보고 있으면 멍때리게 돼요.","은은한 조명에 자연 백색소음까지.","USB-C만 꽂으면 되고 타이머도 돼요.","궁금하시면 프로필 천이백팔십구 번 확인해 보세요."]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -45,14 +45,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1289")
                   git("push","origin","HEAD:work/droplet-1289-aoede")
-          for number, lines in zip([5], scripts):
+          for number, lines in zip([6], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 9
               words = " ".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Speak the following script in a single take in concise, upbeat, bright and friendly Seoul Korean like a young woman sharing a fascinating find with a friend. Keep a warm, clear, mid pitch around 210 Hz. Use the quick, natural, flowing cadence of a short Korean reel. Connect phrases smoothly with no long pauses, clear diction and no breath noises. Read the script in 20 seconds. Finish the last syllable fully. No sound effects. Transcript:\n" + words
+              prompt = "Read this script in brisk, natural conversational Seoul Korean, like a young woman casually telling a friend about a surprising desk gadget. Warm, grounded, medium pitch. No gasps or dramatic tone. Keep the rhythm brisk and flowing, clear and precise articulation. One continuous take in 20 seconds. Transcript:\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
