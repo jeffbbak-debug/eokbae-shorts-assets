@@ -1,0 +1,89 @@
+{
+  "voice": "gemini:Aoede",
+  "speed": 1.0,
+  "script": [
+    "이거 AI 영상 아니냐고요? 진짜 물방울이에요.",
+    "턴테이블 바늘 끝에서 물이 똑똑 떨어져요.",
+    "나선형 접시를 따라 뱅글뱅글. 보고 있으면 멍때리게 돼요.",
+    "은은한 조명에 자연 백색소음까지.",
+    "USB-C만 꽂으면 되고 타이머도 돼요.",
+    "궁금하시면 프로필 천이백팔십구 번 확인해 보세요."
+  ],
+  "subtitles": [
+    {
+      "text": "이거 AI 영상 아니냐고요?",
+      "start_frame": 18,
+      "end_frame_exclusive": 84
+    },
+    {
+      "text": "진짜 물방울이에요.",
+      "start_frame": 84,
+      "end_frame_exclusive": 139
+    },
+    {
+      "text": "턴테이블 바늘 끝에서",
+      "start_frame": 139,
+      "end_frame_exclusive": 179
+    },
+    {
+      "text": "물이 똑똑 떨어져요.",
+      "start_frame": 179,
+      "end_frame_exclusive": 229
+    },
+    {
+      "text": "나선형 접시를 따라",
+      "start_frame": 229,
+      "end_frame_exclusive": 266
+    },
+    {
+      "text": "뱅글뱅글.",
+      "start_frame": 266,
+      "end_frame_exclusive": 305
+    },
+    {
+      "text": "보고 있으면",
+      "start_frame": 305,
+      "end_frame_exclusive": 325
+    },
+    {
+      "text": "멍때리게 돼요.",
+      "start_frame": 325,
+      "end_frame_exclusive": 377
+    },
+    {
+      "text": "은은한 조명에",
+      "start_frame": 377,
+      "end_frame_exclusive": 408
+    },
+    {
+      "text": "자연 백색소음까지.",
+      "start_frame": 408,
+      "end_frame_exclusive": 463
+    },
+    {
+      "text": "USB-C만 꽂으면 되고",
+      "start_frame": 463,
+      "end_frame_exclusive": 511
+    },
+    {
+      "text": "타이머도 돼요.",
+      "start_frame": 511,
+      "end_frame_exclusive": 550
+    },
+    {
+      "text": "궁금하시면",
+      "start_frame": 550,
+      "end_frame_exclusive": 572
+    },
+    {
+      "text": "프로필 천이백팔십구 번",
+      "start_frame": 572,
+      "end_frame_exclusive": 619
+    },
+    {
+      "text": "확인해 보세요.",
+      "start_frame": 619,
+      "end_frame_exclusive": 651
+    }
+  ]
+}
