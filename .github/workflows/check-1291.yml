@@ -1,0 +1,30 @@
+name: Assemble and verify short 1291
+on:
+  push:
+    branches: [work/holix-1291-aoede]
+    paths: [.github/workflows/check-1291.yml]
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/work/holix-1291-aoede' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/holix-1291
+      - name: Check and store the reviewed master
+        working-directory: drafts/holix-1291
+        run: |
+          set -euo pipefail
+          cat parts/part* > final.mp4
+          echo '1a698f3a0d7f48cfb7409873357a8a357889475b418b537f7f3c4bf10c5f04b0  final.mp4' | sha256sum -c -
+          test "$(git hash-object final.mp4)" = "ea473b8c743ac4c3dc0f183766f4aa56d11dd3b4"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r -- parts
+          git add -f final.mp4
+          git commit -m '1291 · verify the reviewed 22s master and remove transfer parts'
+          git push origin HEAD:work/holix-1291-aoede
+
