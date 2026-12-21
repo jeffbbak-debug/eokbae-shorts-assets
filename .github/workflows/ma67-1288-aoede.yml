@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1288")
                   git("push","origin","HEAD:work/ma67-1288-aoede")
-          for number, lines in zip([3], scripts):
+          for number, lines in zip([4], scripts):
               import re, urllib.error, time
-              assert 1 <= number <= 3
+              assert 1 <= number <= 4
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Read only the Korean copy below in one continuous take as a bright, friendly Korean woman sharing a clever desk tip with a friend. Clear warm conversational Seoul Korean with a gentle smile, natural pitch centered near 210 Hz. Speak briskly and clearly like a fast-paced Korean Shorts voiceover at 7.35 syllables per second, in just 20.8 seconds. No long pauses. Maintain a quick upbeat tempo from start to finish with smooth connections between phrases. Please read the exact text only once. Read the final number clearly as written at the same pace. Finish the last 요 completely, then leave a short silence. No extra words, music or sound effects.\n\n" + words
+              prompt = "Read only the Korean copy below in one continuous take as a bright, friendly Korean woman sharing a clever desk tip with a friend. Clear warm conversational Seoul Korean with a gentle smile, natural pitch centered near 210 Hz. Keep the voice grounded, comfortably mid-pitched and relaxed, never high or squeaky. Very clear diction with a confident quick rhythm, 7 Korean syllables per second. The first five lines should take about 17.8 seconds and the last line 3 seconds. Clearly pronounce 쪼끄만 and 천이백팔십팔 번 as written. Perform once. Read the final number clearly as written at the same pace. Finish the last 요 completely, then leave a short silence. No extra words, music or sound effects.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
