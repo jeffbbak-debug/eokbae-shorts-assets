@@ -1,0 +1,30 @@
+name: Assemble and verify short 1292
+on:
+  push:
+    branches: [work/nixie-1292-aoede]
+    paths: [.github/workflows/check-1292.yml]
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/work/nixie-1292-aoede' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/nixie-1292
+      - name: Check and store the reviewed master
+        working-directory: drafts/nixie-1292
+        run: |
+          set -euo pipefail
+          cat parts/part* > final.mp4
+          echo 'fd3bf928e7114629c487ab94f7ba595cd722d1749035e37a6361e032249b0400  final.mp4' | sha256sum -c -
+          test "$(git hash-object final.mp4)" = "b2a8366cb7280a104c5e68f2913473f1698b4b28"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r -- parts
+          git add -f final.mp4
+          git commit -m '1292 · verify the reviewed master and remove transfer parts'
+          git push origin HEAD:work/nixie-1292-aoede
+
