@@ -1,0 +1,29 @@
+name: Assemble and verify short 1289
+on:
+  push:
+    branches: [work/droplet-1289-aoede]
+    paths: [.github/workflows/check-1289.yml]
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/work/droplet-1289-aoede' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/droplet-1289
+      - name: Check and store the reviewed master
+        working-directory: drafts/droplet-1289
+        run: |
+          set -euo pipefail
+          cat parts/part* > final.mp4
+          echo '35ac6ad2db02b07e6b406ba41fcd722171dfd582ec673050c385bb4a672c4299  final.mp4' | sha256sum -c -
+          test "$(git hash-object final.mp4)" = "601208341f3cfd315142bcd0ca4007c58695c605"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r -- parts
+          git add -f final.mp4
+          git commit -m '1289 · verify the reviewed 21.7s master and remove transfer parts'
+          git push origin HEAD:work/droplet-1289-aoede
