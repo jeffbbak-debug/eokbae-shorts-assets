@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1286")
                   git("push","origin","HEAD:work/telesin-1286-aoede")
-          for number, lines in zip([2], scripts):
+          for number, lines in zip([3], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 3
               words = "\n".join(lines)
               if pathlib.Path(f"audio/cut{number}-0.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Read the following Korean script as a friendly, conversational female creator in her late twenties. Warm, clear mid register, light enthusiasm. In one flowing take with a brisk steady rhythm, articulate every syllable distinctly, including the first word, the click, and the final number. Aim for 21 seconds with short natural pauses. Read only the following text:\n\n" + words + " ... ... 다음에 또 만나요."
+              prompt = "" + words + " ... ... 다음에 또 만나요."
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
