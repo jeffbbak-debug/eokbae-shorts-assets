@@ -27,7 +27,7 @@ jobs:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
           url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts-preview:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["어두운 책상 위가 왠지 허전하고 밋밋하신가요? 평범한 디지털 시계 대신 작은 아날로그 갤러리를 올려 둔 느낌이에요 월넛 원목 베이스에 사각 아크릴 육구 불 켜는 순간 RGB 빛이 숫자 사이로 쫙 퍼집니다 근데 진짜 반전은 백만 원대 진짜 진공관 감성을 이 가격에 냈다는 거예요 깨질 걱정 적고 발열도 덜해서 책상 침대 협탁 어디에 둬도 존재감 확실합니다 제품 정보는 프로필 천이백구십이번에서 바로 확인하세요"]]
+          scripts=[["어두운 책상 위가 왠지 허전하고 밋밋하신가요 평범한 디지털 시계 대신 작은 아날로그 갤러리를 올려 둔 느낌이에요 월넛, 원목 베이스에 사각 아크릴 육구 불 켜는 순간 RGB 빛이 숫자 사이로 쫙 퍼집니다 근데 진짜 반전은 백만 원대 진짜 진공관 감성을 이 가격에 냈다는 거예요 깨질 걱정 적고 발열도 덜해서 책상 침대 협탁 어디에 둬도 존재감 확실합니다 제품 정보는 프로필 천이백구십이번에서 바로 확인하세요"]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1292")
                   git("push","origin","HEAD:work/nixie-1292-aoede")
-          for number, lines in zip([7], scripts):
+          for number, lines in zip([8], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 9
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Perform the following Korean copy once in an extremely fast natural Korean radio disclaimer voice. One uninterrupted 20 second read, 9 syllables per second including the numbers, almost no pauses. Perfectly enunciate every syllable accurately. Lively and clear, Seoul native, mature feminine voice, mid register near 205Hz. No extra words or introduction. Read exactly:\n\n" + words
+              prompt = "Read this exact Korean script as one breathless, extremely rapid Korean radio commercial legal disclaimer. You are a professional speed reader. Deliver in 18 seconds flat, 10 syllables per second. Hardly any pauses at all, link everything tightly. Precise, even, understated warm Korean woman's voice in middle register. No extra words. Read the following only:\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
