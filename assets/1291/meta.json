@@ -18,7 +18,7 @@
   "source_sha256": "3e8dd5bf6b10e603241873fbc3e178d9ad7654ecdf0c1faac8426deed5d6e51a",
   "source_note": "원본의 가방끈 부착, 걷기, 고정끈 여밈, 주황 스트랩 연결, 벨트에 비스듬히 붙이는 장면을 재배열하고 일부 반복 사용. 실제 촬영 화면이나 360도 회전 및 가로 전환 시연은 원본에 없음.",
   "voice": "gemini:Aoede",
-  "voice_speed": 1.0,
+  "voice_speed": 1,
   "voice_take": "26986e9ebd6bdded6fbf18a6110d3ff01684950e:drafts/holix-1291/audio/take6.wav",
   "voice_take_seconds": 21.24,
   "voice_offset_seconds": 0.57,
@@ -56,5 +56,12 @@
   "true_peak_dbtp": -1.74,
   "size_bytes": 29419416,
   "sha256": "1a698f3a0d7f48cfb7409873357a8a357889475b418b537f7f3c4bf10c5f04b0",
-  "youtube_status": "not_uploaded"
+  "youtube_status": "scheduled",
+  "youtube_url": "https://youtube.com/shorts/6FsFnWC8CBs",
+  "youtube_scheduled_at": "2027-01-12T19:50:00+09:00",
+  "youtube_uploaded_file": "1291-Holix.mp4",
+  "youtube_upload_sha256": "1a698f3a0d7f48cfb7409873357a8a357889475b418b537f7f3c4bf10c5f04b0",
+  "youtube_intro_frames": 24,
+  "youtubeTitle": "여행 영상 찍을 때 폰을 가방끈에 붙이는 이유",
+  "youtube_pinned_comment_status": "not_posted"
 }

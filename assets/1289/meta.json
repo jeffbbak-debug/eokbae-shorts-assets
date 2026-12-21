@@ -16,7 +16,7 @@
   "source_duration_seconds": 30.667,
   "voice": "gemini:Aoede",
   "model": "gemini-3.1-flash-tts-preview",
-  "voice_speed": 1.0,
+  "voice_speed": 1,
   "voice_take": "work/droplet-1289-aoede:drafts/droplet-1289/audio/take6.wav",
   "voice_sha256": "0a1795ec1ae2ce8789332f90500f5778d8688358d8cbb3aee5878637f5215486",
   "voice_duration_seconds": 21.32,
@@ -46,5 +46,12 @@
   "true_peak_dbtp": -1.86,
   "size_bytes": 26495545,
   "sha256": "35ac6ad2db02b07e6b406ba41fcd722171dfd582ec673050c385bb4a672c4299",
-  "youtube_status": "not_uploaded"
+  "youtube_status": "scheduled",
+  "youtube_url": "https://youtube.com/shorts/GjmVypnfRJc",
+  "youtube_scheduled_at": "2027-01-10T19:50:00+09:00",
+  "youtube_uploaded_file": "1289-Intro.mp4",
+  "youtube_upload_sha256": "8a6a6260d440c409f13af52d80f8138db211deb6cace56ae27b304e7247072da",
+  "youtube_intro_frames": 24,
+  "youtubeTitle": "물방울이 레코드판 위를 빙글빙글 돌아요 💧",
+  "youtube_pinned_comment_status": "not_posted"
 }

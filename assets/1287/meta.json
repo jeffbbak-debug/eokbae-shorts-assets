@@ -15,7 +15,7 @@
   "source_notes": "원본 한 편에서 선반을 당기고 수납하는 장면을 재사용함. 문이 이미 열린 상태에서 당김. 영상에는 소형 냄비와 주방 가전이 나오며 곰솥 하중은 확인되지 않음.",
   "voice": "gemini:Aoede",
   "voice_take": "work/rail-1287-aoede:drafts/rail-1287/audio/take2.wav",
-  "voice_speed": 1.0,
+  "voice_speed": 1,
   "voice_timeline_seconds": [
     0,
     23
@@ -34,7 +34,7 @@
   "height": 1920,
   "frames": 690,
   "fps": 30,
-  "duration_seconds": 23.0,
+  "duration_seconds": 23,
   "video_codec": "h264",
   "audio_codec": "aac",
   "audio_sample_rate": 48000,
@@ -52,5 +52,17 @@
   ],
   "size_bytes": 27061299,
   "sha256": "e8c9265d1dc10e8bd859a037d55e0a3d24ea5627acc1f975f9c5dcbe23b72f22",
-  "youtube_status": "not_uploaded"
+  "youtube_status": "scheduled",
+  "youtube_previous_upload": {
+    "url": "https://youtube.com/shorts/wFgA9uZuUII",
+    "status": "private",
+    "previous_scheduled_at": "2027-01-07T19:50:00+09:00"
+  },
+  "youtube_url": "https://youtube.com/shorts/E1ZBGUcJDZw",
+  "youtube_scheduled_at": "2027-01-08T19:50:00+09:00",
+  "youtube_uploaded_file": "1287-Intro.mp4",
+  "youtube_upload_sha256": "fb892786a36bb2489106d0a950aa228235f0d4643f54d583617f61f4e2d10a88",
+  "youtube_intro_frames": 24,
+  "youtubeTitle": "맨 안쪽 냄비 꺼내려고 앞에 있는 거 다 빼세요? 🍲",
+  "youtube_pinned_comment_status": "not_posted"
 }

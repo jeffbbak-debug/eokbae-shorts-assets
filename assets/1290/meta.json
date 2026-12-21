@@ -14,7 +14,7 @@
   "source_duration_seconds": 35.48,
   "source_note": "첫 장면은 날개를 펼친 뒤 세 기기가 놓인 충전 패드로 이어진다. 세 기기의 충전 표시가 동시에 뜨는 장면은 원본에 없으며 아이폰의 실제 충전 링을 사용했다.",
   "voice": "gemini:Aoede",
-  "voice_speed": 1.0,
+  "voice_speed": 1,
   "voice_take": "work/havos-1290-aoede:drafts/havos-1290/audio/take3.wav",
   "voice_range_seconds": [
     31.42,
@@ -48,5 +48,12 @@
   "true_peak_dbtp": -1.47,
   "sha256": "3267fc661bb36a22437d85b927d3fdbd048eef7645a45f4aebbf48d867e4d19c",
   "size_bytes": 23212242,
-  "youtube_status": "not_uploaded"
+  "youtube_status": "scheduled",
+  "youtube_url": "https://youtube.com/shorts/i9GUyEs7Ux8",
+  "youtube_scheduled_at": "2027-01-11T19:50:00+09:00",
+  "youtube_uploaded_file": "1290-Intro.mp4",
+  "youtube_upload_sha256": "f668e3d008319f1f8525f3a50b810a9cc40bdeb040e20282cec49875a6c5d914",
+  "youtube_intro_frames": 24,
+  "youtubeTitle": "노트북 파우치를 펼쳤더니 충전기까지 나와요",
+  "youtube_pinned_comment_status": "not_posted"
 }

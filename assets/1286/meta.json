@@ -46,11 +46,17 @@
   "subtitles": "final.srt",
   "subtitle_sha256": "50655ae512c49c6c9be0a3d4a2ecdecf55af8690a5e920f3ecbafbae8f866c66",
   "youtube_status": "scheduled",
-  "youtube_url": "https://youtube.com/shorts/7Db131WC8HY",
+  "youtube_url": "https://youtube.com/shorts/T-vH7TLBNvk",
   "youtube_scheduled_at": "2027-01-07T19:50:00+09:00",
-  "youtube_uploaded_file": "1286-TELESIN.mp4",
-  "youtube_upload_sha256": "013a8e1a6e67523d740c8bdc1caf866f6177051d289595d3c8e521b94bd4896d",
+  "youtube_uploaded_file": "1286-Intro.mp4",
+  "youtube_upload_sha256": "5c45895885592668ad2cc514e00bc00eefc336c5a291942efb1cbe758e7cb595",
   "youtubeTitle": "카메라인 줄 알았는데 아이폰? 3.5배 망원렌즈로 본 등대",
   "youtubeDescription": "[광고] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n\n바다 건너 조그맣게 보이던 등대, 화면 가득 들어오는 거 보이세요?\n아이폰 케이스에 촬영 그립과 3.5배 망원렌즈를 끼우는 과정부터 확대 장면까지 담았어요.\n\n📍 억배 살림템 프로필 1286번\nhttps://link.inpock.co.kr/100000000bae\n\n🛒 TELESIN 마스터 촬영 그립 키트 · 아이폰 18 Pro Max용 그립 + 3.5X 망원렌즈\nhttps://link.coupang.com/a/jFcM0mmDL2\n\n시연 영상 출처 http://xhslink.com/o/5LTPSbujyga\nAI 음성으로 내레이션을 제작했습니다.\n\n#아이폰망원렌즈 #촬영그립 #아이폰사진 #억배살림템",
-  "youtube_pinned_comment_status": "not_posted"
+  "youtube_pinned_comment_status": "not_posted",
+  "youtube_previous_upload": {
+    "url": "https://youtube.com/shorts/7Db131WC8HY",
+    "status": "private",
+    "previous_scheduled_at": "2027-01-07T19:50:00+09:00"
+  },
+  "youtube_intro_frames": 24
 }

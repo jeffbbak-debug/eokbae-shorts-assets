@@ -14,7 +14,7 @@
   "source_duration_seconds": 44.6,
   "source_video": "2160x3840 60fps",
   "voice": "gemini:Aoede",
-  "voice_speed": 1.0,
+  "voice_speed": 1,
   "voice_take": "work/ma67-1288-aoede:drafts/ma67-1288/audio/take3.wav",
   "voice_range_seconds": [
     0,
@@ -46,5 +46,12 @@
   "true_peak_dbtp": -1.69,
   "size_bytes": 22753904,
   "sha256": "117ea7eec36b70ad15fe97b1e0e5747a8ddddd757b22073a2a229e99d3461082",
-  "youtube_status": "not_uploaded"
+  "youtube_status": "scheduled",
+  "youtube_url": "https://youtube.com/shorts/M132FMar4QI",
+  "youtube_scheduled_at": "2027-01-09T19:50:00+09:00",
+  "youtube_uploaded_file": "1288-Intro.mp4",
+  "youtube_upload_sha256": "be91cdbd2b2bd7795d3282c4d3d2a0ff92456fd3d567e5a453b848e28da9ab4f",
+  "youtube_intro_frames": 24,
+  "youtubeTitle": "아이패드 위에 폰이 어떻게 떠 있지?",
+  "youtube_pinned_comment_status": "not_posted"
 }
