@@ -27,7 +27,7 @@ jobs:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
           url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
           pathlib.Path("audio-v3").mkdir(exist_ok=True)
-          scripts=[["여행 가는데 세탁기까지 챙긴다고요?","딱 이만하거든요.","여행 가면 밤마다 속옷 손빨래하는 거, 은근 귀찮잖아요.","여기 물 받고, 속옷 넣고, 세제는 조금만.","버튼을 톡 누르면 샤워하는 동안 이렇게 돌아가요.","다 되면 물에 헹궈 주면 끝.","근데, 전선은 어디 갔냐고요?","미리 충전해 두면 선 없이도 돌아가거든요.","그러니까 캐리어에 쏙.","프로필 천이백팔십오 번에서 확인하세요."]]
+          scripts=[["여행 갈 때 세탁기까지 챙긴다고요?","크기가 딱 이만해요.","숙소에서 속옷만 따로 빨기, 은근 귀찮잖아요.","세면대에서 물 받고, 속옷 넣고, 세제는 조금만.","버튼을 한 번 누르면, 씻는 동안 이렇게 빨래가 돌아가요.","나와서 물에 헹궈 주면 끝.","근데, 전선이 안 보이죠?","이게 충전식이라서, 콘센트 찾을 필요도 없어요.","그래서 여행 갈 땐, 캐리어에 쏙.","프로필 천이백팔십오 번에서 확인하세요."]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short "+str(number))
                   git("push","origin","HEAD:work/mini-washer-1285-aoede")
-          for number, lines in zip([1], scripts):
+          for number, lines in zip([2], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 3
               words = "\n".join(lines)
               if pathlib.Path(f"audio-v3/cut{number}-0.wav").exists(): continue
               print("Starting episode",number,flush=True)
               if number != 1: time.sleep(11)
-              prompt = "편안한 중간 음역에서 친구한테 가볍게 말하듯 밝고 담백하게 읽어줘. 음을 과하게 올리지 말고 마지막까지 또렷하게 조금 빠르게.\n\n" + words + " ... ... 다음에 또 만나요."
+              prompt = "차분한 중간 음역, 친한 친구와 이야기하는 밝고 편안한 말투로 자연스럽고 또렷하게. 문장 끝에서 과장하지 말고 빠르게 이어서 읽어 주세요.\n\n" + words + " ... ... 다음에 또 만나요."
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
