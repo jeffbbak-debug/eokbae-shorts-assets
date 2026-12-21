@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1290")
                   git("push","origin","HEAD:work/havos-1290-aoede")
-          for number, lines in zip([2], scripts):
+          for number, lines in zip([3], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 4
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Voice a Korean 21-second social video in a single take. A lively, fast-talking young woman in Seoul, conversational, grounded and warm with pitch near 210 Hz. Start instantly with 카페. Very brisk natural speech, energetic and fluent, eight syllables a second throughout with minimal pauses. Aim for 18 seconds of copy and 2.8 seconds of CTA. Articulate all words and the profile number clearly. Say ONLY the script below, exactly once. Stop after the final 보세요. Clean studio recording, no music.\n\n" + words
+              prompt = "Speak the following Korean advertisement in ONE seamless breathless take. Female Seoul Korean lifestyle presenter, bright, friendly and expressive with a clear mid register (210 Hz) and natural smile. Very brisk and precise delivery in exactly 21 seconds, with an upbeat flowing cadence from start to finish, short natural breaths, no long breaks, at least 7.7 Hangul syllables per second. Pronounce every word including 천이백구십 번. Start with 카페 and end with 보세요. Read only these lines once, no introduction, no directions, no music.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
