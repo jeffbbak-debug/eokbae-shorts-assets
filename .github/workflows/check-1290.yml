@@ -1,0 +1,29 @@
+name: Assemble and verify short 1290
+on:
+  push:
+    branches: [work/havos-1290-aoede]
+    paths: [.github/workflows/check-1290.yml]
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/work/havos-1290-aoede' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/havos-1290
+      - name: Check and store the reviewed master
+        working-directory: drafts/havos-1290
+        run: |
+          set -euo pipefail
+          cat parts/part* > final.mp4
+          echo '3267fc661bb36a22437d85b927d3fdbd048eef7645a45f4aebbf48d867e4d19c  final.mp4' | sha256sum -c -
+          test "$(git hash-object final.mp4)" = "7d1e38a84f742742d1e319ef37332ec3cdd733ad"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r -- parts
+          git add -f final.mp4
+          git commit -m '1290 · verify the reviewed 22s master and remove transfer parts'
+          git push origin HEAD:work/havos-1290-aoede
