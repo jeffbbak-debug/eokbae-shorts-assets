@@ -1,0 +1,83 @@
+name: 1291 Holix phone clip · Aoede review take
+on:
+  push:
+    branches: [work/holix-1291-aoede]
+    paths: [.github/workflows/holix-1291-aoede.yml]
+permissions:
+  contents: write
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/work/holix-1291-aoede' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/holix-1291
+      - run: mkdir -p drafts/holix-1291
+      - name: Generate vertical shorts voice only
+        working-directory: drafts/holix-1291
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, wave, pathlib, urllib.request
+          key = os.getenv("GEMINI_API_KEY")
+          if not key:
+              raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
+          pathlib.Path("audio").mkdir(exist_ok=True)
+          scripts=[["여행 가서 영상 찍으려고 비싼 액션캠부터 찾으셨죠?","이 집게 하나만 가방끈에 물려 두면, 주머니 속 폰이 그대로 바디캠이 됩니다.","자석으로 착 붙이고 걷기만 하면, 두 손 다 비운 채로 눈앞이 그대로 담겨요.","360도로 돌아가서 세로도 가로도 바로 바꾸고, 꺼내려고 가방 뒤질 일도 없습니다.","만 원대라 등산·여행·아이랑 산책할 때 부담 없이 챙기기 딱 좋아요.","궁금하시면 프로필 천이백구십일 번 확인해 보세요."]]
+          import subprocess
+          def save():
+              def git(*args): subprocess.run(["git", *args], check=True)
+              git("config","user.name","github-actions[bot]")
+              git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+              git("add","-f","audio/")
+              if subprocess.call(["git","diff","--cached","--quiet"])==1:
+                  git("commit","-m","Save the new continuous Aoede take for short 1291")
+                  git("push","origin","HEAD:work/holix-1291-aoede")
+          for number, lines in zip([1], scripts):
+              import re, urllib.error, time
+              assert 1 <= number <= 4
+              words = "\n".join(lines)
+              if pathlib.Path(f"audio/take{number}.wav").exists(): continue
+              print("Starting episode",number,flush=True)
+              print('Single take')
+              prompt = "Read only the following Korean copy in one continuous take. Speak like a bright friendly Korean woman sharing a travel tip, conversational Seoul diction, warm natural middle register around 210 Hz. Deliver a crisp, energetic, fluent 20.7 second Korean short, approximately 8 syllables per second, tiny pauses between phrases, no long breaths. Use 17.7 seconds for the first five lines, 3 seconds for the closing line. Pronounce 360도로 as 삼백육십 도로 and 천이백구십일 번 exactly, at the same clear pace. Finish the last syllable fully. No extra words, sound effects or music.\n\n" + words
+              body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+              import time
+
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req,timeout=150) as res:
+                          result=json.load(res)
+                      break
+                  except urllib.error.HTTPError as e:
+                      print("Gemini error",e.code)
+                      if e.code==429:
+                          info=json.loads(e.read()).get('error',{})
+                          for d in info.get("details",[]):
+                              print("Retry",d.get("retryDelay",""),[v.get("quotaId") for v in d.get("violations",[])])
+                          if attempt==2: raise
+                          time.sleep(65)
+                          continue
+                      if e.code not in (500,502,503,504) or attempt==2: raise
+                      time.sleep(4+attempt*6)
+              data = result["candidates"][0]["content"]["parts"][0]["inlineData"]
+              pcm = base64.b64decode(data["data"])
+              mime = data.get("mimeType","")
+              print("audio",mime[:70],len(pcm),pcm[:4]==b"RIFF")
+              if len(pcm)<4800: raise SystemExit("Short response")
+              if pcm.startswith(b'RIFF'):
+                  pathlib.Path(f"{number}.wav").write_bytes(pcm)
+              else:
+                  rate=re.search(r"rate=(\d+)",mime)
+                  with wave.open(f"{number}.wav","wb") as f:
+                      f.setparams((1,2,int(rate[1]) if rate else 24000,0,"NONE","not compressed"))
+                      f.writeframes(pcm)
+              with wave.open(f"{number}.wav","rb") as f: print("duration",f.getnframes()/f.getframerate())
+              pathlib.Path(f"{number}.wav").rename(f"audio/take{number}.wav")
+              save()
+          PY
