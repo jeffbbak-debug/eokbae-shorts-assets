@@ -27,7 +27,7 @@ jobs:
               raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
           url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts-preview:generateContent"
           pathlib.Path("audio").mkdir(exist_ok=True)
-          scripts=[["여행 가서 영상 찍으려고 비싼 액션캠부터 찾으셨죠? 이 집게 하나만 가방끈에 물려 두면 주머니 속 폰이 그대로 바디캠이 됩니다. 자석으로 착 붙이고 걷기만 하면 두 손 다 비운 채로 눈앞이 그대로 담겨요. 삼백육십도로 돌아가서 세로도 가로도 바로 바꾸고 꺼내려고 가방 뒤질 일도 없습니다. 만 원대라 등산·여행·아이랑 산책할 때 부담 없이 챙기기 딱 좋아요. 궁금하시면 프로필 천이백구십일 번 확인해 보세요."]]
+          scripts=[["여행 가서 영상 찍으려고 비싼 액션캠부터 찾으셨죠? 이 집게 하나만 가방끈에 물려 두면, 주머니 속 폰이 그대로 바디캠이 됩니다. 자석으로 착 붙이고 걷기만 하면, 두 손 다 비운 채로 눈앞이 그대로 담겨요. 삼백육십도로 돌아가서 세로도 가로도 바로 바꾸고, 꺼내려고 가방 뒤질 일도 없습니다. 만 원대라 등산·여행·아이랑 산책할 때 부담 없이 챙기기 딱 좋아요. 궁금하시면 프로필 천이백구십일 번 확인해 보세요."]]
           import subprocess
           def save():
               def git(*args): subprocess.run(["git", *args], check=True)
@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1291")
                   git("push","origin","HEAD:work/holix-1291-aoede")
-          for number, lines in zip([5], scripts):
+          for number, lines in zip([6], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 6
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Perform a lightning-fast Korean commercial speed read, live radio disclaimer pace. Extremely fluid, crisp, fast and accurately enunciated. One breath across sentences, about 9 syllables per second in 19.7 seconds. Warm and grounded, smiling, lower middle pitch at 205 Hz, casual Seoul accent. Read the exact copy once, including 찍으려고 and 천이백구십일 번. Do not improvise. Only these words:\n\n" + words
+              prompt = "Perform a lightning-fast Korean commercial speed read, live radio disclaimer pace. Fluid, crisp, fast and accurately enunciated. One breath across sentences, 9 syllables per second in 19.7 seconds. Warm and grounded, smiling, lower middle pitch at 205 Hz, casual Seoul accent. Pronounce every word exactly as spelled. Pay attention to the hard G in 꺼내려고. No extra words. Only read the following transcript once:\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
