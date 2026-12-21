@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1292")
                   git("push","origin","HEAD:work/nixie-1292-aoede")
-          for number, lines in zip([6], scripts):
+          for number, lines in zip([7], scripts):
               import re, urllib.error, time
-              assert 1 <= number <= 6
+              assert 1 <= number <= 9
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Read the following Korean script once, in the extremely rapid style of a Korean radio commercial disclaimer. In 19 seconds, 10 syllables per second, with very crisp native Seoul diction. Speak clearly and fluidly with no breaks, warm conversational female voice near 210 Hz. Enunciate each word precisely. Read only this transcript:\n\n" + words
+              prompt = "Perform the following Korean copy once in an extremely fast natural Korean radio disclaimer voice. One uninterrupted 20 second read, 9 syllables per second including the numbers, almost no pauses. Perfectly enunciate every syllable accurately. Lively and clear, Seoul native, mature feminine voice, mid register near 205Hz. No extra words or introduction. Read exactly:\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
