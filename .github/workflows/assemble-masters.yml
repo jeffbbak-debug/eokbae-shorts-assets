@@ -1,0 +1,33 @@
+name: Verify QA master hashes
+on:
+  push:
+    branches: ['work/qa-1279-1282-dec21']
+    paths: ['.github/workflows/assemble-masters.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: parts
+      - name: Reassemble and verify all four master files on QA branch
+        run: |
+          set -euo pipefail
+          for n in 1279 1280 1281 1282; do
+            mkdir -p assets/$n
+            cat parts/$n.* > assets/$n/final.mp4
+          done
+          sha256sum -c - <<'HASHES'
+          7dae532a39ede0632bca06716092598d7ed3ee37f5873c16674b913b8819bafd  assets/1279/final.mp4
+          1c5b79a0821557bc663a6c042f8edf8a1c40b387584dc6e01b9464e66f8f168a  assets/1280/final.mp4
+          e39e2d1ec2076bbe72d67f416e0b543e56b5b96b31f4c685caffd93c7b4d8a5b  assets/1281/final.mp4
+          8736fa62552c694d6e4f28247ba7d3ae257e111ad4610719cc70911835bde42c  assets/1282/final.mp4
+          HASHES
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse -f assets/{1279,1280,1281,1282}/final.mp4
+          git commit -m "Verify binary master assets 1279 to 1282"
+          git push origin HEAD:refs/heads/work/qa-1279-1282-dec21
