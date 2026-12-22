@@ -17,7 +17,7 @@
   "source_duration_seconds": 22.666667,
   "source_notes": "제공된 원본 실사 장면만 사용. 100만 원대 비교 가격과 월넛 원목 소재, 발열 및 파손 관련 표현은 제공된 대본 기준으로 별도 실측이나 검증을 하지 않음.",
   "voice": "gemini:Aoede",
-  "voice_speed": 1.0,
+  "voice_speed": 1,
   "voice_take": "7e75bbe8bbd03eeb95d20b3abdd5e5017d698563:drafts/nixie-1292/audio/take6.wav",
   "voice_offset_seconds": 0.59,
   "voice_edit": "1.0배속 Aoede 원테이크. 발화 속도는 그대로 두고 문장과 구절 사이의 무음 및 들숨만 총 2.265초 줄인 뒤 음량 정규화.",
@@ -62,5 +62,14 @@
   "true_peak_dbtp": -1.74,
   "size_bytes": 20990141,
   "sha256": "fd3bf928e7114629c487ab94f7ba595cd722d1749035e37a6361e032249b0400",
-  "youtube_status": "not_uploaded"
+  "youtube_status": "scheduled",
+  "youtube_url": "https://youtube.com/shorts/0iU8RkNhI2E",
+  "youtube_scheduled_at": "2027-01-13T19:50:00+09:00",
+  "youtube_uploaded_file": "1292-Nixie.mp4",
+  "youtube_upload_sha256": "fd3bf928e7114629c487ab94f7ba595cd722d1749035e37a6361e032249b0400",
+  "youtube_intro_frames": 24,
+  "youtubeTitle": "불을 켜면 숫자마다 다른 색으로 빛나는 닉시관 시계",
+  "youtube_pinned_comment_status": "not_posted",
+  "youtube_paid_promotion": true,
+  "youtube_ai_disclosure": true
 }
