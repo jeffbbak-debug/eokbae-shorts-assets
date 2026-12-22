@@ -17,7 +17,7 @@
   "source_duration_seconds": 28.2,
   "source_notes": "제공된 원본 실사 장면만 사용. 원본에는 HAGIBIS 각인이 있어 접사에서 흐림 처리함. 판매 상품과 동일 모델인지는 확인되지 않음. 240W 충전과 데이터 전송은 제공된 상품명 및 대본 기준이며 별도 시험을 하지 않음.",
   "voice": "gemini:Aoede",
-  "voice_speed": 1.0,
+  "voice_speed": 1,
   "voice_take": "714ac47afb90784a57b820f4a0b413a14059ae0a:drafts/magnet-1293/audio/take1.wav",
   "voice_offset_seconds": 0.55,
   "voice_edit": "Aoede 1.0배속 원테이크, 말 사이의 들숨과 무음 총 1.588초만 줄여 음량 정규화.",
@@ -63,5 +63,14 @@
   "true_peak_dbtp": -1.79,
   "size_bytes": 27016800,
   "sha256": "9ce2dcd5d8a885d40ac9a83ae499e3e2aeba890e6dffddd4ad6ff60cf4ac0dd4",
-  "youtube_status": "not_uploaded"
+  "youtube_status": "scheduled",
+  "youtube_url": "https://youtube.com/shorts/jT8dJIGJMwI",
+  "youtube_scheduled_at": "2027-01-14T19:50:00+09:00",
+  "youtube_uploaded_file": "1293-Magnetic.mp4",
+  "youtube_upload_sha256": "9ce2dcd5d8a885d40ac9a83ae499e3e2aeba890e6dffddd4ad6ff60cf4ac0dd4",
+  "youtube_intro_frames": 24,
+  "youtubeTitle": "누워서 폰 충전할 때, 케이블 대신 여기가 꺾여요",
+  "youtube_pinned_comment_status": "not_posted",
+  "youtube_paid_promotion": true,
+  "youtube_ai_disclosure": true
 }
