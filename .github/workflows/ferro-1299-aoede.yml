@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1299")
                   git("push","origin","HEAD:work/ferro-1299-aoede")
-          for number, lines in zip([2], scripts):
+          for number, lines in zip([3], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 9
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "매우 빠른 한국어 숏폼 리뷰. 20초짜리 광고에 맞게 초당 8음절로 경쾌하게 속사포처럼 이어 말한다. 친한 친구에게 신기한 물건을 보여 주듯 편안하고 담백한 중저음. 호흡 소리나 긴 쉼은 생략하고 문장과 문장을 곧바로 붙여서 읽는다. 숫자도 또박또박 같은 빠르기로. 한 호흡에 아래 대사만 정확히 빠르게 읽어 주세요.\n\n" + words
+              prompt = "차분하고 낮은 205Hz의 편안한 성인 여성 목소리로, 아주 빠른 한국어 숏폼 리뷰. 20초짜리 광고에 맞게 초당 8음절로 경쾌하게 부드럽게 이어 말한다. 톤을 올리지 말고 안정적인 낮은 음역을 유지한다. 자성유체, 베놈의 발음을 명확하게. 호흡 소리나 긴 쉼은 생략하고 문장과 문장을 곧바로 붙여서 읽는다. 숫자도 또박또박 같은 빠르기로. 한 호흡에 아래 대사만 정확히 빠르게 읽어 주세요.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
