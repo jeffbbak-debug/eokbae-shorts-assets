@@ -1,0 +1,40 @@
+{
+  "item_id": 1295,
+  "inpock_number": 1295,
+  "inpock_profile": "https://link.inpock.co.kr/100000000bae",
+  "inpock_block_id": 9008817,
+  "inpock_status": "registered",
+  "product_name": "하기비스 YPHN02 플로피 디스크 스타일 M.2 NVMe 2230/2242 SSD 외장 케이스, 네온오렌지",
+  "coupangLink": "https://link.coupang.com/a/jHYatB8KHc",
+  "source": [
+    "http://xhslink.com/o/6LIrgdopr5X",
+    "https://www.rednote.com/discovery/item/6b19046c000000000901c285"
+  ],
+  "source_author": "罐头派 @bycantopie",
+  "source_sha256": "a2abd217275f85b609925acb4772e61abc140ad2576b7ff63eb3a7b922453962",
+  "source_video": "720x1280 30fps",
+  "source_duration_seconds": 25,
+  "source_notes": "영상은 그레이, 인포크 표시는 네온오렌지. 상하단 크롭, 원작자 표시 유지. 원본 컴퓨터 속도 측정값 흐림 처리. SSD와 자석 링은 별매.",
+  "voice": "gemini:Aoede",
+  "voice_speed": 1,
+  "voice_take": "ef298408697f78349bb7dc93c9402c74ceb9420f:drafts/hagibis-1295/audio/take1.wav",
+  "voice_edit": "원테이크 녹음 중 발화 사이 숨소리와 여백만 단축. 215Hz, -16.3 LUFS, -1.6 dBTP.",
+  "tts_input": "폰 뒤에 웬 옛날 플로피 디스크를 붙였나 했어요. 알고 보니 안에 엠투 에스에스디를 넣는 외장 하드 케이스더라고요. 두께 6.1밀리미터 알루미늄 바디라 얇고, 최대 10기가비피에스 속도로 전송도 빨라요. 아이폰 4K 영상 바로 저장할 때 유용한데, SSD랑 자석 링은 따로 챙겨야 해요. 프로필 링크 천이백구십오번에서 바로 확인해 보세요.",
+  "voice_script": [
+    "폰 뒤에 웬 옛날 플로피 디스크를 붙였나 했어요.",
+    "알고 보니 안에 엠투 에스에스디를 넣는 외장 하드 케이스더라고요.",
+    "두께 6.1밀리미터 알루미늄 바디라 얇고, 최대 10기가비피에스 속도로 전송도 빨라요.",
+    "아이폰 4K 영상 바로 저장할 때 유용한데, SSD랑 자석 링은 따로 챙겨야 해요.",
+    "프로필 링크 1295번에서 바로 확인해 보세요."
+  ],
+  "video_duration_seconds": 23.2,
+  "video_sha256": "646b88837e0a5364e02a885e00df055b0abb3d2fbcd7ec4d5cf0512aa158e0e8",
+  "youtubeTitle": "폰 뒤에 웬 플로피 디스크? 반전 정체 10Gbps SSD 케이스",
+  "youtubeDescription": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n제품 확인: 프로필 링크 → 1295번 (하기비스 플로피 디스크 SSD 외장 케이스 YPHN02, 케이스 단품)\n\nSSD와 맥세이프 링은 별매입니다. 아이폰 외부 녹화는 지원 모델과 촬영 설정에 따라 달라집니다.\n\n영상 출처 罐头派 @bycantopie · http://xhslink.com/o/6LIrgdopr5X\nAI 음성으로 내레이션을 제작했습니다.",
+  "pinnedComment": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.\n제품 확인: 프로필 링크 → 1295번 (하기비스 플로피 디스크 SSD 외장 케이스 YPHN02, 케이스 단품)\n영상은 그레이 색상이며, 인포크 1295번은 네온오렌지 옵션입니다. SSD와 맥세이프 링은 별매입니다.",
+  "youtubeUrl": "https://youtube.com/shorts/jVisurIsqfc",
+  "youtubeStatus": "scheduled",
+  "publishAt": "2027-01-16T19:50:00+09:00",
+  "pinnedCommentStatus": "pending",
+  "commentScheduledAt": "2027-01-16T19:52:00+09:00"
+}
