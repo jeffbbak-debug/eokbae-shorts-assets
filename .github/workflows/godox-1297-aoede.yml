@@ -1,0 +1,83 @@
+name: 1297 Godox C100 · Aoede review take
+on:
+  push:
+    branches: [work/godox-1297-aoede]
+    paths: [.github/workflows/godox-1297-aoede.yml]
+permissions:
+  contents: write
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/work/godox-1297-aoede' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/godox-1297
+      - run: mkdir -p drafts/godox-1297
+      - name: Generate vertical shorts voice only
+        working-directory: drafts/godox-1297
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, wave, pathlib, urllib.request
+          key = os.getenv("GEMINI_API_KEY")
+          if not key:
+              raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-tts-preview:generateContent"
+          pathlib.Path("audio").mkdir(exist_ok=True)
+          scripts=[["화면이 뻥 뚫려 있는데, 이게 진짜 디지털카메라라고요? 뒷면 LCD 대신 투명 디스플레이를 넣은 고독스 C100이에요. 풍경을 맨눈으로 보면서 프레임 가이드와 노출값만 겹쳐 보고 셔터를 눌러요. 찍자마자 바로 못 봐서 필름카메라처럼 나중에 꺼내 보는 재미가 있어요. 무게가 겨우 육십오 그램이라 주머니에 쏙 들어가고, USB-C 케이블만 꽂으면 스마트폰으로 바로 옮겨 볼 수 있어요. 보조 노출계로도 쓸 수 있고요. 프로필 링크 천이백구십칠번에서 바로 확인해 보세요."]]
+          import subprocess
+          def save():
+              def git(*args): subprocess.run(["git", *args], check=True)
+              git("config","user.name","github-actions[bot]")
+              git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+              git("add","-f","audio/")
+              if subprocess.call(["git","diff","--cached","--quiet"])==1:
+                  git("commit","-m","Save the new continuous Aoede take for short 1297")
+                  git("push","origin","HEAD:work/godox-1297-aoede")
+          for number, lines in zip([1], scripts):
+              import re, urllib.error, time
+              assert 1 <= number <= 9
+              words = "\n".join(lines)
+              if pathlib.Path(f"audio/take{number}.wav").exists(): continue
+              print("Starting episode",number,flush=True)
+              print('Single take')
+              prompt = "Use a warm, grounded low-mid chest register, about 205 Hz, naturally chatting with a close friend in Korean, very clear and quick, in a single fluid breath lasting 26.6 seconds, at an even, brisk pace of about 7.6 Korean syllables per second, with short natural pauses between the five sentences. Pronounce LCD as 엘씨디, C100 as 씨백, USB-C as 유에스비 씨, and the complete final number as written in Korean. Lightly amused at first, then calm, without high notes or dramatic pitch jumps. Keep the same momentum through the number at the end. No extra text. Read this script exactly:\n\n" + words
+              body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+              import time
+
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req,timeout=150) as res:
+                          result=json.load(res)
+                      break
+                  except urllib.error.HTTPError as e:
+                      print("Gemini error",e.code)
+                      if e.code==429:
+                          info=json.loads(e.read()).get('error',{})
+                          for d in info.get("details",[]):
+                              print("Retry",d.get("retryDelay",""),[v.get("quotaId") for v in d.get("violations",[])])
+                          if attempt==2 or "PerDay" in str(info): raise
+                          time.sleep(65)
+                          continue
+                      if e.code not in (500,502,503,504) or attempt==2: raise
+                      time.sleep(4+attempt*6)
+              data = result["candidates"][0]["content"]["parts"][0]["inlineData"]
+              pcm = base64.b64decode(data["data"])
+              mime = data.get("mimeType","")
+              print("audio",mime[:70],len(pcm),pcm[:4]==b"RIFF")
+              if len(pcm)<4800: raise SystemExit("Short response")
+              if pcm.startswith(b'RIFF'):
+                  pathlib.Path(f"{number}.wav").write_bytes(pcm)
+              else:
+                  rate=re.search(r"rate=(\d+)",mime)
+                  with wave.open(f"{number}.wav","wb") as f:
+                      f.setparams((1,2,int(rate[1]) if rate else 24000,0,"NONE","not compressed"))
+                      f.writeframes(pcm)
+              with wave.open(f"{number}.wav","rb") as f: print("duration",f.getnframes()/f.getframerate())
+              pathlib.Path(f"{number}.wav").rename(f"audio/take{number}.wav")
+              save()
+          PY
