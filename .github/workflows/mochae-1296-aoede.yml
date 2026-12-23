@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1296")
                   git("push","origin","HEAD:work/mochae-1296-aoede")
-          for number, lines in zip([1,2], scripts):
+          for number, lines in zip([3,4], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 9
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Use a warm, grounded low-mid chest register, about 205 Hz, naturally chatting with a close friend in Korean, very clear and quick, in a single fluid breath lasting " + ('17' if number == 1 else '13') + " seconds, at an even brisk and conversational pace, with short natural pauses between the five sentences. Keep the number clear in Korean. Do not mimic sound effects. Lightly amused at first, then calm, without high notes or dramatic pitch jumps. Keep the same momentum through the number at the end. No extra text. Read this script exactly:\n\n" + words
+              prompt = "Read in Korean as a calm, low-register Korean female presenter in her thirties. Conversational and matter of fact, lower mezzo speaking voice centered near 205 Hz. Keep it very brisk and fluent like a short-form voiceover, very short sentence breaks, tightly linked phrases as a single smooth sentence, no dramatic pauses. Maintain a level pitch and finish promptly. Target duration " + ("14" if number==3 else "12") + " seconds. Read the following exactly once:\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
