@@ -1,0 +1,25 @@
+name: Assemble verified short 1299
+on:
+  push:
+    branches: [work/ferro-1299-aoede]
+    paths: [.github/workflows/assemble-ferro-1299.yml]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/ferro-1299
+      - working-directory: drafts/ferro-1299
+        run: |
+          cat parts/p[0-4] > final.mp4
+          echo 'b98ed104be522e197411781c58c4f88f857aaac8dbb24e0aff4ca2c51d325b9a  final.mp4' | sha256sum -c -
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f final.mp4
+          git rm parts/p[0-4]
+          git commit -m "Verify encoded 1299 short and retain full MP4"
+          git push origin HEAD:work/ferro-1299-aoede
