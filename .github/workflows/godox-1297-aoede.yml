@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for short 1297")
                   git("push","origin","HEAD:work/godox-1297-aoede")
-          for number, lines in zip([2], scripts):
+          for number, lines in zip([3], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 9
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "Korean fast conversational short, one natural continuous take in 25 seconds. Keep sentences flowing rapidly into each other with no long gaps. Use a relaxed, lower-pitched warm Korean female voice, grounded around 200 Hz, small pitch range, as if quietly telling a close friend about an unusual camera. Avoid high, squeaky notes and exaggerated intonation. Maintain quick, clear diction all the way through the CTA. Say LCD as 엘씨디, C100 as 씨백 and USB-C as 유에스비 씨. No extra text. Read this script exactly:\n\n" + words
+              prompt = "Bright yet grounded Korean female lifestyle presenter speaking naturally with a friend. Warm and clear with a steady 210 Hz mid register, relaxed smile, no pitch spikes and no dramatic inflection. Deliver this in one continuous, lively and quick 26-second take with very short pauses, speaking the ending number just as clearly and quickly. Say LCD as 엘씨디, C100 as 씨백 and USB-C as 유에스비 씨. Keep all words as written. No extra text. Read this script exactly:\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
