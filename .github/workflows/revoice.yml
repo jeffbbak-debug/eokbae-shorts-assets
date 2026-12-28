@@ -1,0 +1,21 @@
+name: Eokbae · 1278–1300 Aoede takes
+on:
+  push:
+    branches: [work/voice-review-1278-1300]
+    paths: [.github/workflows/revoice.yml, drafts/revoice/rerecord.py, drafts/revoice/scripts.json]
+permissions:
+  contents: write
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/work/voice-review-1278-1300' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/revoice
+      - name: Record full takes
+        working-directory: drafts/revoice
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+        run: python3 rerecord.py
