@@ -37,14 +37,14 @@ jobs:
               if subprocess.call(["git","diff","--cached","--quiet"])==1:
                   git("commit","-m","Save the new continuous Aoede take for shorts 1303 and 1304")
                   git("push","origin","HEAD:work/eokbae-1303-1304-aoede")
-          for number, lines in zip([1,2,3,4], scripts*2):
+          for number, lines in zip([5,6], scripts):
               import re, urllib.error, time
               assert 1 <= number <= 9
               words = "\n".join(lines)
               if pathlib.Path(f"audio/take{number}.wav").exists(): continue
               print("Starting episode",number,flush=True)
               print('Single take')
-              prompt = "친한 친구에게 방금 발견한 신기한 물건을 보여주면서 이야기하듯 말해주세요. 평소 대화하는 자연스러운 한국어 말투로, 밝지만 과하게 들뜨지 않게 말해주세요. 대본을 읽는 느낌을 피하고, 눈앞의 물건을 같이 보면서 설명하는 느낌으로 자연스럽게 이어가세요. 문장마다 힘을 주거나 끝음을 과장하지 마세요. 목소리는 가깝고 선명하게, 공간 울림 없이 유지해주세요. 편안한 중음역 여성의 목소리로 한 호흡에 약 20초 분량, 길게 쉬지 말고 가볍고 경쾌하게 초당 다섯 음절 정도로 말해주세요. 마지막 프로필 번호도 같은 속도로 또렷하게, 아래 대사만 읽어주세요.\n\n" + words
+              prompt = "친한 친구에게 방금 발견한 신기한 물건을 보여주면서 이야기하듯 말해주세요. 평소 대화하는 자연스러운 한국어 말투로, 밝지만 과하게 들뜨지 않게 말해주세요. 대본을 읽는 느낌을 피하고, 눈앞의 물건을 같이 보면서 설명하는 느낌으로 자연스럽게 이어가세요. 문장마다 힘을 주거나 끝음을 과장하지 마세요. 목소리는 가깝고 선명하게, 공간 울림 없이 유지해주세요. 편안한 중음역 여성의 목소리로 한 호흡에 약 20초 분량, 길게 쉬지 말고 가볍고 경쾌하게 초당 다섯 음절 정도로 말해주세요. 가까운 중음역으로 부드럽고 자연스럽게, 마지막 프로필 번호도 같은 속도로 한 음절씩 정확하게 천삼백으로 발음하고, 아래 대사만 읽어주세요.\n\n" + words
               body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
               req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
               import time
