@@ -1,0 +1,89 @@
+name: 1301 to 1304 flow edit · Aoede narration
+on:
+  push:
+    branches: [work/shorts-1301-1304-flow-20270103]
+    paths: [.github/workflows/shorts-1301-1304-flow-20270103.yml]
+permissions:
+  contents: write
+jobs:
+  voice:
+    if: github.ref == 'refs/heads/work/shorts-1301-1304-flow-20270103' && github.actor == 'jeffbbak-debug'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: drafts/flow1301
+      - run: mkdir -p drafts/flow1301
+      - name: Generate vertical shorts voice only
+        working-directory: drafts/flow1301
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, wave, pathlib, urllib.request
+          key = os.getenv("GEMINI_API_KEY")
+          if not key:
+              raise SystemExit("::error::Missing GEMINI_API_KEY or GOOGLE_API_KEY in Actions secrets")
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
+          pathlib.Path("audio").mkdir(exist_ok=True)
+          scripts=[["암막커튼인데 눈부시죠? 반쪽짜리 하트가 만나니까 빛이 쏙 사라져요. 프로필 천삼백일번에서 확인하세요."],["아니, 저기 낀 파는 언제 다 빼요? 아, 그래서 빗까지 주는구나. 쓱 미니까 한 번에 빠지네요. 김도 이렇게 가늘게 잘리고 쪽파는 그냥 그릇 위에서 바로 잘라요. 이러면 도마 꺼낼 일도 없겠어요. 프로필 천삼백이번에서 확인하세요."],["꼭 입고 싶은 옷은 맨 밑에 있죠? 아래 칸만 쓱 당기니까 위에 옷은 그대로네요. 프로필 천삼백삼번에서 확인하세요."],["전셋집에 블라인드를요? 못 박았다가 이사 갈 때 난감하잖아요. 근데 이건 창틀에 끼우고 양쪽을 돌려주면 설치가 끝이에요. 진짜 마음에 드는 건 이거예요. 옆에 주렁주렁 달린 줄도 없이 원하는 만큼만 내리면 딱 거기서 멈춰요. 프로필 천삼백사번에서 확인하세요."]]
+          import subprocess
+          def save():
+              def git(*args): subprocess.run(["git", *args], check=True)
+              git("config","user.name","github-actions[bot]")
+              git("config","user.email","41898282+github-actions[bot]@users.noreply.github.com")
+              git("add","-f","audio/")
+              if subprocess.call(["git","diff","--cached","--quiet"])==1:
+                  git("commit","-m","Save the new continuous Aoede take for shorts 1301 to 1304 flow edit")
+                  git("push","origin","HEAD:work/shorts-1301-1304-flow-20270103")
+          for number, lines in zip(range(1,9), scripts*2):
+              import re, urllib.error, time
+              assert 1 <= number <= 9
+              words = "\n".join(lines)
+              if pathlib.Path(f"audio/take{number}.wav").exists(): continue
+              print("Starting episode",number,flush=True)
+              print('Single take')
+              prompt = "친한 친구에게 방금 발견한 신기한 물건을 보여주면서 이야기하듯 말해주세요. 평소 대화하는 자연스러운 한국어 말투로, 밝지만 과하게 들뜨지 않게 말해주세요. 대본을 읽는 느낌을 피하고, 눈앞의 물건을 같이 보면서 설명하는 느낌으로 자연스럽게 이어가세요. 문장마다 힘을 주거나 끝음을 과장하지 마세요. 목소리는 가깝고 선명하게, 공간 울림 없이 유지해주세요. 편안한 중음역 여성의 목소리로 한 호흡에 문장 사이를 길게 쉬지 말고 가볍고 경쾌하게 " + ["약 7초, 초당 여섯 음절", "약 16초, 초당 다섯 음절 반", "약 8초, 초당 여섯 음절", "약 19초, 초당 다섯 음절 반"][(number-1)%4] + " 분량으로 말해주세요. 마지막 프로필 번호도 같은 속도로 또렷하게, 아래 대사만 읽어주세요.\n\n" + words
+              body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Aoede"}}}}}
+              req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+              import time
+
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(req,timeout=150) as res:
+                          result=json.load(res)
+                      break
+                  except urllib.error.HTTPError as e:
+                      print("Gemini error",e.code)
+                      if e.code==429:
+                          info=json.loads(e.read()).get('error',{})
+                          for d in info.get("details",[]):
+                              print("Retry",d.get("retryDelay",""),[v.get("quotaId") for v in d.get("violations",[])])
+                          if attempt>=1 or "PerDay" in str(info): raise
+                          time.sleep(65)
+                          continue
+                      if e.code not in (500,502,503,504) or attempt==2: raise
+                      time.sleep(4+attempt*6)
+              data = result["candidates"][0]["content"]["parts"][0]["inlineData"]
+              pcm = base64.b64decode(data["data"])
+              mime = data.get("mimeType","")
+              print("audio",mime[:70],len(pcm),pcm[:4]==b"RIFF")
+              if len(pcm)<4800: raise SystemExit("Short response")
+              if pcm.startswith(b'RIFF'):
+                  pathlib.Path(f"{number}.wav").write_bytes(pcm)
+              else:
+                  rate=re.search(r"rate=(\d+)",mime)
+                  with wave.open(f"{number}.wav","wb") as f:
+                      f.setparams((1,2,int(rate[1]) if rate else 24000,0,"NONE","not compressed"))
+                      f.writeframes(pcm)
+              with wave.open(f"{number}.wav","rb") as f: print("duration",f.getnframes()/f.getframerate())
+              pathlib.Path(f"{number}.wav").rename(f"audio/take{number}.wav")
+              file=pathlib.Path(f"audio/take{number}.wav")
+              if file.stat().st_size > 1000000:
+                  buf=file.read_bytes()
+                  for j in range(0,len(buf),650000):
+                      file.with_suffix(f".part{j//650000}").write_bytes(buf[j:j+650000])
+              save()
+              time.sleep(6)
+          PY
